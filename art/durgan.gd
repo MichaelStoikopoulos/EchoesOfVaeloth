@@ -8,6 +8,7 @@ func build() -> void:
 	assemble(preload("durgan.glb"))
 	hammer = arm.get_node("Hammer")
 	shield = left_arm.get_node("LeftForearm/Shield")
+	prepare_alternate([hammer, shield], true, false)
 	hammer.add_child(trail)
 	arc(trail, .71, .91, -.8, .03, Color("ffcd68be"))
 	animate(0, Vector3.ZERO, -1, false, false, false, 0)
@@ -45,6 +46,11 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	torso.rotation = Vector3(pitch - .1*gait + .018*breath + (.27 if hurt else 0.0),
 		twist * .62 + .18 * stride + .31 * guard_weight, -.044 * stride)
 	head.rotation = Vector3(.075 - pitch*.7, -twist*.72 - .29*guard_weight, .025*breath)
+
+	if alternate.visible:
+		swing_alternate(swing, combo, guard_weight)
+		set_flash(hurt)
+		return
 
 	# Raise the shield across the centre line, keeping its boss toward the attacker.
 	left_arm.rotation.x = .18 + .95*guard_weight + .12*stride

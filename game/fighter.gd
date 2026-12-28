@@ -7,6 +7,11 @@ const Rules = preload("combat_rules.gd")
 const Figure = preload("../art/figure.gd")
 const Durgan = preload("../art/durgan.gd")
 const Ranged = preload("../art/ranged.gd")
+const Articulated = preload("../art/articulated.gd")
+var uses_energy := false
+var secondary := false
+var swap_queued := false
+var primary: Dictionary
 var ranged := false
 var mage := false
 var energy := 0.0
@@ -67,7 +72,9 @@ func setup(foe: bool, health: int, pace: float, damage: int, distance: float, in
 	else:
 		collision_mask = 3
 	mage = hero_name == "Elyndra"
-	ranged = not foe and (mage or hero_name == "Kael")
+	uses_energy = not foe and (mage or hero_name == "Kael")
+	ranged = uses_energy
+	primary = {"power": power, "reach": reach, "period": period, "windup": windup}
 	if ranged:
 		energy = rules.pool_size
 		model = Ranged.new(mage)
@@ -77,6 +84,40 @@ func setup(foe: bool, health: int, pace: float, damage: int, distance: float, in
 	model.build()
 	if foe:
 		model.telegraph(reach)
+
+func can_swap() -> bool:
+	return not hostile and not pending and evade_left <= 0
+
+func swap_weapon() -> void:
+	swap_queued = false
+	secondary = not secondary
+	ranged = uses_energy and not secondary
+	# Keep the remaining cooldown in seconds, independent of the new cadence.
+	combo = 0
+	chain_time = 0
+	buffered = 0
+	swing_delay = 0
+	if not secondary:
+		power = primary.power
+		reach = primary.reach
+		period = primary.period
+		windup = primary.windup
+	elif mage:
+		power = rules.sword_damage
+		reach = rules.sword_reach
+		period = rules.sword_interval
+		windup = rules.sword_windup
+	elif uses_energy:
+		power = rules.greatsword_damage
+		reach = rules.greatsword_reach
+		period = rules.greatsword_interval
+		windup = rules.greatsword_windup
+	else:
+		power = rules.maul_damage
+		reach = rules.maul_reach
+		period = rules.maul_interval
+		windup = rules.maul_windup
+	(model as Articulated).equip_secondary(secondary)
 
 func shot_cost() -> int:
 	return rules.bolt_cost if mage else rules.arrow_cost
@@ -103,6 +144,10 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		pending = false
 		recovery = 0
 		swing_delay = 0
+	if not hostile and command.get("swap", false):
+		swap_queued = not swap_queued
+	if swap_queued and can_swap():
+		swap_weapon()
 	if pending and not hostile:
 		rotation.y = rotate_toward(rotation.y, strike_yaw, PI * dt / swing_delay)
 	elif not pending and stagger <= 0 and aim:
@@ -110,7 +155,7 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		rotation.y = rotate_toward(rotation.y, atan2(-aim.x, -aim.y), step)
 
 	var pressed: bool = command.get("block", false)
-	if ranged:
+	if uses_energy:
 		recover_energy(dt)
 		if pressed and not defending and not pending and evade_left <= 0:
 			start_evade(command.move, aim)
@@ -118,7 +163,7 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		if evade_left > 0:
 			evade(dt)
 			return
-	var guard: bool = pressed and not ranged and not pending and stagger <= 0
+	var guard: bool = pressed and not uses_energy and not pending and stagger <= 0
 	guard_time = guard_time + dt if guard and blocking else 0.0
 	blocking = guard
 	var ranged_blocked := ranged and not can_shoot()
@@ -139,7 +184,7 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 			velocity = Vector3.ZERO
 		recovery = period
 
-	var elapsed := period - recovery
+	var elapsed := maxf(0, period - recovery)
 	var move: Vector2 = command.move
 	var pace := speed
 	if stagger > 0 or (hostile and recovery > 0):
@@ -167,7 +212,7 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 				fired.emit(self, mage)
 		else:
 			strike(targets)
-	var progress := elapsed / maxf(swing_delay, .001)
+	var progress := elapsed / swing_delay if swing_delay > 0 else -1.0
 	model.animate(dt, basis.inverse() * get_real_velocity(), progress if progress < 2 and stagger <= 0 else -1.0,
 		hurt > 0, blocking, stagger > 0, combo)
 
@@ -233,10 +278,10 @@ func evade(dt: float) -> void:
 	model.animate(dt,Vector3.ZERO,-1,false,false,false,0)
 	(model as Ranged).evade(1 - evade_left/duration, basis.inverse()*evade_direction)
 
-func reward_strike(heavy: bool, killed: bool) -> void:
+func reward_strike(heavy: bool, killed: bool, projectile: bool) -> void:
 	if mage:
-		energy = minf(rules.pool_size, energy + rules.mana_per_hit)
-	elif not ranged:
+		energy = minf(rules.pool_size, energy + (rules.mana_per_hit if projectile or ranged else rules.mana_per_sword_hit))
+	elif not uses_energy:
 		earn((rules.heavy_reward if heavy else 0) + (rules.kill_reward if killed else 0))
 
 func earn(amount: float) -> void:
@@ -251,7 +296,7 @@ func interrupt(duration: float, direction: Vector3) -> void:
 	swing_delay = 0
 	model.cancel_swing()
 
-func receive_strike(attacker: CharacterBody3D) -> void:
+func receive_strike(attacker: CharacterBody3D, shot_power := -1) -> void:
 	if evade_left > 0:
 		return
 	var toward := position.direction_to(attacker.position)
@@ -262,14 +307,21 @@ func receive_strike(attacker: CharacterBody3D) -> void:
 		var perfect := guard_time <= rules.perfect_window
 		if perfect:
 			attacker.interrupt(rules.parry_stagger, toward)
+		elif secondary:
+			var loss := roundi(attacker.power * rules.damage_through_guard)
+			if loss > 0:
+				take_hit(loss)
+				impact.emit(point, "BLOCK -%d" % loss, Color("ffcd60"), false)
+				return
 		impact.emit(point, "PERFECT" if perfect else "BLOCK", Color("86e6ff"), perfect)
 		return
 
-	var heavy: bool = attacker.combo == 3
-	var damage := roundi(attacker.power * (rules.heavy_multiplier if heavy else 1.0))
+	var projectile := shot_power >= 0
+	var heavy: bool = not projectile and attacker.combo == 3
+	var damage := shot_power if projectile else roundi(attacker.power * (rules.heavy_multiplier if heavy else 1.0))
 	take_hit(damage)
 	if hostile:
-		attacker.reward_strike(heavy, hp == 0)
+		attacker.reward_strike(heavy, hp == 0, projectile)
 		if heavy and hp > 0:
 			interrupt(rules.heavy_stagger, -toward)
 	var tint := Color("ffcd60") if heavy else Color("fff3dc")
@@ -280,7 +332,7 @@ func take_hit(amount: int) -> void:
 		return
 	hp = maxi(0, hp - amount)
 	hurt = .13
-	if not hostile and not ranged:
+	if not hostile and not uses_energy:
 		earn(rules.hurt_reward)
 	if hp == 0:
 		pending = false

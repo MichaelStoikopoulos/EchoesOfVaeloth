@@ -17,11 +17,12 @@ func build() -> void:
 		weapon = left_arm.get_node("LeftForearm/Bow")
 		for i in 2:
 			strings.append(S.part(weapon, Vector3.ZERO, Vector3.ONE, "dccba2"))
+	prepare_alternate([weapon], false, mage)
 	weapon.add_child(trail)
 	trail.hide()
 	animate(0,Vector3.ZERO,-1,false,false,false,0)
 
-func animate(dt: float, motion: Vector3, swing: float, hurt: bool, _guard: bool, _stunned: bool, _combo: int) -> void:
+func animate(dt: float, motion: Vector3, swing: float, hurt: bool, _guard: bool, _stunned: bool, combo: int) -> void:
 	clock += dt
 	var speed := motion.length()
 	if speed > .02:
@@ -39,6 +40,15 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, _guard: bool,
 		step_leg(legs[i], 1 if i == 0 else -1, .123, .23)
 	torso.rotation = Vector3(.22 if hurt else -.13*gait, .19*stride + (.22 if mage else .43)*draw, -.04*stride)
 	head.rotation = Vector3(.06, -torso.rotation.y, breath)
+	if alternate.visible:
+		var twist := smoothstep(0,.54,swing) - 1.8*smoothstep(.54,1.22,swing) + .8*smoothstep(1.22,2,swing)
+		torso.rotation.y = .19*stride + twist*(-.62 if combo == 2 else .62)
+		if combo == 3:
+			torso.rotation.x += .27*twist
+		head.rotation.y = -torso.rotation.y*.8
+		swing_alternate(swing,combo)
+		set_flash(hurt)
+		return
 	if mage:
 		right_arm.rotation.x = .18 + .52*draw + .22*snap - .18*stride
 		arm.rotation.x = -right_arm.rotation.x - .21 + .26*draw

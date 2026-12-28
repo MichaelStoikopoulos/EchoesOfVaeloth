@@ -1,16 +1,16 @@
-# Echoes of Vaeloth · v0.4.1
+# Echoes of Vaeloth · v0.5.0
 
 Fight three sentinels in the Greyhaven cellar as one of three solo heroes. The game opens with Durgan. **Choosing a hero starts a fresh encounter.** Restart keeps your selection until you quit.
 
-![Staged in-engine lineup of Durgan, Kael and Elyndra](docs/screenshots/v0.4-heroes.png)
+![Staged in-engine lineup of Durgan, Kael and Elyndra](docs/screenshots/v0.5-weapons.png)
 
-| Key | Hero | Basic attack | Defence |
-| --- | --- | --- | --- |
-| 1 | Durgan Ironhand | Hammer combo | Hold a frontal shield block |
-| 2 | Kael Thornwood | Longbow · 8 Stamina per arrow | Roll for 20 Stamina |
-| 3 | Elyndra Vael | Crystal staff · 10 Mana per bolt | Blink for 15 Mana |
+| Key | Hero | Starting set | Alternate set | Defence |
+| --- | --- | --- | --- | --- |
+| 1 | Durgan Ironhand | Hammer + shield | Warhammer | Frontal block |
+| 2 | Kael Thornwood | Longbow · 8 Stamina per arrow | Greatsword | Roll for 20 Stamina |
+| 3 | Elyndra Vael | Crystal staff · 10 Mana per bolt | One-handed sword | Blink for 15 Mana |
 
-The lineup is a staged comparison. Co-op and AI companions are future work.
+The lineup shows all three alternate weapons in a staged comparison. Co-op and AI companions are future work.
 
 ## Launch
 
@@ -21,6 +21,7 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | Move | WASD | Left stick |
 | Face | Aim at the torso for ranged shots or the floor for melee | Right stick, or move with right stick neutral |
 | Choose hero and restart | 1 / 2 / 3 | Y / Triangle cycles |
+| Swap weapon | Q | LB / L1 |
 | Attack | Left click | RT / R2 |
 | Defend | Space | RB / R1 |
 | Toggle close view | Z | Right stick click |
@@ -36,6 +37,16 @@ This optional launcher automatically runs code from **anyone who can push to mai
 
 The watcher pauses on a different branch, local commits, tracked changes or untracked files. Resolve these yourself or use a separate clean clone. It never stashes, resets or force-pulls. If fetch fails, make sure Git for Windows can run `git fetch origin` in the checkout. Private repositories may need Git Credential Manager sign-in separately from GitHub Desktop. F5 works independently of the launcher.
 
+## Weapon playtest
+
+Press **Q or LB / L1** to swap without restarting. Watch the upper-left HUD for the equipped weapon. Swapping resets the combo and preserves health, resources and remaining cooldown. During a committed attack or evade, the swap waits for contact, release or the end of the evade. Press swap again to cancel a queued change.
+
+Try holding attack while walking with each melee weapon. All melee combos are free, even at zero Stamina or Mana. The third strike deals 130% damage and staggers surviving enemies.
+
+- Durgan trades his shield for a slower warhammer with more reach and 39 base damage. Holding guard lets half the damage through. A timed block still stops the entire hit and staggers the attacker.
+- Kael can roll with his greatsword drawn. Use its 29 damage swings while Stamina regenerates.
+- Elyndra’s quick sword deals 16 damage and restores 5 Mana per enemy struck. Blink remains available.
+
 ## Kael and Elyndra
 
 Aim at the torso with the mouse or use the right stick. Stop to shoot. The guide appears only while Kael draws his bow (gold) or Elyndra charges her staff (blue). It shows the locked path to the first enemy or wall, up to 14 metres. A diamond marks an enemy in the line of fire. Lead moving targets because shots take time to travel.
@@ -47,11 +58,11 @@ Hold attack to repeat when stationary and funded. Tap defend to evade in the mov
 - Kael recovers 20 Stamina per second after one second without firing or rolling.
 - Elyndra can cross enemies with blink. Walls stop her and an occupied landing shortens the blink. She recovers 2 Mana per second and 1 per staff hit.
 
-Weapon swaps, alternate swords, perfect-dodge bonuses and learned spells are outside this first pass.
+Perfect-dodge bonuses and learned spells are outside this first pass.
 
 ## Durgan playtest
 
-1. Close to within two metres. Tap to swing once or hold to chain hits for 24, 24 and 31 damage. The third strike pushes survivors away and interrupts their attacks. Move with them to land the next blow.
+1. Equip the hammer and shield and close to within two metres. Tap to swing once or hold to chain hits for 24, 24 and 31 damage. The third strike pushes survivors away and interrupts their attacks. Move with them to land the next blow.
 2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. A raised shield leaves your back vulnerable. A committed swing must reach contact before you can block.
 3. Raise your shield in the final 0.18 seconds before impact to stagger the attacker. Look for the blue PERFECT message. Holding early gives a normal BLOCK.
 4. Watch the amber meter. Gain 3 Rage per block or heavy hit, 2 when hurt and 10 per kill. Rage decays after ten seconds without combat contact. Spending Rage and learning spells come later.
@@ -59,7 +70,7 @@ Weapon swaps, alternate swords, perfect-dodge bonuses and learned spells are out
 
 ## Tuning and checks
 
-Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, impact pause and damage numbers. Expand Rules for guard, combo, stagger, Rage, shot cost, shot speed, evasion and resource tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
+Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, impact pause and damage numbers. Expand Rules for alternate weapon stats, guard, combo, stagger, Rage, shot cost, shot speed, evasion and resource tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
 
 Run from the checkout with Godot on PATH.
 
@@ -71,8 +82,9 @@ godot --headless --fixed-fps 60 --script tests/combat.gd
 godot --headless --fixed-fps 60 --script tests/durgan.gd
 godot --headless --fixed-fps 60 --script tests/heroes.gd
 godot --headless --fixed-fps 60 --script tests/ranged.gd
+godot --headless --fixed-fps 60 --script tests/weapons.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks and 21 ranged checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks, 21 ranged checks and 36 weapon checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

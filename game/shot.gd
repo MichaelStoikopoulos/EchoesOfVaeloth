@@ -5,6 +5,7 @@ const HEIGHT := 1.12
 var shooter: CharacterBody3D
 var remaining: float
 var speed: float
+var power: int
 
 static func origin_for(source: CharacterBody3D) -> Vector3:
 	return source.global_position + Vector3.UP * HEIGHT
@@ -18,6 +19,7 @@ static func is_enemy(target: Object) -> bool:
 
 func launch(source: CharacterBody3D, mage: bool) -> void:
 	shooter = source
+	power = source.power
 	remaining = source.rules.shot_range
 	speed = source.rules.bolt_speed if mage else source.rules.arrow_speed
 	global_transform = source.global_transform
@@ -43,7 +45,7 @@ func advance(dt: float) -> void:
 	if hit:
 		var target = hit.collider
 		if is_enemy(target):
-			target.receive_strike(shooter)
+			target.receive_strike(shooter, power)
 		queue_free()
 	else:
 		global_position = end

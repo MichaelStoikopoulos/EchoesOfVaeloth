@@ -9,6 +9,12 @@
 3. `game/fighter.gd` owns per-actor timers, HP, Rage and velocity. An attack commits to its direction, checks a cone once at contact and recovers. A perfect block or heavy strike can interrupt a sentinel. Shared `game/combat_rules.gd` settings hold tuning values only.
 4. A fighter emits an impact signal. The session briefly holds simulation ticks while the UI and presentation continue. Restart remains available. The camera tracks the party and the HUD reads current values.
 
+## Weapon sets
+
+The optional `swap` command is a single press. Each fighter queues its own change through windup or evasion. Switching clears the combo and updates the weapon stats while the original recovery timer keeps ticking. `uses_energy` identifies Kael and Elyndra in either set. `ranged` describes only their current attack. Shots store damage at release so a later swap cannot alter a bolt’s damage or Mana return.
+
+`art/secondary.gd` creates the alternate weapon once per hero. The shared articulated model moves the grip in torso space and solves each participating arm toward it.
+
 ## Ranged combat
 
 Kael and Elyndra share `art/ranged.gd` for their pose logic and `art/articulated.gd` with Durgan for materials and foot placement. The fighter emits a shot at release. The session advances each shot along a swept line before sentinel AI runs. Layer 1 includes enemies and stone, layer 2 holds the party and layer 3 also marks solid world geometry for blink sweeps. A blink checks for a clear landing after the wall sweep.

@@ -1,5 +1,6 @@
 extends Node3D
 
+const LocalInput = preload("local_input.gd")
 const Fighter = preload("fighter.gd")
 const Rules = preload("combat_rules.gd")
 const Impact = preload("../art/impact.gd")
@@ -55,8 +56,6 @@ func _ready() -> void:
 	selection = get_tree().get_meta("cellar_hero", 0)
 	add_child(shots)
 	add_player(LOCAL_SLOT, $LocalInput, Vector3(-1,0,-1), HEROES[selection])
-	if party[LOCAL_SLOT].hero.ranged:
-		$LocalInput.aim_height = Shot.HEIGHT
 	for i in enemy_count:
 		var enemy := Fighter.new()
 		enemy.setup(true, enemy_health, enemy_speed, enemy_damage, enemy_reach,
@@ -140,6 +139,13 @@ func _physics_process(dt: float) -> void:
 	for player in party.values():
 		var hero: Fighter = player.hero
 		if hero.hp > 0:
+			if player.source is LocalInput:
+				# A simultaneous swap and click aims with the incoming weapon.
+				var switching: bool = hero.can_swap() and hero.swap_queued != player.source.swap_requested
+				var shooting := hero.ranged
+				if switching:
+					shooting = hero.uses_energy and hero.secondary
+				player.source.aim_height = Shot.HEIGHT if shooting else 0.0
 			hero.tick(dt, player.source.sample(camera, hero.position), enemies)
 			living.append(hero)
 	for shot in shots.get_children():

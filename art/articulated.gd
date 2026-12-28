@@ -52,3 +52,75 @@ func step_leg(thigh: Node3D, sign_x: float, spread := .168, stride_length := .14
 	thigh.basis = aim * Basis(Vector3.RIGHT, hip_angle - atan2(-shin.position.z,-shin.position.y))
 	shin.rotation.x = -bend + atan2(-shin.position.z,-shin.position.y) + atan2(boot.position.z,-boot.position.y)
 	boot.basis = (hips.basis * thigh.basis * shin.basis).inverse()
+
+const Secondary = preload("secondary.gd")
+var alternate: Secondary
+var primary_parts: Array[Node3D]
+var single_hand := false
+var rest_pose := {}
+var sweep := MeshInstance3D.new()
+
+func prepare_alternate(items: Array[Node3D], maul: bool, single: bool) -> void:
+	primary_parts = items
+	single_hand = single
+	for joint in [right_arm, arm, left_arm, left_arm.get_node("LeftForearm")]:
+		rest_pose[joint] = joint.basis
+	alternate = Secondary.new(maul, single)
+	torso.add_child(alternate)
+	alternate.hide()
+	alternate.add_child(sweep)
+	arc(sweep, alternate.length*.82, alternate.length, 0, .74,
+		Color("ffbb6199") if maul else Color("b4edff99"))
+
+func equip_secondary(enabled: bool) -> void:
+	cancel_swing()
+	for item in primary_parts:
+		item.visible = not enabled
+	for joint in rest_pose:
+		joint.basis = rest_pose[joint]
+	alternate.visible = enabled
+
+func cancel_swing() -> void:
+	super.cancel_swing()
+	sweep.hide()
+
+# Place elbows outward and below the grip, solving in torso space.
+func grip(upper: Node3D, lower: Node3D, hand: Vector3, side: float) -> void:
+	var offset := hand - upper.position
+	var axis := offset.normalized()
+	var pole := Vector3(side,-1,.3).slide(axis).normalized()
+	var a := lower.position.length()
+	var b := .25 if a < .26 else .29
+	var d := clampf(offset.length(), absf(a-b)+.001, a+b-.001)
+	var along := (d*d+a*a-b*b)/(2*d)
+	var elbow := axis*along + pole*sqrt(maxf(0,a*a-along*along))
+	upper.basis = Basis(Quaternion(Vector3.DOWN,elbow.normalized()))
+	lower.basis = Basis(Quaternion(Vector3.FORWARD,upper.basis.inverse()*(offset-elbow).normalized()))
+
+func swing_alternate(swing: float, combo: int, guard := 0.0) -> void:
+	var wind := smoothstep(0,.54,swing)
+	var hit := smoothstep(.54,1,swing)
+	var follow := smoothstep(1,1.36,swing)
+	var recover := smoothstep(1.36,2,swing)
+	var active := wind-recover
+	var side := -1.0 if combo == 2 else 1.0
+	var heavy := combo == 3
+	var sweep_angle := side*(1.12*(wind-hit)-.95*(follow-recover))
+	var lift := 1.19*(wind-hit)-.32*(follow-recover)
+	var shoulder := right_arm.position.y
+	var idle := Vector3(-.29,shoulder-.19,-.32) if single_hand else Vector3(0,shoulder-.13,-.25)
+	var contact := Vector3(-.14,shoulder,-.46) if single_hand else Vector3(0,shoulder,-.31)
+	alternate.position = idle.lerp(contact,active)
+	alternate.position.y += .10*guard + (.1*lift if heavy else 0.0)
+	var pitch := lerpf(.66,.09,active) + (lift if heavy else 0.0)
+	var yaw := lerpf(.54 if single_hand else -.86,0,active) + (0.0 if heavy else sweep_angle)
+	alternate.rotation = Vector3(pitch-.42*guard,yaw-.57*guard,.14*(1-active))
+	var spacing := 0.0 if single_hand else .085
+	grip(right_arm,arm,alternate.transform*(Vector3.BACK*spacing),-1)
+	if single_hand:
+		left_arm.rotation = Vector3(.15-.44*active,0,.24+.31*active)
+		left_arm.get_node("LeftForearm").rotation = Vector3(-1,0,0)
+	else:
+		grip(left_arm,left_arm.get_node("LeftForearm"),alternate.transform*(Vector3.FORWARD*spacing),1)
+	sweep.visible = swing >= .8 and swing <= 1.36
+	sweep.rotation.z = -PI/2 if heavy else (PI if side < 0 else 0.0)

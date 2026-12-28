@@ -43,3 +43,21 @@ extends Resource
 @export var blink_distance := 3.2
 @export var mana_rate := 2.0
 @export var mana_per_hit := 1.0
+
+@export_group("Warhammer")
+@export var maul_damage := 39
+@export var maul_reach := 2.25
+@export var maul_interval := .78
+@export var maul_windup := .26
+@export_range(0, 1) var damage_through_guard := .5
+@export_group("Greatsword")
+@export var greatsword_damage := 29
+@export var greatsword_reach := 2.2
+@export var greatsword_interval := .61
+@export var greatsword_windup := .19
+@export_group("One-handed sword")
+@export var sword_damage := 16
+@export var sword_reach := 1.75
+@export var sword_interval := .4
+@export var sword_windup := .12
+@export var mana_per_sword_hit := 5.0

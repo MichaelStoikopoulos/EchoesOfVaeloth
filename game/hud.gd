@@ -7,6 +7,7 @@ const PORTRAITS = {
 }
 const RESOURCES = {"Durgan": "RAGE", "Kael": "STAMINA", "Elyndra": "MANA"}
 const WEAPONS = {"Durgan": "HAMMER + SHIELD", "Kael": "LONGBOW", "Elyndra": "STAFF"}
+const SECONDARY = {"Durgan": "WARHAMMER", "Kael": "GREATSWORD", "Elyndra": "SWORD"}
 const TINTS = {"Durgan": "e48a24", "Kael": "88c64c", "Elyndra": "55bdff"}
 
 var guide := preload("aim_guide.gd").new()
@@ -106,17 +107,18 @@ func show_party(party: Dictionary, local_slot: int) -> void:
 			if i == 0:
 				var portrait: TextureRect = row.get_node("Portrait")
 				portrait.texture = PORTRAITS[id]
-				if hero.ranged:
+				if hero.uses_energy:
 					var medallion := ShaderMaterial.new()
 					medallion.shader = preload("../art/medallion.gdshader")
 					portrait.material = medallion
 				else:
 					portrait.material = null
-		rage.max_value = hero.rules.pool_size if hero.ranged else hero.rules.rage_limit
-		rage.value = hero.energy if hero.ranged else hero.rage
+		rage.max_value = hero.rules.pool_size if hero.uses_energy else hero.rules.rage_limit
+		rage.value = hero.energy if hero.uses_energy else hero.rage
 		if i == 0:
 			var equipment: Label = row.get_node("Equipment")
-			equipment.text = "%s %d    %s" % [RESOURCES[id], int(rage.value), WEAPONS[id]]
+			equipment.text = "%s %d    %s" % [RESOURCES[id], int(rage.value), SECONDARY[id] if hero.secondary else WEAPONS[id]]
+			equipment.add_theme_color_override("font_color", Color(TINTS[id]))
 			if hero.ranged:
 				equipment.text += "  ·  %d/shot" % hero.shot_cost()
 				equipment.add_theme_color_override("font_color",
@@ -128,7 +130,7 @@ func show_party(party: Dictionary, local_slot: int) -> void:
 func _ready() -> void:
 	add_child(guide)
 	guide.hide()
-	hint.text = "NEW RUN    1 Durgan    2 Kael    3 Elyndra    /    Y"
+	hint.text = "NEW RUN    1 Durgan    2 Kael    3 Elyndra    /    Y\nSWAP WEAPON    Q    /    LB"
 	hint.position = Vector2(22, 118)
 	hint.add_theme_font_size_override("font_size", 14)
 	hint.add_theme_constant_override("outline_size", 5)

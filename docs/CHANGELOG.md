@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0 · Weapon switching
+
+- Q or LB / L1 switches sets in combat. Each hero keeps their resources, cooldowns and defence.
+- Durgan gains a two-handed warhammer with a weaker sustained guard. Kael gains a greatsword and Elyndra gains a sword that restores Mana on hit.
+- Added original weapon geometry, animated grips, melee trails, equipped weapon labels and regression tests for swaps during attacks, evasion and projectile flight.
+
 ## v0.4.1 · Ranged aiming and balance
 
 - Added a projected line and first-target marker using the same launch height, range and collision query as the projectile. Ranged mouse aim now follows the cursor at shot height.
