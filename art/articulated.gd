@@ -24,12 +24,14 @@ func assemble(scene: PackedScene) -> void:
 	prepare_flash()
 	var finishes := {}
 	for piece in parts:
+		piece.layers = 2
 		for surface in piece.mesh.get_surface_count():
 			var base: StandardMaterial3D = piece.mesh.surface_get_material(surface)
 			if not finishes.has(base):
 				var mat := ShaderMaterial.new()
 				mat.shader = preload("patina.gdshader")
 				mat.set_shader_parameter("mineral",preload("mineral.png"))
+				mat.set_shader_parameter("scratches",preload("masonry/rock_albedo.jpg"))
 				mat.set_shader_parameter("metal", base.metallic)
 				mat.set_shader_parameter("finish", base.roughness)
 				finishes[base] = mat

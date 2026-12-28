@@ -229,5 +229,5 @@ func route(dungeon: Dungeon, actions: Dictionary, nearby: String, camera: Camera
 func show_benchmark(detailed: bool) -> void:
 	hint.visible = true
 	hint.text = "%s   ·   %d FPS   ·   %d draws\nF8   Compare     Z   Zoom     R   New run" % [
-		"Wet slate" if detailed else "Original", Engine.get_frames_per_second(),
+		"Floodgates" if detailed else "Original", Engine.get_frames_per_second(),
 		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)]

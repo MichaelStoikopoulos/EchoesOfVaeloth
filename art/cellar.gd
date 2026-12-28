@@ -2,6 +2,7 @@ extends Node3D
 
 const S = preload("shapes.gd")
 const SLATE = ["41494c","424849","454d51","464d50"]
+var sides: Array[Node3D] = []
 var paving := Node3D.new()
 var sun := DirectionalLight3D.new()
 var rim := DirectionalLight3D.new()
@@ -87,6 +88,7 @@ func wall(index: int) -> void:
 	var side := Node3D.new()
 	side.rotation.y = index*PI/2
 	add_child(side)
+	sides.append(side)
 	S.solid(side,Vector3(0,1,-8.25),Vector3(16.5,3,.5))
 	# Cut down the camera-facing walls without removing their collision.
 	for row in (7 if index < 2 else 1):
@@ -122,7 +124,29 @@ func wall(index: int) -> void:
 
 func sluice_lighting(enabled: bool) -> void:
 	paving.visible = not enabled
-	sun.light_energy = .59 if enabled else 1.0
+	for side in sides:
+		side.visible = not enabled
+	var scene := env.environment
+	scene.background_mode = Environment.BG_COLOR if enabled else Environment.BG_CLEAR_COLOR
+	scene.background_color = Color("10191d")
+	scene.tonemap_mode = Environment.TONE_MAPPER_FILMIC if enabled else Environment.TONE_MAPPER_LINEAR
+	scene.tonemap_exposure = 1.04 if enabled else 1.0
+	scene.glow_enabled = enabled
+	scene.glow_intensity = .65
+	scene.fog_enabled = enabled
+	scene.fog_density = .009
+	scene.fog_sky_affect = .18
+	scene.fog_light_color = Color("55747c")
+	scene.fog_light_energy = .25
+	if RenderingServer.get_current_rendering_method() == "forward_plus":
+		scene.ssao_enabled = enabled
+		scene.ssao_radius = .55
+		scene.ssao_intensity = 2.2
+		scene.volumetric_fog_enabled = enabled
+		scene.volumetric_fog_density = .004
+		scene.volumetric_fog_length = 36
+		scene.volumetric_fog_albedo = Color("8ba3ab")
+	sun.light_energy = .42 if enabled else 1.0
 	sun.light_color = Color("a3d8ed") if enabled else Color("ddf2ff")
 	rim.light_energy = .18 if enabled else .31
 	env.environment.ambient_light_energy = .31 if enabled else .43

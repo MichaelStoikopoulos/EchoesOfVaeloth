@@ -154,6 +154,11 @@ func framing() -> Vector3:
 	var center := Vector3.ZERO
 	for player in party.values():
 		center += player.hero.position
+	if dungeon.room == Dungeon.Room.SLUICE:
+		var wide := smoothstep(close_size,default_size,camera.size)
+		camera.rotation_degrees.x = lerpf(-39,-30,wide)
+		return center/party.size() + camera.basis.z*22 + Vector3.UP*lerpf(1.05,3.8,wide)
+	camera.rotation_degrees.x = -50
 	return center/party.size() + camera.basis.z*16 + Vector3.UP*1.1
 
 func on_shot(source: CharacterBody3D, mage: bool) -> void:

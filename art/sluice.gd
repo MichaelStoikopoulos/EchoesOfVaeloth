@@ -1,6 +1,7 @@
 extends Node3D
 
 const D = preload("../game/dungeon.gd")
+const Bulkhead = preload("bulkhead.gd")
 const MINERAL = preload("mineral.png")
 const BRASS := "c38c46"
 const DARK := "373838"
@@ -47,6 +48,9 @@ func material(color: String) -> Material:
 			var glow := StandardMaterial3D.new()
 			glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			glow.albedo_color = Color(color)
+			glow.emission_enabled = true
+			glow.emission = Color(color)
+			glow.emission_energy_multiplier = 3.2
 			materials[color] = glow
 		else:
 			var mat := ShaderMaterial.new()
@@ -62,16 +66,41 @@ func surface(pos: Vector3, width: float, length: float, water := false) -> void:
 	var piece := MeshInstance3D.new()
 	piece.mesh = plane
 	piece.position = pos
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("sluice_water.gdshader") if water else preload("wet_slate.gdshader")
-	mat.set_shader_parameter("mineral",MINERAL)
-	if not water:
-		mat.set_shader_parameter("flags",preload("flags.png"))
+	var mat: ShaderMaterial
+	if water:
+		mat = ShaderMaterial.new()
+		mat.shader = preload("sluice_water.gdshader")
+		mat.set_shader_parameter("mineral",MINERAL)
+		mat.set_shader_parameter("cistern",width > 20)
+	else:
+		mat = Bulkhead.masonry(false)
 	piece.material_override = mat
 	add_child(piece)
 
 func build(route: D) -> void:
 	surface(Vector3.ZERO,16,16)
+	# Dark lower cistern beyond the cutaway walls.
+	surface(Vector3(0,-1.34,0),58,58,true)
+	for axis in [Vector3.RIGHT,Vector3.BACK]:
+		for i in 16:
+			var base: Vector3 = axis*7.84 + axis.rotated(Vector3.UP,PI/2)*(i-7.5)
+			part(base-Vector3.UP*.8,Vector3(.96,1.63,.96),DARK)
+			part(base+Vector3.UP*.04,Vector3(.98,.19,.98),STONE)
+			if i%3 == 0:
+				part(base+Vector3.UP*.28,Vector3(.24,.68,.24),IRON,10)
+				part(base+Vector3.UP*.51,Vector3(.27,.07,.27),BRASS,10)
+	for west in [false,true]:
+		var wall := Bulkhead.new()
+		add_child(wall)
+		wall.build(self,west,route.step)
+	# A broad key on the hero layer keeps the silhouette legible in deep shade.
+	var key := DirectionalLight3D.new()
+	key.light_cull_mask = 2
+	key.rotation_degrees = Vector3(-48,24,0)
+	key.light_color = Color("ffe6be")
+	key.light_energy = 1.65
+	key.light_volumetric_fog_energy = 0
+	add_child(key)
 	spinning = route.crank
 	add_child(rotor)
 	rotor.position = Vector3(0,1.21,0)
@@ -79,13 +108,7 @@ func build(route: D) -> void:
 	capstan()
 	for side in [-1,1]:
 		race(side*4.5,route.step)
-		for z in [-3.6,3.6]:
-			lantern(Vector3(side*3.48,0,z))
-		# Wall-mounted supply lines and flanged joints.
-		for x in [side*2.15,side*5.86]:
-			part(Vector3(x,1.8,-7.65),Vector3(.32,3.6,.32),IRON,12)
-			for y in [.2,.42,1.64,3.1]:
-				part(Vector3(x,y,-7.65),Vector3(.42,.1,.42),BRASS,12)
+		lantern(Vector3(side*3.48,0,-side*3.6))
 	for i in 3:
 		plate(i,i < route.step)
 	if route.solved():
@@ -135,11 +158,11 @@ func race(x: float, step: int) -> void:
 		for i in 16:
 			var point := Vector3(x+side*.96,.05,i-7.5)
 			part(point,Vector3(.23,.14,.98),STONE)
-			part(point+Vector3.UP*.08,Vector3(.06,.027,.985),BRASS)
+			part(point+Vector3.UP*.08,Vector3(.06,.027,.985),IRON)
 		for i in 32:
 			part(Vector3(x+side*.77,.09,i*.5-7.75),Vector3(.08,.065,.08),BRASS,8)
 	for i in 32:
-		part(Vector3(x,.06,i*.5-7.75),Vector3(1.84,.064,.073),DARK)
+		part(Vector3(x,.06,i*.5-7.75),Vector3(1.84,.037,.036),DARK)
 	for z in [-5.0,0.0,5.0]:
 		for i in 7:
 			part(Vector3(x,.078,z+(i-3)*.17),Vector3(2,.085,.14),IRON)
@@ -160,8 +183,8 @@ func lantern(base: Vector3) -> void:
 	var light := OmniLight3D.new()
 	light.position = base + Vector3.UP*1.05
 	light.light_color = Color("ff9f4f")
-	light.light_energy = 3.15
-	light.omni_range = 3.55
+	light.light_energy = 4.5
+	light.omni_range = 3.9
 	add_child(light)
 	var halo := MeshInstance3D.new()
 	halo.mesh = QuadMesh.new()
@@ -183,6 +206,7 @@ func plate(i: int, active: bool) -> void:
 		var a := TAU*j/12
 		part(p+Vector3(.59*cos(a),.124,.59*sin(a)),Vector3(.043,.024,.043),tint,6)
 	var glyph := Sprite3D.new()
+	glyph.add_to_group("sluice_plates")
 	glyph.texture = preload("sigils.svg")
 	glyph.hframes = 3
 	glyph.frame = i

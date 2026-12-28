@@ -6,6 +6,14 @@ Use the [visual studies](concepts/README.md) for the target look and the [v0.3 f
 
 Wet slate, tarnished brass, reflected jade water and warm lanterns mark the route through the sluice. Use the broken ring motif on mechanisms and equipment. Leave clear stone around the fighting area. Show corruption sparingly in black crystal deposits.
 
+### Floodgates · v0.8
+
+[Forward+ game view](screenshots/v0.8-sluice.png) · [Staged Durgan detail](screenshots/v0.8-durgan.png)
+
+The Sluice uses a 30° downward view at gameplay distance and 39° up close. Other rooms retain 50°. Both F8 settings use the same camera. The two bulkheads share the existing room collision. Ambient occlusion, fog, lamps and moving water separate the playable area from the darker lower cistern. F8 changes the scenery and its lighting, keeping the renderer and character models fixed.
+
+The [texture sources and license](../art/masonry/README.md) cover the scanned-looking brickwork and cobbles. The dwarf retains the original rigid joints with new smooth shading, swept hair and beard strands, folded mantle, fur collar and pauldron inlays. The close-up uses a staged camera and hidden HUD. Final anatomy and animation polish remain open.
+
 ### Sluice material study · v0.7
 
 [In-engine view](screenshots/v0.7-sluice.png) · [Earlier room](screenshots/v0.6-sluice.png)

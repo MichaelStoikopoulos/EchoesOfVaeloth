@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.0 · Greyhaven floodgates
+
+- Enabled Forward+ with an OpenGL fallback. Rebuilt the Sluice around six gated arches with water, mist, moss, lanterns and a lower camera angle.
+- Added seven free [MIT-licensed masonry textures](../art/masonry/README.md) from Godot’s demo projects.
+- Rebuilt Durgan’s mantle, hair, beard and armour details on the existing rig. Updated character material wear.
+- Extended benchmark checks for wall replacement, camera pitch and the cascades stopping when the puzzle is solved.
+
 ## v0.7.0 · Sluice visual benchmark
 
 - Replaced the Sluice floor with normal-mapped slate and added moving jade water, brass mechanisms, warm lamps and three illuminated puzzle symbols.

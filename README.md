@@ -1,8 +1,8 @@
-# Echoes of Vaeloth · v0.7.0
+# Echoes of Vaeloth · v0.8.0
 
 Explore five connected areas of Greyhaven as one of three solo heroes. The game opens with Durgan. **Choosing a hero starts a fresh run.** Restart keeps your selection until you quit.
 
-![Durgan at the Greyhaven sluice wheel](docs/screenshots/v0.7-sluice.png)
+![Durgan at the Greyhaven sluice wheel](docs/screenshots/v0.8-sluice.png)
 
 | Key | Hero | Starting set | Alternate set | Defence |
 | --- | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ Explore five connected areas of Greyhaven as one of three solo heroes. The game 
 
 ## Launch
 
-Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternatively run `godot --path .` after import with a graphical display. The Compatibility renderer draws original procedural models and masonry at runtime. The editor viewport is mostly empty before play.
+Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternatively run `godot --path .` after import with a graphical display. The project uses Forward+ on desktop and allows OpenGL fallback. Run `godot --rendering-method gl_compatibility --path .` to force the lighter renderer. The editor viewport is mostly empty before play.
 
 | Action | Keyboard and mouse | Controller 0 |
 | --- | --- | --- |
@@ -29,6 +29,8 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | Retry after death or start a fresh run while alive | R | Start |
 
 ## Sluice visual benchmark
+
+The Sluice uses separate stone color, ambient occlusion and normal maps, with six arched gates and cascades that respond to puzzle progress. Forward+ adds ambient occlusion and volumetric fog. Other rooms retain their earlier environment art. The masonry maps come from the [MIT-licensed Godot demos](art/masonry/README.md). Include the [license notice](art/masonry/LICENSE.md) in redistributed builds.
 
 Press **F7** in the running game to start a **fresh preview** with both clues unlocked. This replaces the current run. Alternatively launch directly with `godot --path . -- --sluice`. Normal F5 play still begins in the Cellar and uses the detailed Sluice.
 
@@ -103,6 +105,6 @@ godot --headless --fixed-fps 60 --script tests/dungeon.gd
 godot --headless --fixed-fps 60 --script tests/sluice.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks, 21 ranged checks, 36 weapon checks, 22 dungeon checks and 9 benchmark checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks, 21 ranged checks, 36 weapon checks, 22 dungeon checks and 14 benchmark checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)
