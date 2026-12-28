@@ -21,7 +21,7 @@ func play(caption: String, tint: Color, strong: bool, numbers: bool) -> void:
 	add_child(sparks)
 	sparks.emitting = true
 	var tween := create_tween()
-	if numbers or not caption.is_valid_int():
+	if not caption.is_empty() and (numbers or not caption.is_valid_int()):
 		var label := Label3D.new()
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.no_depth_test = true

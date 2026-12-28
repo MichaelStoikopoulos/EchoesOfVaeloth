@@ -1,10 +1,18 @@
 extends CharacterBody3D
 
+signal fired(source: CharacterBody3D, mage: bool)
 signal impact(point: Vector3, caption: String, tint: Color, strong: bool)
 
 const Rules = preload("combat_rules.gd")
 const Figure = preload("../art/figure.gd")
 const Durgan = preload("../art/durgan.gd")
+const Ranged = preload("../art/ranged.gd")
+var ranged := false
+var mage := false
+var energy := 0.0
+var evade_left := 0.0
+var evade_direction := Vector3.ZERO
+var defending := false
 var model: Figure
 var rules: Rules
 var hostile: bool
@@ -32,7 +40,7 @@ var recovery := 0.0
 var pending := false
 var hurt := 0.0
 
-func setup(foe: bool, health: int, pace: float, damage: int, distance: float, interval: float, delay: float, tuning: Rules) -> void:
+func setup(foe: bool, health: int, pace: float, damage: int, distance: float, interval: float, delay: float, tuning: Rules, hero_name := "Durgan") -> void:
 	rules = tuning
 	hostile = foe
 	hp = health
@@ -44,13 +52,26 @@ func setup(foe: bool, health: int, pace: float, damage: int, distance: float, in
 	windup = delay
 	motion_mode = MOTION_MODE_FLOATING
 	var collider := CollisionShape3D.new()
+	collider.name = "Body"
 	var shape := CylinderShape3D.new()
 	shape.radius = .39
 	shape.height = 1.3
 	collider.shape = shape
 	collider.position.y = .65
 	add_child(collider)
-	model = Figure.new() if foe else Durgan.new()
+	if not foe:
+		# Projectiles sweep layer 1 (stone and hostiles), never party members.
+		collision_layer = 2
+		collision_mask = 3
+	else:
+		collision_mask = 3
+	mage = hero_name == "Elyndra"
+	ranged = not foe and (mage or hero_name == "Kael")
+	if ranged:
+		energy = rules.pool_size
+		model = Ranged.new(mage)
+	else:
+		model = Figure.new() if foe else Durgan.new()
 	add_child(model)
 	model.build()
 	if foe:
@@ -75,7 +96,16 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		var step := rules.turn_speed * dt * float(command.get("turn", 1.0))
 		rotation.y = rotate_toward(rotation.y, atan2(-aim.x, -aim.y), step)
 
-	var guard: bool = command.get("block", false) and not pending and stagger <= 0
+	var pressed: bool = command.get("block", false)
+	if ranged:
+		recover_energy(dt)
+		if pressed and not defending and not pending and evade_left <= 0:
+			start_evade(command.move, aim)
+		defending = pressed
+		if evade_left > 0:
+			evade(dt)
+			return
+	var guard: bool = pressed and not ranged and not pending and stagger <= 0
 	guard_time = guard_time + dt if guard and blocking else 0.0
 	blocking = guard
 	if blocking or stagger > 0:
@@ -84,7 +114,7 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		buffered = rules.tap_buffer
 	held = command.attack
 	if (held or buffered > 0) and not blocking and stagger <= 0 and recovery <= 0 and not pending:
-		combo = 1 if hostile or chain_time <= 0 else combo % 3 + 1
+		combo = 1 if ranged or hostile or chain_time <= 0 else combo % 3 + 1
 		chain_time = rules.combo_timeout
 		buffered = 0
 		pending = true
@@ -115,13 +145,81 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 
 	if pending and elapsed >= swing_delay:
 		pending = false
-		for target in targets:
-			var offset: Vector3 = target.position - position
-			if target.hp > 0 and offset.length() <= reach and -basis.z.dot(offset.normalized()) >= .5:
-				target.receive_strike(self)
+		if ranged:
+			fired.emit(self, mage)
+		else:
+			strike(targets)
 	var progress := elapsed / maxf(swing_delay, .001)
 	model.animate(dt, basis.inverse() * get_real_velocity(), progress if progress < 2 and stagger <= 0 else -1.0,
 		hurt > 0, blocking, stagger > 0, combo)
+
+func strike(targets: Array) -> void:
+	for target in targets:
+		var offset: Vector3 = target.position - position
+		if target.hp > 0 and offset.length() <= reach and -basis.z.dot(offset.normalized()) >= .5:
+			target.receive_strike(self)
+
+func recover_energy(dt: float) -> void:
+	if mage or quiet >= rules.stamina_delay:
+		var rate := rules.mana_rate if mage else rules.stamina_rate
+		energy = minf(rules.pool_size, energy + dt*rate)
+
+func start_evade(move: Vector2, aim: Vector2) -> void:
+	var cost := rules.blink_cost if mage else rules.roll_cost
+	if energy < cost:
+		return
+	var heading := move if move else aim
+	evade_direction = Vector3(heading.x,0,heading.y).normalized() if heading else -basis.z
+	if mage:
+		# Sweep the cylinder against walls only. Shorten the path until the
+		# destination also clears enemies, without crossing a closed gate.
+		var path := evade_direction * rules.blink_distance
+		var query := PhysicsShapeQueryParameters3D.new()
+		query.shape = $Body.shape
+		query.transform = $Body.global_transform
+		# Keep the horizontal clearance test above the touching floor.
+		query.transform.origin.y += .01
+		query.motion = path
+		query.collision_mask = 4
+		query.margin = .002
+		path *= get_world_3d().direct_space_state.cast_motion(query)[0]
+		var start := query.transform.origin
+		query.motion = Vector3.ZERO
+		query.collision_mask = collision_mask
+		query.exclude = [get_rid()]
+		query.margin = 0
+		while path.length() > .1:
+			query.transform.origin = start + path
+			if get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
+				break
+			path = path.move_toward(Vector3.ZERO, .15)
+		if path.length() <= .1:
+			return
+		impact.emit(position + Vector3.UP*.5, "", Color("78dcff"), false)
+		position += path
+		impact.emit(position + Vector3.UP*.5, "", Color("78dcff"), false)
+		evade_left = .16
+	else:
+		evade_left = rules.roll_time
+	energy -= cost
+	quiet = 0
+	buffered = 0
+	swing_delay = 0
+
+func evade(dt: float) -> void:
+	var duration := .16 if mage else rules.roll_time
+	evade_left = maxf(0, evade_left - dt)
+	velocity = Vector3.ZERO if mage else evade_direction * rules.roll_distance / duration
+	move_and_slide()
+	velocity = Vector3.ZERO
+	model.animate(dt,Vector3.ZERO,-1,false,false,false,0)
+	(model as Ranged).evade(1 - evade_left/duration, basis.inverse()*evade_direction)
+
+func reward_strike(heavy: bool, killed: bool) -> void:
+	if mage:
+		energy = minf(rules.pool_size, energy + rules.mana_per_hit)
+	elif not ranged:
+		earn((rules.heavy_reward if heavy else 0) + (rules.kill_reward if killed else 0))
 
 func earn(amount: float) -> void:
 	quiet = 0
@@ -136,6 +234,8 @@ func interrupt(duration: float, direction: Vector3) -> void:
 	model.cancel_swing()
 
 func receive_strike(attacker: CharacterBody3D) -> void:
+	if evade_left > 0:
+		return
 	var toward := position.direction_to(attacker.position)
 	var front := -basis.z.dot(toward) >= cos(deg_to_rad(rules.guard_arc * .5))
 	var point := position + Vector3.UP + toward * .38
@@ -151,10 +251,8 @@ func receive_strike(attacker: CharacterBody3D) -> void:
 	var damage := roundi(attacker.power * (rules.heavy_multiplier if heavy else 1.0))
 	take_hit(damage)
 	if hostile:
-		attacker.earn(rules.heavy_reward if heavy else 0)
-		if hp == 0:
-			attacker.earn(rules.kill_reward)
-		elif heavy:
+		attacker.reward_strike(heavy, hp == 0)
+		if heavy and hp > 0:
 			interrupt(rules.heavy_stagger, -toward)
 	var tint := Color("ffcd60") if heavy else Color("fff3dc")
 	impact.emit(point, str(damage), tint if hostile else Color("ff735b"), heavy or hp == 0)
@@ -164,7 +262,7 @@ func take_hit(amount: int) -> void:
 		return
 	hp = maxi(0, hp - amount)
 	hurt = .13
-	if not hostile:
+	if not hostile and not ranged:
 		earn(rules.hurt_reward)
 	if hp == 0:
 		pending = false

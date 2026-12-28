@@ -120,3 +120,8 @@ func fall() -> void:
 	tween.tween_interval(.3)
 	tween.tween_property(self, "position:y", -1.0, .45)
 	tween.tween_callback(get_parent().hide)
+
+func _exit_tree() -> void:
+	for part in parts:
+		if is_instance_valid(part):
+			part.material_overlay = null

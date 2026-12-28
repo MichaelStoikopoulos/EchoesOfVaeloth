@@ -21,6 +21,7 @@ static func part(parent: Node3D, pos: Vector3, size: Vector3, tint: String, side
 
 static func solid(parent: Node3D, pos: Vector3, size: Vector3) -> void:
 	var body := StaticBody3D.new()
+	body.collision_layer = 5 # World geometry also blocks blinks.
 	var collider := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = size

@@ -28,3 +28,4 @@ mono_crash.*.json
 /build/
 /.vscode/
 .DS_Store
+__pycache__/

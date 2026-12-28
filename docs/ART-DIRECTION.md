@@ -12,6 +12,17 @@ Durgan reads as a broad teal silhouette with a copper beard, round shield and sq
 
 Keep the local hero above compact companion panels at upper left. Reserve red for danger and health, amber for Rage and blue for shield contact. Pair colours with shape, movement or text. The attack arc brightens before impact and a successful parry interrupts the swing. Check these cues over both dark stone and brightly lit water.
 
+## Hero lineup
+
+[In-engine comparison](screenshots/v0.4-heroes.png)
+
+Kael’s mantle and angular longbow identify him from behind. Elyndra’s pale braid, split indigo coat and crystal staff distinguish her from the ranger. Their HUD portraits use head-and-shoulders renders of the same meshes. Run the following in the project root to regenerate both GLBs. All three builds share the primitives in `art/source/meshkit.py`.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python art/source/companions.py
+godot --headless --import
+```
+
 ## Durgan model
 
 [In-engine close-up](screenshots/v0.3-durgan.png) · [Combat view](screenshots/v0.3-combat.png)

@@ -5,6 +5,8 @@ const Rules = preload("combat_rules.gd")
 const Impact = preload("../art/impact.gd")
 const SPAWNS = [Vector3(-4,0,-4), Vector3(4,0,-2), Vector3(-2,0,5)]
 const PARTY_LIMIT := 3
+const Shot = preload("shot.gd")
+const HEROES = ["Durgan", "Kael", "Elyndra"]
 const LOCAL_SLOT := 1
 
 @export var rules: Rules = Rules.new()
@@ -20,6 +22,18 @@ var default_size: float
 @export var player_reach := 1.94
 @export var player_interval := .5
 @export var player_windup := .12
+@export_group("Kael")
+@export var kael_health := 85
+@export var kael_speed := 5.3
+@export var bow_damage := 22
+@export var bow_interval := .46
+@export var bow_draw := .21
+@export_group("Elyndra")
+@export var elyndra_health := 75
+@export var elyndra_speed := 4.7
+@export var staff_damage := 33
+@export var staff_interval := .66
+@export var staff_windup := .26
 @export_group("Sentinel")
 @export_range(1, 3) var enemy_count := 3
 @export var detection_radius := 6.5
@@ -31,12 +45,16 @@ var default_size: float
 @export var enemy_windup := .39
 
 var party := {}
+var shots := Node3D.new()
+var selection := 0
 var enemies: Array[Fighter] = []
 var pause_left := 0.0
 @onready var camera: Camera3D = $Camera
 
 func _ready() -> void:
-	add_player(LOCAL_SLOT, $LocalInput, Vector3(-1,0,-1), "Durgan")
+	selection = get_tree().get_meta("cellar_hero", 0)
+	add_child(shots)
+	add_player(LOCAL_SLOT, $LocalInput, Vector3(-1,0,-1), HEROES[selection])
 	for i in enemy_count:
 		var enemy := Fighter.new()
 		enemy.setup(true, enemy_health, enemy_speed, enemy_damage, enemy_reach,
@@ -54,7 +72,14 @@ func add_player(slot: int, source: Node, spawn: Vector3, hero_name: String) -> v
 	if party.has(slot) or party.size() >= PARTY_LIMIT:
 		return
 	var hero := Fighter.new()
-	hero.setup(false,player_health,player_speed,player_damage,player_reach,player_interval,player_windup,rules)
+	match hero_name:
+		"Kael":
+			hero.setup(false, kael_health, kael_speed, bow_damage, rules.shot_range, bow_interval, bow_draw, rules, hero_name)
+		"Elyndra":
+			hero.setup(false, elyndra_health, elyndra_speed, staff_damage, rules.shot_range, staff_interval, staff_windup, rules, hero_name)
+		_:
+			hero.setup(false, player_health, player_speed, player_damage, player_reach, player_interval, player_windup, rules)
+	hero.fired.connect(on_shot)
 	hero.impact.connect(on_impact)
 	hero.position = spawn
 	add_child(hero)
@@ -65,6 +90,11 @@ func framing() -> Vector3:
 	for player in party.values():
 		center += player.hero.position
 	return center/party.size() + camera.basis.z*16 + Vector3.UP*1.1
+
+func on_shot(source: CharacterBody3D, mage: bool) -> void:
+	var shot := Shot.new()
+	shots.add_child(shot)
+	shot.launch(source, mage)
 
 func on_impact(point: Vector3, caption: String, tint: Color, strong: bool) -> void:
 	var effect := Impact.new()
@@ -91,6 +121,13 @@ func pursuit(enemy: Fighter, living: Array) -> Dictionary:
 	}
 
 func _physics_process(dt: float) -> void:
+	if $LocalInput.choice >= 0:
+		var next: int = $LocalInput.choice
+		if next == HEROES.size():
+			next = (selection + 1) % HEROES.size()
+		get_tree().set_meta("cellar_hero", next)
+		get_tree().reload_current_scene()
+		return
 	if $LocalInput.restart:
 		get_tree().reload_current_scene()
 		return
@@ -103,6 +140,8 @@ func _physics_process(dt: float) -> void:
 		if hero.hp > 0:
 			hero.tick(dt, player.source.sample(camera, hero.position), enemies)
 			living.append(hero)
+	for shot in shots.get_children():
+		shot.advance(dt)
 	for enemy in enemies:
 		if enemy.hp > 0:
 			enemy.tick(dt, pursuit(enemy, living), living)

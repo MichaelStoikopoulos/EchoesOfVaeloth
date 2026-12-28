@@ -1,6 +1,6 @@
 # Prototype architecture
 
-`main.tscn` starts Greyhaven. The session owns party slots, enemies, camera and the combat clock. One local Durgan is playable. The roster accepts three sources. Joining, replication and remote authority remain future work.
+`main.tscn` starts Greyhaven. The session owns party slots, enemies, camera and the combat clock. One local hero is playable. The scene tree keeps the selected hero through encounter restarts. The roster accepts three sources. Joining, replication and remote authority remain future work.
 
 ## Physics tick
 
@@ -8,6 +8,10 @@
 2. `game/session.gd` advances heroes, then gives alerted sentinels commands toward the nearest living hero. It passes only opposing targets to each fighter.
 3. `game/fighter.gd` owns per-actor timers, HP, Rage and velocity. An attack commits to its direction, checks a cone once at contact and recovers. A perfect block or heavy strike can interrupt a sentinel. Shared `game/combat_rules.gd` settings hold tuning values only.
 4. A fighter emits an impact signal. The session briefly holds simulation ticks while the UI and presentation continue. Restart remains available. The camera tracks the party and the HUD reads current values.
+
+## Ranged combat
+
+Kael and Elyndra share `art/ranged.gd` for their pose logic and `art/articulated.gd` with Durgan for materials and foot placement. The fighter emits a shot at release. The session advances each shot along a swept line before sentinel AI runs. Layer 1 includes enemies and stone, layer 2 holds the party and layer 3 also marks solid world geometry for blink sweeps. A blink checks for a clear landing after the wall sweep.
 
 ## Presentation and tests
 

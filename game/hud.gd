@@ -1,8 +1,18 @@
 extends CanvasLayer
 
+const PORTRAITS = {
+	"Durgan": preload("../art/durgan.svg"),
+	"Kael": preload("../art/kael.png"),
+	"Elyndra": preload("../art/elyndra.png")
+}
+const RESOURCES = {"Durgan": "RAGE", "Kael": "STAMINA", "Elyndra": "MANA"}
+const WEAPONS = {"Durgan": "HAMMER + SHIELD", "Kael": "LONGBOW", "Elyndra": "STAFF"}
+const TINTS = {"Durgan": "e48a24", "Kael": "88c64c", "Elyndra": "55bdff"}
+
 var rows: Array[Panel] = []
 var foe_bars: Array[ProgressBar] = []
 var result := Label.new()
+var hint := Label.new()
 
 func bar(parent: Node, widget: ProgressBar, width: int, height: int, tint: String) -> void:
 	parent.add_child(widget)
@@ -88,17 +98,34 @@ func show_party(party: Dictionary, local_slot: int) -> void:
 		health.max_value = hero.maximum
 		health.value = hero.hp
 		var rage: ProgressBar = row.get_node("Rage")
-		rage.max_value = hero.rules.rage_limit
-		rage.value = hero.rage
-		var dwarf: bool = member.hero_name == "Durgan"
-		rage.visible = dwarf
+		var id: String = member.hero_name
+		if row.get_meta("hero", "") != id:
+			row.set_meta("hero", id)
+			rage.get_theme_stylebox("fill").bg_color = Color(TINTS[id])
+			if i == 0:
+				var portrait: TextureRect = row.get_node("Portrait")
+				portrait.texture = PORTRAITS[id]
+				if hero.ranged:
+					var medallion := ShaderMaterial.new()
+					medallion.shader = preload("../art/medallion.gdshader")
+					portrait.material = medallion
+				else:
+					portrait.material = null
+		rage.max_value = hero.rules.pool_size if hero.ranged else hero.rules.rage_limit
+		rage.value = hero.energy if hero.ranged else hero.rage
 		if i == 0:
-			row.get_node("Portrait").visible = dwarf
-			row.get_node("Equipment").text = "RAGE %d    HAMMER + SHIELD" % hero.rage if dwarf else ""
+			row.get_node("Equipment").text = "%s %d    %s" % [RESOURCES[id], rage.value, WEAPONS[id]]
+	hint.visible = slots.size() == 1
 	for i in range(slots.size(), rows.size()):
 		rows[i].hide()
 
 func _ready() -> void:
+	hint.text = "NEW RUN    1 Durgan    2 Kael    3 Elyndra    /    Y"
+	hint.position = Vector2(22, 118)
+	hint.add_theme_font_size_override("font_size", 14)
+	hint.add_theme_constant_override("outline_size", 5)
+	hint.add_theme_color_override("font_color", Color("ffe7b5"))
+	add_child(hint)
 	add_child(result)
 	result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	result.set_anchors_preset(Control.PRESET_CENTER_TOP)

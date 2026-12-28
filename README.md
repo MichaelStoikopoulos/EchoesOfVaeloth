@@ -1,14 +1,16 @@
-# Echoes of Vaeloth · v0.3
+# Echoes of Vaeloth · v0.4
 
-Play Durgan Ironhand in a solo Greyhaven cellar encounter. Defeat three sentinels with a hammer and shield.
+Fight three sentinels in the Greyhaven cellar as one of three solo heroes. The game opens with Durgan. **Choosing a hero starts a fresh encounter.** Restart keeps your selection until you quit.
 
-![Durgan’s in-engine model, seen in a staged close-up](docs/screenshots/v0.3-durgan.png)
+![Staged in-engine lineup of Durgan, Kael and Elyndra](docs/screenshots/v0.4-heroes.png)
 
-The close-up above uses a portrait camera for inspection. Press **Z** or click the **right stick** during play to switch between two distances at the gameplay angle.
+| Key | Hero | Basic attack | Defence |
+| --- | --- | --- | --- |
+| 1 | Durgan Ironhand | Hammer combo | Hold a frontal shield block |
+| 2 | Kael Thornwood | Longbow with unlimited arrows | Roll for 20 Stamina |
+| 3 | Elyndra Vael | Crystal staff bolts | Blink for 15 Mana |
 
-![Godot Compatibility render of Durgan hitting a sentinel during its windup](docs/screenshots/v0.3-combat.png)
-
-This frame comes from a staged hit in the prototype. The red arc shows the next enemy strike. The upper-left panel shows HP, Rage, current weapons and a spell slot that unlocks at level 10 in the planned progression system.
+The lineup is a staged comparison. Co-op and AI companions are future work.
 
 ## Launch
 
@@ -18,8 +20,9 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | --- | --- | --- |
 | Move | WASD | Left stick |
 | Face | Point at the floor near the target’s feet | Right stick, or move with right stick neutral |
-| Swing | Left click | RT / R2 |
-| Block | Space | RB / R1 |
+| Choose hero and restart | 1 / 2 / 3 | Y / Triangle cycles |
+| Attack | Left click | RT / R2 |
+| Defend | Space | RB / R1 |
 | Toggle close view | Z | Right stick click |
 | Restart anytime | R | Start |
 
@@ -33,7 +36,16 @@ This optional launcher automatically runs code from **anyone who can push to mai
 
 The watcher pauses on a different branch, local commits, tracked changes or untracked files. Resolve these yourself or use a separate clean clone. It never stashes, resets or force-pulls. If fetch fails, make sure Git for Windows can run `git fetch origin` in the checkout. Private repositories may need Git Credential Manager sign-in separately from GitHub Desktop. F5 works independently of the launcher.
 
-## First playtest
+## Kael and Elyndra
+
+Aim at a sentinel’s feet and hold attack to repeat. Basic shots are free. Move sideways to keep your distance. Tap defend to evade in the movement direction, or along your aim when stationary. Release and press again for another evade. Finish the current draw or cast before evading.
+
+- Kael recovers 20 Stamina per second after one second without rolling.
+- Elyndra can cross enemies with blink. Walls stop her and an occupied landing shortens the blink. She recovers 2 Mana per second and 1 per staff hit.
+
+Weapon swaps, alternate swords, perfect-dodge bonuses and learned spells are outside this first pass.
+
+## Durgan playtest
 
 1. Close to within two metres. Tap to swing once or hold to chain hits for 24, 24 and 31 damage. The third strike pushes survivors away and interrupts their attacks. Move with them to land the next blow.
 2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. A raised shield leaves your back vulnerable. A committed swing must reach contact before you can block.
@@ -43,7 +55,7 @@ The watcher pauses on a different branch, local commits, tracked changes or untr
 
 ## Tuning and checks
 
-Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, impact pause and damage numbers. Expand Rules for guard, combo, stagger and Rage tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
+Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, impact pause and damage numbers. Expand Rules for guard, combo, stagger, Rage, shot speed, evasion and resource tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
 
 Run from the checkout with Godot on PATH.
 
@@ -53,8 +65,9 @@ godot --headless --quit-after 10
 godot --headless --fixed-fps 60 --script tests/smoke.gd
 godot --headless --fixed-fps 60 --script tests/combat.gd
 godot --headless --fixed-fps 60 --script tests/durgan.gd
+godot --headless --fixed-fps 60 --script tests/heroes.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks and 9 model and camera checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks and 19 hero checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

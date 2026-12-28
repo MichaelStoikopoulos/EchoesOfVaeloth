@@ -65,6 +65,6 @@ func run() -> void:
 		"local hero leads in upper left regardless of slot")
 	check(rows[1].position.y > rows[0].get_rect().end.y and
 		rows[2].position.y > rows[1].get_rect().end.y and
-		rows[2].get_node("Health").value == current_scene.player_health - 15,
+		rows[2].get_node("Health").value == current_scene.kael_health - 15,
 		"companions stack below with independent health")
 	quit(1 if failures else 0)

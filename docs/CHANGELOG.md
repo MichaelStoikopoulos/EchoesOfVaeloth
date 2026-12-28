@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4 · Kael and Elyndra
+
+- Added two selectable solo heroes with original articulated models, animations, portraits and resource bars. Use 1–3 or Y / Triangle to start a new run.
+- Added Kael’s longbow, Stamina recovery and dodge roll, plus Elyndra’s crystal bolts, Mana recovery and blink.
+- Added automated encounter clears for both heroes and checks for defence, collision, selection and restart.
+
 ## v0.3 · Durgan Ironhand
 
 - Replaced the dwarf’s primitive geometry with an original articulated model, copper braids, a split mantle, plate armour, a bound hammer and a brass-ringed shield.

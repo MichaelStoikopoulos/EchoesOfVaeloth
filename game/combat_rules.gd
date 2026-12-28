@@ -24,3 +24,20 @@ extends Resource
 @export var hurt_reward := 2.0
 @export var decay_delay := 10.0
 @export var decay_rate := 5.0
+
+@export_group("Ranged weapons")
+@export var shot_range := 14.0
+@export var arrow_speed := 17.0
+@export var bolt_speed := 12.0
+@export var pool_size := 100.0
+@export_group("Kael")
+@export var roll_cost := 20.0
+@export_range(.1, 1) var roll_time := .38
+@export var roll_distance := 2.45
+@export var stamina_delay := 1.0
+@export var stamina_rate := 20.0
+@export_group("Elyndra")
+@export var blink_cost := 15.0
+@export var blink_distance := 3.2
+@export var mana_rate := 2.0
+@export var mana_per_hit := 1.0
