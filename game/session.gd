@@ -2,6 +2,7 @@ extends Node3D
 
 const Fighter = preload("fighter.gd")
 const PARTY_LIMIT := 3
+const LOCAL_SLOT := 1
 
 @export_group("Durgan")
 @export var player_health := 100
@@ -23,21 +24,21 @@ var enemy := Fighter.new()
 @onready var camera: Camera3D = $Camera
 
 func _ready() -> void:
-	add_player(1,$LocalInput,Vector3(-1,0,-1))
+	add_player(LOCAL_SLOT, $LocalInput, Vector3(-1,0,-1), "Durgan")
 	enemy.setup(true,enemy_health,enemy_speed,enemy_damage,enemy_reach,enemy_interval,enemy_windup)
 	enemy.position = Vector3(-4,0,-4)
 	add_child(enemy)
 	camera.rotation_degrees = Vector3(-50,45,0)
 	camera.position = framing()
 
-func add_player(slot: int, source: Node, spawn: Vector3) -> void:
+func add_player(slot: int, source: Node, spawn: Vector3, hero_name: String) -> void:
 	if party.has(slot) or party.size() >= PARTY_LIMIT:
 		return
 	var hero := Fighter.new()
 	hero.setup(false,player_health,player_speed,player_damage,player_reach,player_interval,player_windup)
 	hero.position = spawn
 	add_child(hero)
-	party[slot] = {"hero":hero,"source":source}
+	party[slot] = {"hero": hero, "source": source, "hero_name": hero_name}
 
 func framing() -> Vector3:
 	var center := Vector3.ZERO
@@ -69,4 +70,4 @@ func _physics_process(dt: float) -> void:
 			"attack":nearest <= enemy.reach*.88
 		},living)
 	camera.position = camera.position.lerp(framing(),1-exp(-8*dt))
-	$HUD.refresh(party[1].hero,enemy,camera)
+	$HUD.refresh(party, LOCAL_SLOT, enemy, camera)

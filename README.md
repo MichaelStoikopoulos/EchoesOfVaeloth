@@ -31,4 +31,4 @@ godot --headless --quit-after 10
 godot --headless --fixed-fps 60 --script tests/smoke.gd
 ```
 
-Check for script errors and seven PASS lines from the smoke test. It exercises pursuit, damage, misses, kills, wall collision, defeat and restart. For a manual pass, strafe while facing the enemy, walk into each wall, verify the camera follows without rotating, clear the room and restart. Repeat with a controller and check stick drift and trigger response.
+Check for script errors and ten PASS lines from the smoke test. It exercises pursuit, damage, misses, kills, wall collision, defeat, restart and party HUD layout. For a manual pass, strafe while facing the enemy, walk into each wall, verify the camera follows without rotating, clear the room and restart. Repeat with a controller and check stick drift and trigger response.

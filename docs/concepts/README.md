@@ -6,7 +6,7 @@ These AI-generated paintings explore a possible visual direction for [the game](
 
 ![Durgan, Kael and Elyndra in full travelling gear](heroes.png)
 
-Look for the shapes that survive at a distance. Durgan has a low stance and round shield, Kael a sweeping moss-green cloak and bow, and Elyndra an ivory collar and tall ring staff. The broken brass ring repeats across their gear. Its meaning is open for discussion.
+Look for the shapes that survive at a distance. Durgan has a low stance and round shield, Kael a sweeping moss-green cloak and bow, and Elyndra an ivory collar and tall ring staff. Elyndra’s fair complexion and high cheekbones frame her wide-set eyes beneath a silver braid. The broken brass ring repeats across their gear. Its meaning is open for discussion.
 
 ## Greyhaven Sluice
 
@@ -16,6 +16,6 @@ Use the warm lamps to mark paths above the cold water. The raised gate, lit fish
 
 ## Cooperative combat and HUD
 
-![Elevated view of a hammer strike with three player panels along the bottom](cooperative-combat.png)
+![Elevated view of a hammer strike with three player panels stacked at the upper left](cooperative-combat.png)
 
-The interrupted rings underfoot match the resource bars. Test their visibility against brass floor details and check potion counts at couch distance. This mockup combines the sluice and store for a composition study. It shows an extra archer and unlocked spell icons. Follow the GDD for the store encounter (one shield bearer and two archers) and show locked slots before level 10.
+The active hero occupies the larger upper-left panel. Companions stack underneath, leaving the bottom edge clear. The playable prototype shows live names and health for occupied slots. Portraits, resources, potions, weapons and spells remain visual targets. The mockup shows unlocked spells. Follow the GDD for locked slots before level 10.

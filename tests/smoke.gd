@@ -50,4 +50,21 @@ func run() -> void:
 	room.set_physics_process(true)
 	await scene_changed
 	check(current_scene.party[1].hero.hp == current_scene.player_health,"restart restores health")
+	await physics_frame
+	await physics_frame
+	var hud = current_scene.get_node("HUD")
+	check(hud.rows.size() == 1, "solo HUD has one panel")
+	current_scene.set_physics_process(false)
+	current_scene.add_player(2, null, Vector3.RIGHT, "Kael")
+	current_scene.add_player(3, null, Vector3.LEFT, "Elyndra")
+	current_scene.party[2].hero.take_hit(15)
+	hud.show_party(current_scene.party, 3)
+	var rows = hud.rows
+	check(rows[0].get_node("Title").text.begins_with("ELYNDRA") and
+		rows[0].position == Vector2(18, 18) and rows[0].size.x > rows[1].size.x,
+		"local hero leads in upper left regardless of slot")
+	check(rows[1].position.y > rows[0].get_rect().end.y and
+		rows[2].position.y > rows[1].get_rect().end.y and
+		rows[2].get_node("Health").value == current_scene.player_health - 15,
+		"companions stack below with independent health")
 	quit(1 if failures else 0)
