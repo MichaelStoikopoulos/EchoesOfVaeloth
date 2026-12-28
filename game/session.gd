@@ -5,6 +5,7 @@ const Fighter = preload("fighter.gd")
 const Rules = preload("combat_rules.gd")
 const Impact = preload("../art/impact.gd")
 const Dungeon = preload("dungeon.gd")
+var benchmark := false
 var dungeon := Dungeon.new()
 var scenery := preload("../art/greyhaven.gd").new()
 @export_range(.8, 2.0) var interaction_radius := 1.65
@@ -62,7 +63,16 @@ func _ready() -> void:
 	add_child(scenery)
 	default_size = camera.size
 	camera.rotation_degrees = Vector3(-50,45,0)
-	if get_tree().has_meta("retry_sluice"):
+	if "--sluice" in OS.get_cmdline_user_args() and not get_tree().has_meta("preview_started"):
+		get_tree().set_meta("preview_started",true)
+		get_tree().set_meta("preview_sluice",true)
+	if get_tree().has_meta("preview_sluice"):
+		get_tree().remove_meta("preview_sluice")
+		benchmark = true
+		dungeon.room = Dungeon.Room.SLUICE
+		dungeon.mural = true
+		dungeon.crank = true
+	elif get_tree().has_meta("retry_sluice"):
 		var retry: Dictionary = get_tree().get_meta("retry_sluice")
 		get_tree().remove_meta("retry_sluice")
 		dungeon = retry.route
@@ -95,6 +105,7 @@ func enter_room() -> void:
 		enemy.impact.connect(on_impact)
 		add_child(enemy)
 		enemies.append(enemy)
+	$Cellar.sluice_lighting(dungeon.room == Dungeon.Room.SLUICE and scenery.detailed)
 	scenery.build(dungeon)
 	camera.position = framing()
 
@@ -175,6 +186,17 @@ func pursuit(enemy: Fighter, living: Array) -> Dictionary:
 	}
 
 func _physics_process(dt: float) -> void:
+	if $LocalInput.preview:
+		get_tree().set_meta("preview_sluice",true)
+		get_tree().reload_current_scene()
+		return
+	if $LocalInput.compare:
+		$LocalInput.compare = false
+		if dungeon.room == Dungeon.Room.SLUICE:
+			scenery.detailed = not scenery.detailed
+			$Cellar.sluice_lighting(scenery.detailed)
+			scenery.build(dungeon)
+			benchmark = true
 	if $LocalInput.choice >= 0:
 		var next: int = $LocalInput.choice
 		if next == HEROES.size():
@@ -216,3 +238,5 @@ func _physics_process(dt: float) -> void:
 	camera.position = camera.position.lerp(framing(), 1 - exp(-camera_follow * dt))
 	camera.size = lerpf(camera.size, close_size if $LocalInput.close_view else default_size, 1 - exp(-camera_follow * dt))
 	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)
+	if benchmark and dungeon.room == Dungeon.Room.SLUICE:
+		$HUD.show_benchmark(scenery.detailed)

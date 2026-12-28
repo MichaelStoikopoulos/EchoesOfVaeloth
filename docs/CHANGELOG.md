@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.0 · Sluice visual benchmark
+
+- Replaced the Sluice floor with normal-mapped slate and added moving jade water, brass mechanisms, warm lamps and three illuminated puzzle symbols.
+- Added surface wear to the heroes and layered armour and weapon details to the sentinels. Collision and attack timing stay the same.
+- Added F7 for a new preview and F8 for an in-place comparison with FPS and draw calls.
+
 ## v0.6.0 · Greyhaven dungeon
 
 - Added the Sluice, Pump Gallery, Smugglers’ Store and Aqueduct to the Cellar run. Each combat area uses the prototype sentinels.

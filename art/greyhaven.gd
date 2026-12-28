@@ -4,6 +4,7 @@ const S = preload("shapes.gd")
 const D = preload("../game/dungeon.gd")
 const GOLD := "bd8c46"
 const IRON := "333946"
+var detailed := true
 var rotors: Array[Node3D] = []
 
 func build(route: D) -> void:
@@ -14,9 +15,14 @@ func build(route: D) -> void:
 		D.Room.CELLAR:
 			shrine(D.NORTH + Vector3.FORWARD*.65)
 		D.Room.SLUICE:
+			S.solid(self,Vector3(0,1,0),Vector3(1.95,2,.48))
+			if detailed:
+				var sluice := preload("sluice.gd").new()
+				add_child(sluice)
+				sluice.build(route)
+				return
 			for x in [-4.5,4.5]:
 				channel(x,route.step)
-			S.solid(self,Vector3(0,1,0),Vector3(1.95,2,.48))
 			wheel(Vector3(0,1.08,0),1.0,route.crank)
 			for i in 3:
 				var pos: Vector3 = D.PLATES[i]

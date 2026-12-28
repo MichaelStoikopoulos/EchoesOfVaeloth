@@ -147,7 +147,7 @@ func _ready() -> void:
 	prompt.offset_top = -76
 	add_child(guide)
 	guide.hide()
-	hint.text = "NEW RUN    1 Durgan    2 Kael    3 Elyndra    /    Y\nSWAP WEAPON    Q    /    LB"
+	hint.text = "NEW RUN    1 Durgan    2 Kael    3 Elyndra    /    Y\nSWAP WEAPON    Q    /    LB     ·     F7   New Sluice preview"
 	hint.position = Vector2(22, 118)
 	hint.add_theme_font_size_override("font_size", 14)
 	hint.add_theme_constant_override("outline_size", 5)
@@ -225,3 +225,9 @@ func route(dungeon: Dungeon, actions: Dictionary, nearby: String, camera: Camera
 		marker.modulate = Color("95ffda") if action == nearby else Color.WHITE
 		var point := camera.unproject_position(actions[action] + Vector3.UP*1.35)
 		marker.position = (point-marker.size*.5).clamp(Vector2(12,120),viewport-marker.size-Vector2(12,90))
+
+func show_benchmark(detailed: bool) -> void:
+	hint.visible = true
+	hint.text = "%s   ·   %d FPS   ·   %d draws\nF8   Compare     Z   Zoom     R   New run" % [
+		"Wet slate" if detailed else "Original", Engine.get_frames_per_second(),
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)]

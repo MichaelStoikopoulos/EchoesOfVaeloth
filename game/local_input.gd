@@ -10,6 +10,8 @@ var aim_height := 0.0
 var pointer := true
 var queued := false
 var swap_requested := false
+var preview := false
+var compare := false
 var interact := false
 var restart := false
 var choice := -1
@@ -17,6 +19,10 @@ var close_view := false
 
 func _input(event: InputEvent) -> void:
 	if keyboard and event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode == KEY_F7:
+			preview = true
+		if event.physical_keycode == KEY_F8:
+			compare = true
 		if event.physical_keycode == KEY_E:
 			interact = true
 		if event.physical_keycode == KEY_Q:

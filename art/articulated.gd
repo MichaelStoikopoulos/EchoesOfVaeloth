@@ -29,6 +29,7 @@ func assemble(scene: PackedScene) -> void:
 			if not finishes.has(base):
 				var mat := ShaderMaterial.new()
 				mat.shader = preload("patina.gdshader")
+				mat.set_shader_parameter("mineral",preload("mineral.png"))
 				mat.set_shader_parameter("metal", base.metallic)
 				mat.set_shader_parameter("finish", base.roughness)
 				finishes[base] = mat

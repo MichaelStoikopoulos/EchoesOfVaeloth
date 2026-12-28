@@ -2,6 +2,10 @@ extends Node3D
 
 const S = preload("shapes.gd")
 const SLATE = ["41494c","424849","454d51","464d50"]
+var paving := Node3D.new()
+var sun := DirectionalLight3D.new()
+var rim := DirectionalLight3D.new()
+var env := WorldEnvironment.new()
 var grain: ImageTexture
 var stones := {}
 var fires: Array[OmniLight3D] = []
@@ -17,13 +21,14 @@ func _ready() -> void:
 	surface.generate_mipmaps()
 	grain = ImageTexture.create_from_image(surface)
 	S.solid(self, Vector3(0,-0.2,0), Vector3(16,0.4,16))
+	add_child(paving)
 	for z in range(-8, 8):
 		var x := -8.0
 		while x < 8:
 			var width := rng.randf_range(.96, 1.75)
 			if 8 - x - width < .67:
 				width = 8 - x
-			masonry(self, Vector3(x + width/2, -.1, z+.5), Vector3(width-.014, .2, .986))
+			masonry(paving, Vector3(x + width/2, -.1, z+.5), Vector3(width-.014, .2, .986))
 			x += width
 	for i in 4:
 		wall(i)
@@ -32,25 +37,22 @@ func _ready() -> void:
 	for d in [4.6,4.42,3.98,3.9]:
 		height += .007
 		if d == 4.6 or d == 3.98:
-			S.part(self, Vector3(0,height,0), Vector3(d,.006,d), "94683c",48)
+			S.part(paving, Vector3(0,height,0), Vector3(d,.006,d), "94683c",48)
 		else:
-			masonry(self, Vector3(0,height,0), Vector3(d,.006,d), 48, "323f44")
+			masonry(paving, Vector3(0,height,0), Vector3(d,.006,d), 48, "323f44")
 	for i in 8:
 		var angle := i*PI/4
-		S.part(self,Vector3(sin(angle),.034,cos(angle))*Vector3(2.1,1,2.1), Vector3(.16,.01,.16),"d2ac61").rotation.y = angle+PI/4
-	var sun := DirectionalLight3D.new()
+		S.part(paving,Vector3(sin(angle),.034,cos(angle))*Vector3(2.1,1,2.1), Vector3(.16,.01,.16),"d2ac61").rotation.y = angle+PI/4
 	sun.rotation_degrees = Vector3(-55,-35,0)
 	sun.light_color = Color("ddf2ff")
 	sun.light_energy = 1.0
 	sun.shadow_enabled = true
 	add_child(sun)
-	var env := WorldEnvironment.new()
 	env.environment = Environment.new()
 	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.environment.ambient_light_color = Color("bacde0")
 	env.environment.ambient_light_energy = .43
 	add_child(env)
-	var rim := DirectionalLight3D.new()
 	rim.rotation_degrees = Vector3(-32, 145, 0)
 	rim.light_color = Color("ffdeb8")
 	rim.light_energy = .31
@@ -117,3 +119,10 @@ func wall(index: int) -> void:
 		S.part(side,Vector3(1.2*cos(a),1.65+1.2*sin(a),-7.8),Vector3(.46,.3,.5),stone()).rotation.z = a
 	for x in [-1.2,1.2]:
 		S.part(side,Vector3(x,.8,-7.8),Vector3(.46,1.6,.5),stone())
+
+func sluice_lighting(enabled: bool) -> void:
+	paving.visible = not enabled
+	sun.light_energy = .59 if enabled else 1.0
+	sun.light_color = Color("a3d8ed") if enabled else Color("ddf2ff")
+	rim.light_energy = .18 if enabled else .31
+	env.environment.ambient_light_energy = .31 if enabled else .43

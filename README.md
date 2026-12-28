@@ -1,8 +1,8 @@
-# Echoes of Vaeloth · v0.6.0
+# Echoes of Vaeloth · v0.7.0
 
 Explore five connected areas of Greyhaven as one of three solo heroes. The game opens with Durgan. **Choosing a hero starts a fresh run.** Restart keeps your selection until you quit.
 
-![Durgan at the Greyhaven sluice wheel](docs/screenshots/v0.6-sluice.png)
+![Durgan at the Greyhaven sluice wheel](docs/screenshots/v0.7-sluice.png)
 
 | Key | Hero | Starting set | Alternate set | Defence |
 | --- | --- | --- | --- | --- |
@@ -27,6 +27,12 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | Toggle close view | Z | Right stick click |
 | Interact at a marker | E | A / Cross |
 | Retry after death or start a fresh run while alive | R | Start |
+
+## Sluice visual benchmark
+
+Press **F7** in the running game to start a **fresh preview** with both clues unlocked. This replaces the current run. Alternatively launch directly with `godot --path . -- --sluice`. Normal F5 play still begins in the Cellar and uses the detailed Sluice.
+
+**F8** in the Sluice compares the updated room and the original blockout at the same position. Watch FPS and draw calls for several seconds at each setting, then repeat with **Z** for a closer view. Keep the resolution and camera fixed between samples. **R** starts a fresh Cellar run.
 
 ## Greyhaven playtest
 
@@ -94,8 +100,9 @@ godot --headless --fixed-fps 60 --script tests/heroes.gd
 godot --headless --fixed-fps 60 --script tests/ranged.gd
 godot --headless --fixed-fps 60 --script tests/weapons.gd
 godot --headless --fixed-fps 60 --script tests/dungeon.gd
+godot --headless --fixed-fps 60 --script tests/sluice.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks, 21 ranged checks, 36 weapon checks and 22 dungeon checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks, 21 ranged checks, 36 weapon checks, 22 dungeon checks and 9 benchmark checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

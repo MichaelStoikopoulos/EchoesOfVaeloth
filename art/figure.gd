@@ -11,8 +11,8 @@ var parts: Array[MeshInstance3D] = []
 
 func build() -> void:
 	var cloth := "83273b"
-	var steel := "473747"
-	var trim := "a6493b"
+	var steel := "475060"
+	var trim := "a76238"
 	scale = Vector3(.92,1.25,.92)
 	for sign_x in [-1,1]:
 		boots.append(S.part(self,Vector3(sign_x*.17,.18,0),Vector3(.26,.36,.34),"332127"))
@@ -36,6 +36,30 @@ func build() -> void:
 	S.part(arm,Vector3(.33,0,-1.23),Vector3(.54,.31,.29),steel)
 	S.part(arm,Vector3(.33,0,-1.23),Vector3(.13,.35,.32),trim)
 
+	# Layered bevor, cheek plates and a narrow visor leave the red eyes visible.
+	for side in [-1,1]:
+		S.part(self,Vector3(.228*side,1.078,-.195),Vector3(.11,.24,.13),steel).rotation.z = -.16*side
+		S.part(self,Vector3(.162*side,1.157,-.24),Vector3(.27,.055,.08),trim).rotation.z = .14*side
+		S.part(self,Vector3(.39*side,.76,-.105),Vector3(.23,.18,.24),steel,8)
+		S.part(self,Vector3(.29*side,.67,-.18),Vector3(.09,.31,.06),trim).rotation.z = -.22*side
+		S.part(self,Vector3(.17*side,.26,-.04),Vector3(.24,.17,.28),steel,8)
+		S.part(arm,Vector3(.33+.223*side,0,-1.23),Vector3(.065,.34,.31),trim)
+	S.part(self,Vector3(0,1.036,-.236),Vector3(.31,.102,.11),steel,8)
+	S.part(self,Vector3(0,1.13,-.274),Vector3(.054,.22,.07),trim)
+	S.part(self,Vector3(0,.81,-.31),Vector3(.15,.15,.046),trim).rotation.z = PI/4
+	S.part(self,Vector3(0,.81,-.34),Vector3(.07,.07,.032),"ed4127",0,true).rotation.z = PI/4
+	var finishes := {}
+	for piece in find_children("*","MeshInstance3D",true,false):
+		var paint: StandardMaterial3D = piece.material_override
+		var color := paint.albedo_color.to_html(false)
+		if color in [steel,trim]:
+			if not finishes.has(color):
+				var finish := ShaderMaterial.new()
+				finish.shader = preload("patina_metal.gdshader")
+				finish.set_shader_parameter("mineral",preload("mineral.png"))
+				finish.set_shader_parameter("tint",paint.albedo_color)
+				finishes[color] = finish
+			piece.material_override = finishes[color]
 	prepare_flash()
 	arm.add_child(trail)
 	arc(trail, 1.18, 1.38, -.85, .26, Color("ffd575aa"))

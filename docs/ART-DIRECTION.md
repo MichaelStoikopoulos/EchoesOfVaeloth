@@ -6,6 +6,14 @@ Use the [visual studies](concepts/README.md) for the target look and the [v0.3 f
 
 Wet slate, tarnished brass, reflected jade water and warm lanterns mark the route through the sluice. Use the broken ring motif on mechanisms and equipment. Leave clear stone around the fighting area. Show corruption sparingly in black crystal deposits.
 
+### Sluice material study · v0.7
+
+[In-engine view](screenshots/v0.7-sluice.png) · [Earlier room](screenshots/v0.6-sluice.png)
+
+Use F7 to start a new Sluice preview and F8 for the original room at the same angle. The water and wet highlights are stylized shader effects. The main mechanism, channels, lamp cages and floor plates use repeated meshes batched by material. Floor collision stays on the shared shell.
+
+Regenerate the two seamless 1024 px maps with `python3 art/source/slate.py` using NumPy, SciPy and Pillow. The game uses the checked-in textures directly. Flags stores tangent normal XY and stone brightness. Mineral stores rock strata, fine grain and broad damp patches. Keep the packed maps in linear space with mipmaps enabled.
+
 ## Heroes and combat
 
 Durgan reads as a broad teal silhouette with a copper beard, round shield and square hammer. Preserve Kael’s green cloak and longbow and Elyndra’s fair complexion, silver braid, ivory collar and indigo coat. Compare all three at gameplay scale before adding small details.
