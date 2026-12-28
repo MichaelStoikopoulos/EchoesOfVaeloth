@@ -4,7 +4,10 @@ const LocalInput = preload("local_input.gd")
 const Fighter = preload("fighter.gd")
 const Rules = preload("combat_rules.gd")
 const Impact = preload("../art/impact.gd")
-const SPAWNS = [Vector3(-4,0,-4), Vector3(4,0,-2), Vector3(-2,0,5)]
+const Dungeon = preload("dungeon.gd")
+var dungeon := Dungeon.new()
+var scenery := preload("../art/greyhaven.gd").new()
+@export_range(.8, 2.0) var interaction_radius := 1.65
 const PARTY_LIMIT := 3
 const Shot = preload("shot.gd")
 const HEROES = ["Durgan", "Kael", "Elyndra"]
@@ -56,18 +59,68 @@ func _ready() -> void:
 	selection = get_tree().get_meta("cellar_hero", 0)
 	add_child(shots)
 	add_player(LOCAL_SLOT, $LocalInput, Vector3(-1,0,-1), HEROES[selection])
-	for i in enemy_count:
+	add_child(scenery)
+	default_size = camera.size
+	camera.rotation_degrees = Vector3(-50,45,0)
+	if get_tree().has_meta("retry_sluice"):
+		var retry: Dictionary = get_tree().get_meta("retry_sluice")
+		get_tree().remove_meta("retry_sluice")
+		dungeon = retry.route
+		dungeon.room = Dungeon.Room.SLUICE
+		dungeon.announce("Checkpoint restored")
+		if retry.secondary:
+			party[LOCAL_SLOT].hero.swap_weapon()
+	enter_room()
+	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)
+
+func enter_room() -> void:
+	for enemy in enemies:
+		enemy.queue_free()
+	enemies.clear()
+	for shot in shots.get_children():
+		shot.queue_free()
+	var hero: Fighter = party[LOCAL_SLOT].hero
+	if dungeon.room == Dungeon.Room.SLUICE:
+		hero.position = Vector3(2.25,0,2.25)
+		hero.hp = hero.maximum
+	elif dungeon.room != Dungeon.Room.CELLAR:
+		hero.position = Vector3(1,0,1.8)
+	hero.velocity = Vector3.ZERO
+	hero.buffered = 0
+	for i in mini(enemy_count, Dungeon.SPAWNS[dungeon.room].size()):
 		var enemy := Fighter.new()
 		enemy.setup(true, enemy_health, enemy_speed, enemy_damage, enemy_reach,
 			enemy_interval, enemy_windup, rules)
-		enemy.position = SPAWNS[i]
+		enemy.position = Dungeon.SPAWNS[dungeon.room][i]
 		enemy.impact.connect(on_impact)
 		add_child(enemy)
 		enemies.append(enemy)
-	default_size = camera.size
-	camera.rotation_degrees = Vector3(-50,45,0)
+	scenery.build(dungeon)
 	camera.position = framing()
-	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)
+
+func navigate(dt: float) -> void:
+	var hero: Fighter = party[LOCAL_SLOT].hero
+	dungeon.notice_left -= dt
+	var pressed: bool = $LocalInput.interact
+	$LocalInput.interact = false
+	var actions := {}
+	if hero.hp > 0 and not enemies.any(func(enemy): return enemy.hp > 0):
+		actions = dungeon.actions()
+	var nearby := ""
+	for action in actions:
+		if hero.position.distance_to(actions[action]) <= interaction_radius:
+			nearby = action
+			break
+	if pressed and nearby and not hero.pending and hero.evade_left <= 0:
+		var previous := dungeon.room
+		dungeon.interact(nearby)
+		if previous != dungeon.room:
+			enter_room()
+		else:
+			scenery.build(dungeon)
+		actions = dungeon.actions() if enemies.is_empty() else {}
+		nearby = ""
+	$HUD.route(dungeon,actions,nearby,camera,hero.hp > 0)
 
 func add_player(slot: int, source: Node, spawn: Vector3, hero_name: String) -> void:
 	if party.has(slot) or party.size() >= PARTY_LIMIT:
@@ -130,7 +183,12 @@ func _physics_process(dt: float) -> void:
 		get_tree().reload_current_scene()
 		return
 	if $LocalInput.restart:
+		var local: Fighter = party[LOCAL_SLOT].hero
+		if local.hp <= 0 and dungeon.room != Dungeon.Room.CELLAR:
+			get_tree().set_meta("retry_sluice", {"route": dungeon, "secondary": local.secondary})
 		get_tree().reload_current_scene()
+		return
+	if dungeon.finished:
 		return
 	if pause_left > 0:
 		pause_left -= dt
@@ -154,6 +212,7 @@ func _physics_process(dt: float) -> void:
 		if enemy.hp > 0:
 			enemy.tick(dt, pursuit(enemy, living), living)
 		living = living.filter(func(hero): return hero.hp > 0)
+	navigate(dt)
 	camera.position = camera.position.lerp(framing(), 1 - exp(-camera_follow * dt))
 	camera.size = lerpf(camera.size, close_size if $LocalInput.close_view else default_size, 1 - exp(-camera_follow * dt))
 	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)

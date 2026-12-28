@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6.0 · Greyhaven dungeon
+
+- Added the Sluice, Pump Gallery, Smugglers’ Store and Aqueduct to the Cellar run. Each combat area uses the prototype sentinels.
+- Interact with E or A / Cross to travel, recover the crank, read the mural and operate the three gates.
+- Added moving water, wheels, a shrine checkpoint, objective markers and an ending at the Sanctuary gate.
+- Retry after death within a run. Disk saves, treasure, the chapel and the Gatekeeper fight remain future work.
+
 ## v0.5.0 · Weapon switching
 
 - Q or LB / L1 switches sets in combat. Each hero keeps their resources, cooldowns and defence.

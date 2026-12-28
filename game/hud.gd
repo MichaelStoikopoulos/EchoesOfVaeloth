@@ -15,6 +15,12 @@ var rows: Array[Panel] = []
 var foe_bars: Array[ProgressBar] = []
 var result := Label.new()
 var hint := Label.new()
+const Dungeon = preload("dungeon.gd")
+var zone := Label.new()
+var prompt := Label.new()
+var markers: Array[Label] = []
+var current_room := Dungeon.Room.CELLAR
+var complete := false
 
 func bar(parent: Node, widget: ProgressBar, width: int, height: int, tint: String) -> void:
 	parent.add_child(widget)
@@ -123,11 +129,22 @@ func show_party(party: Dictionary, local_slot: int) -> void:
 				equipment.text += "  ·  %d/shot" % hero.shot_cost()
 				equipment.add_theme_color_override("font_color",
 					Color("ff846a") if hero.energy < hero.shot_cost() else Color(TINTS[id]))
-	hint.visible = slots.size() == 1
+	hint.visible = slots.size() == 1 and current_room == Dungeon.Room.CELLAR
 	for i in range(slots.size(), rows.size()):
 		rows[i].hide()
 
 func _ready() -> void:
+	style_label(zone, 18)
+	zone.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	zone.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	zone.position = Vector2(get_viewport().get_visible_rect().size.x-500,20)
+	zone.size.x = 475
+	style_label(prompt,20)
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	prompt.offset_left = -360
+	prompt.offset_right = 360
+	prompt.offset_top = -76
 	add_child(guide)
 	guide.hide()
 	hint.text = "NEW RUN    1 Durgan    2 Kael    3 Elyndra    /    Y\nSWAP WEAPON    Q    /    LB"
@@ -150,6 +167,8 @@ func refresh(party: Dictionary, local_slot: int, enemies: Array, camera: Camera3
 	show_party(party, local_slot)
 	var hero = party[local_slot].hero
 	var cleared := true
+	for bar_index in range(enemies.size(),foe_bars.size()):
+		foe_bars[bar_index].hide()
 	for i in enemies.size():
 		if i == foe_bars.size():
 			var widget := ProgressBar.new()
@@ -166,5 +185,43 @@ func refresh(party: Dictionary, local_slot: int, enemies: Array, camera: Camera3
 	guide.visible = hero.ranged and hero.pending and hero.hp > 0 and hero.evade_left <= 0 and not cleared
 	if guide.visible:
 		guide.update_line(hero, camera)
-	if not hero.hp or cleared:
-		result.text = ("CELLAR CLEARED" if hero.hp else "FALLEN") + "\nR  /  Start to retry"
+	result.text = ""
+	if not hero.hp:
+		result.text = "FALLEN\nR  /  Start to retry" if current_room == Dungeon.Room.CELLAR else "FALLEN\nR  /  Start to return to the Sluice"
+	elif complete:
+		result.text = "SANCTUARY REACHED\nGreyhaven complete  ·  R / Start for a new run"
+	elif cleared and current_room == Dungeon.Room.CELLAR:
+		result.text = "CELLAR CLEARED"
+
+func style_label(label: Label, font_size: int) -> void:
+	add_child(label)
+	label.add_theme_font_size_override("font_size",font_size)
+	label.add_theme_constant_override("outline_size",6)
+	label.add_theme_color_override("font_color",Color("ffdf99"))
+
+func route(dungeon: Dungeon, actions: Dictionary, nearby: String, camera: Camera3D, alive: bool) -> void:
+	current_room = dungeon.room
+	complete = dungeon.finished
+	zone.text = "GREYHAVEN   /   " + Dungeon.NAMES[current_room].to_upper()
+	if not complete:
+		zone.text += "\n" + dungeon.objective()
+	prompt.text = dungeon.notice if dungeon.notice_left > 0 and alive else ""
+	if nearby:
+		prompt.text = "E  /  A     " + nearby
+	var viewport := get_viewport().get_visible_rect().size
+	for marker in markers:
+		marker.hide()
+	var index := 0
+	for action in actions:
+		if markers.size() == index:
+			var label := Label.new()
+			style_label(label,16)
+			markers.append(label)
+		var marker := markers[index]
+		index += 1
+		marker.show()
+		marker.text = "◆  " + action
+		marker.reset_size()
+		marker.modulate = Color("95ffda") if action == nearby else Color.WHITE
+		var point := camera.unproject_position(actions[action] + Vector3.UP*1.35)
+		marker.position = (point-marker.size*.5).clamp(Vector2(12,120),viewport-marker.size-Vector2(12,90))

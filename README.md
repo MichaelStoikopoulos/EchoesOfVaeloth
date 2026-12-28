@@ -1,8 +1,8 @@
-# Echoes of Vaeloth · v0.5.0
+# Echoes of Vaeloth · v0.6.0
 
-Fight three sentinels in the Greyhaven cellar as one of three solo heroes. The game opens with Durgan. **Choosing a hero starts a fresh encounter.** Restart keeps your selection until you quit.
+Explore five connected areas of Greyhaven as one of three solo heroes. The game opens with Durgan. **Choosing a hero starts a fresh run.** Restart keeps your selection until you quit.
 
-![Staged in-engine lineup of Durgan, Kael and Elyndra](docs/screenshots/v0.5-weapons.png)
+![Durgan at the Greyhaven sluice wheel](docs/screenshots/v0.6-sluice.png)
 
 | Key | Hero | Starting set | Alternate set | Defence |
 | --- | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ Fight three sentinels in the Greyhaven cellar as one of three solo heroes. The g
 | 2 | Kael Thornwood | Longbow · 8 Stamina per arrow | Greatsword | Roll for 20 Stamina |
 | 3 | Elyndra Vael | Crystal staff · 10 Mana per bolt | One-handed sword | Blink for 15 Mana |
 
-The lineup shows all three alternate weapons in a staged comparison. Co-op and AI companions are future work.
+[View the alternate weapon lineup](docs/screenshots/v0.5-weapons.png). Co-op and AI companions are future work.
 
 ## Launch
 
@@ -25,7 +25,17 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | Attack | Left click | RT / R2 |
 | Defend | Space | RB / R1 |
 | Toggle close view | Z | Right stick click |
-| Restart anytime | R | Start |
+| Interact at a marker | E | A / Cross |
+| Retry after death or start a fresh run while alive | R | Start |
+
+## Greyhaven playtest
+
+1. Defeat the Cellar sentinels. Approach the glowing shrine and press **E / A** to activate the Sluice checkpoint.
+2. Follow the gold markers to the Pump Gallery and Smugglers’ Store in either order. Clear each encounter, then interact with its marker to collect the mural clue or brass crank and return. The Sluice restores health on arrival.
+3. Approach each symbol around the wheel and interact in the order suggested by the mural. A mistake refills the channels and resets only the sequence.
+4. Take the Aqueduct exit, clear the final encounter and interact at the Sanctuary gate to end the prototype.
+
+After death, **R / Start** restores full health at the last checkpoint. The equipped weapon, collected objectives and solved gates carry over. The unfinished encounter resets. Before the shrine you restart in the Cellar. Checkpoints last only for this run. Restarting while alive, changing hero or quitting clears progress.
 
 ## Windows • Watch and Play
 
@@ -66,7 +76,7 @@ Perfect-dodge bonuses and learned spells are outside this first pass.
 2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. A raised shield leaves your back vulnerable. A committed swing must reach contact before you can block.
 3. Raise your shield in the final 0.18 seconds before impact to stagger the attacker. Look for the blue PERFECT message. Holding early gives a normal BLOCK.
 4. Watch the amber meter. Gain 3 Rage per block or heavy hit, 2 when hurt and 10 per kill. Rage decays after ten seconds without combat contact. Spending Rage and learning spells come later.
-5. Defeat all three sentinels or fall, then restart. For timing practice, select Greyhaven in `main.tscn`, change Enemy Count to 1 and run again.
+5. Defeat all three sentinels and use the shrine to continue. For timing practice, select Greyhaven in `main.tscn`, change Enemy Count to 1 and run again.
 
 ## Tuning and checks
 
@@ -83,8 +93,9 @@ godot --headless --fixed-fps 60 --script tests/durgan.gd
 godot --headless --fixed-fps 60 --script tests/heroes.gd
 godot --headless --fixed-fps 60 --script tests/ranged.gd
 godot --headless --fixed-fps 60 --script tests/weapons.gd
+godot --headless --fixed-fps 60 --script tests/dungeon.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks, 21 ranged checks and 36 weapon checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks, 21 ranged checks, 36 weapon checks and 22 dungeon checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

@@ -2,6 +2,12 @@
 
 `main.tscn` starts Greyhaven. The session owns party slots, enemies, camera and the combat clock. One local hero is playable. The scene tree keeps the selected hero through encounter restarts. The roster accepts three sources. Joining, replication and remote authority remain future work.
 
+## Greyhaven route
+
+`game/dungeon.gd` holds the room, branch discoveries and gate sequence for one run. The session accepts an interaction only in reach after combat. It reuses the cellar shell, replaces encounters and projectiles, and rebuilds room props through `art/greyhaven.gd`. The hero stays in the scene during travel. The Sluice is a safe checkpoint.
+
+On a post-shrine death, retry passes the route and weapon selection through SceneTree metadata once. Scene reload creates a fresh fighter and clears transient combat state. There is no disk save. A live restart or hero change starts a fresh route.
+
 ## Physics tick
 
 1. `game/local_input.gd` converts keyboard, pointer or controller state to world-space movement and aim, attack, block and an optional turn multiplier. A future remote input source can supply the same command shape.

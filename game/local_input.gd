@@ -10,18 +10,23 @@ var aim_height := 0.0
 var pointer := true
 var queued := false
 var swap_requested := false
+var interact := false
 var restart := false
 var choice := -1
 var close_view := false
 
 func _input(event: InputEvent) -> void:
 	if keyboard and event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode == KEY_E:
+			interact = true
 		if event.physical_keycode == KEY_Q:
 			swap_requested = true
 		if event.physical_keycode in [KEY_1, KEY_2, KEY_3]:
 			choice = event.physical_keycode - KEY_1
 	if event is InputEventJoypadButton and event.device == device and event.pressed and event.button_index == JOY_BUTTON_Y:
 		choice = 3
+	if event is InputEventJoypadButton and event.device == device and event.pressed and event.button_index == JOY_BUTTON_A:
+		interact = true
 	if event is InputEventJoypadButton and event.device == device and event.pressed and event.button_index == JOY_BUTTON_LEFT_SHOULDER:
 		swap_requested = true
 	if keyboard and event is InputEventKey and event.physical_keycode == KEY_Z and event.pressed and not event.echo:
