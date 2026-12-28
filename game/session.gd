@@ -11,6 +11,8 @@ const LOCAL_SLOT := 1
 @export var damage_numbers := true
 @export var hit_pause := .045
 @export var camera_follow := 6.0
+@export_range(3.0, 10.0) var close_size := 5.5
+var default_size: float
 @export_group("Durgan")
 @export var player_health := 100
 @export var player_speed := 4.6
@@ -43,6 +45,7 @@ func _ready() -> void:
 		enemy.impact.connect(on_impact)
 		add_child(enemy)
 		enemies.append(enemy)
+	default_size = camera.size
 	camera.rotation_degrees = Vector3(-50,45,0)
 	camera.position = framing()
 	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)
@@ -105,4 +108,5 @@ func _physics_process(dt: float) -> void:
 			enemy.tick(dt, pursuit(enemy, living), living)
 		living = living.filter(func(hero): return hero.hp > 0)
 	camera.position = camera.position.lerp(framing(), 1 - exp(-camera_follow * dt))
+	camera.size = lerpf(camera.size, close_size if $LocalInput.close_view else default_size, 1 - exp(-camera_follow * dt))
 	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)

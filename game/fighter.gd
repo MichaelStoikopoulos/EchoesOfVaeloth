@@ -4,7 +4,8 @@ signal impact(point: Vector3, caption: String, tint: Color, strong: bool)
 
 const Rules = preload("combat_rules.gd")
 const Figure = preload("../art/figure.gd")
-var model := Figure.new()
+const Durgan = preload("../art/durgan.gd")
+var model: Figure
 var rules: Rules
 var hostile: bool
 var alert := false
@@ -49,8 +50,9 @@ func setup(foe: bool, health: int, pace: float, damage: int, distance: float, in
 	collider.shape = shape
 	collider.position.y = .65
 	add_child(collider)
+	model = Figure.new() if foe else Durgan.new()
 	add_child(model)
-	model.build(foe)
+	model.build()
 	if foe:
 		model.telegraph(reach)
 
@@ -118,7 +120,7 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 			if target.hp > 0 and offset.length() <= reach and -basis.z.dot(offset.normalized()) >= .5:
 				target.receive_strike(self)
 	var progress := elapsed / maxf(swing_delay, .001)
-	model.animate(dt, velocity.length(), progress if progress < 2 and stagger <= 0 else -1.0,
+	model.animate(dt, basis.inverse() * get_real_velocity(), progress if progress < 2 and stagger <= 0 else -1.0,
 		hurt > 0, blocking, stagger > 0, combo)
 
 func earn(amount: float) -> void:

@@ -11,6 +11,6 @@
 
 ## Presentation and tests
 
-`art/cellar.gd` creates the room and static colliders. `art/figure.gd` owns procedural poses, shield and attack indicators. `art/impact.gd` creates transient labels and sparks. The HUD uses an original SVG portrait. Concept art and documentation screenshots have separate Godot import exclusions.
+`art/cellar.gd` creates the room and static colliders. `art/figure.gd` provides the sentinel model and shared hit, fall and trail effects. Its Durgan subclass in `art/durgan.gd` poses the GLB hierarchy using local movement and normalized attack progress. At progress 1 the hammer reaches the target direction. A two-segment leg solve places each boot, and the arms carry the shield and hammer independently of the collider. `art/impact.gd` creates transient labels and sparks. The HUD uses an original SVG portrait. Concept art and documentation screenshots have separate Godot import exclusions.
 
 Run the [README checks](../README.md) after changes. Smoke tests cover integration and party panel order. Combat tests check individual timing rules, then drive a fresh encounter through the same command interface used by local input.

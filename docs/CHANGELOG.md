@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3 · Durgan Ironhand
+
+- Replaced the dwarf’s primitive geometry with an original articulated model, copper braids, a split mantle, plate armour, a bound hammer and a brass-ringed shield.
+- Added idle breathing, directional stepping, raised guard, alternating swings and an overhead finisher. Damage, input timing and collision shapes remain unchanged.
+- Added an optional closer camera distance on Z or right stick click. The default view still covers the full encounter.
+- Added dressed stone, contact shadows, subtle torch flicker and a warm rim light to the test cellar.
+
 ## v0.2 · Combat and movement
 
 - Added acceleration, braking, smooth turning, configurable stick response and camera follow.

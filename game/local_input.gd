@@ -9,8 +9,13 @@ extends Node
 var pointer := true
 var queued := false
 var restart := false
+var close_view := false
 
 func _input(event: InputEvent) -> void:
+	if keyboard and event is InputEventKey and event.physical_keycode == KEY_Z and event.pressed and not event.echo:
+		close_view = not close_view
+	if event is InputEventJoypadButton and event.device == device and event.button_index == JOY_BUTTON_RIGHT_STICK and event.pressed:
+		close_view = not close_view
 	if keyboard and event is InputEventMouse:
 		pointer = true
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

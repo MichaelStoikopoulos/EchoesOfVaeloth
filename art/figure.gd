@@ -1,21 +1,19 @@
 extends Node3D
 
 const S = preload("shapes.gd")
-var arm := Node3D.new()
+var arm: Node3D
 var boots: Array[Node3D] = []
 var phase := 0.0
-var shield: Node3D
 var trail := MeshInstance3D.new()
 var warning: MeshInstance3D
 var flash := StandardMaterial3D.new()
 var parts: Array[MeshInstance3D] = []
 
-func build(foe: bool) -> void:
-	var cloth := "83273b" if foe else "116570"
-	var steel := "473747" if foe else "8697ac"
-	var trim := "a6493b" if foe else "e5ad53"
-	if foe:
-		scale = Vector3(.92,1.25,.92)
+func build() -> void:
+	var cloth := "83273b"
+	var steel := "473747"
+	var trim := "a6493b"
+	scale = Vector3(.92,1.25,.92)
 	for sign_x in [-1,1]:
 		boots.append(S.part(self,Vector3(sign_x*.17,.18,0),Vector3(.26,.36,.34),"332127"))
 		S.part(self,Vector3(sign_x*.38,.86,0),Vector3(.33,.31,.49),steel,8)
@@ -25,14 +23,12 @@ func build(foe: bool) -> void:
 	S.part(self,Vector3(0,.52,-.32),Vector3(.16,.14,.05),trim)
 	S.part(self,Vector3(0,1.09,0),Vector3(.54,.42,.49),"211921",8)
 	for x in [-.1,.1]:
-		S.part(self,Vector3(x,1.1,-.244),Vector3(.09,.048,.045),"ff3939" if foe else "ffebbc",0,true)
-	if not foe:
-		for x in [-.115,0,.115]:
-			S.part(self,Vector3(x,.88,-.298),Vector3(.18,.5-absf(x),.22),"c56029",6)
+		S.part(self,Vector3(x,1.1,-.244),Vector3(.09,.048,.045),"ff3939",0,true)
 	S.part(self,Vector3(0,1.29,0),Vector3(.62,.27,.57),steel,8)
 	S.part(self,Vector3(0,1.21,0),Vector3(.66,.062,.61),trim,8)
 	S.part(self,Vector3(0,1.36,0),Vector3(.08,.15,.57),trim)
 	S.part(self,Vector3(0,.73,.279),Vector3(.58,.68,.08),cloth)
+	arm = Node3D.new()
 	add_child(arm)
 	arm.position.y = .79
 	S.part(arm,Vector3(.33,0,-.38),Vector3(.23,.24,.46),"533329")
@@ -40,22 +36,26 @@ func build(foe: bool) -> void:
 	S.part(arm,Vector3(.33,0,-1.23),Vector3(.54,.31,.29),steel)
 	S.part(arm,Vector3(.33,0,-1.23),Vector3(.13,.35,.32),trim)
 
-	if not foe:
-		shield = Node3D.new()
-		add_child(shield)
-		for y in [0.0, .055, .11]:
-			var width := .84 if y == 0 else (.73 if y < .1 else .27)
-			var disk := S.part(shield, Vector3(0,0,-y), Vector3(width,.085,width),
-				"21515b" if y == .055 else trim, 16)
-			disk.rotation.x = PI/2
-		pose_shield(false)
+	prepare_flash()
+	arm.add_child(trail)
+	arc(trail, 1.18, 1.38, -.85, .26, Color("ffd575aa"))
+	trail.position.y = .04
+
+func prepare_flash() -> void:
+	var shadow := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(1.46, 1.03)
+	shadow.mesh = plane
+	shadow.position.y = .043
+	shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var material := ShaderMaterial.new()
+	material.shader = preload("shade.gdshader")
+	shadow.material_override = material
+	get_parent().add_child(shadow)
 	flash.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	flash.albedo_color = Color("fff3de")
 	for piece in find_children("*", "MeshInstance3D", true, false):
 		parts.append(piece)
-	arm.add_child(trail)
-	arc(trail, 1.18, 1.38, -.85, .26, Color("ffd575aa"))
-	trail.position.y = .04
 
 func telegraph(radius: float) -> void:
 	warning = MeshInstance3D.new()
@@ -79,22 +79,16 @@ func arc(node: MeshInstance3D, inner: float, outer: float, start: float, end: fl
 	node.mesh = mesh
 	node.hide()
 
-func pose_shield(raised: bool) -> void:
-	if not shield:
-		return
-	shield.position = Vector3(-.12,.91,-.61) if raised else Vector3(-.53,.67,-.29)
-	shield.rotation.y = .08 if raised else .92
-
 func cancel_swing() -> void:
 	trail.hide()
 	if warning:
 		warning.hide()
 
-func animate(dt: float, speed: float, swing: float, hurt: bool, guard: bool, stunned: bool, combo: int) -> void:
+func animate(dt: float, motion: Vector3, swing: float, hurt: bool, _guard: bool, stunned: bool, combo: int) -> void:
+	var speed := motion.length()
 	phase += speed * dt * 3
 	for i in 2:
 		boots[i].position.z = sin(phase+i*PI)*minf(.15,speed*.06)
-	pose_shield(guard)
 	var strike := smoothstep(.62, 1.45, swing)
 	var hand := -1.0 if combo == 2 else 1.0
 	arm.rotation.y = -.25 if swing < 0 else lerpf(-1.28, 1.54, strike) * hand
@@ -108,6 +102,9 @@ func animate(dt: float, speed: float, swing: float, hurt: bool, guard: bool, stu
 	rotation.y = arm.rotation.y * .21
 	rotation.x = -.3 if hurt else (.48 if stunned else 0.0)
 	position.y = absf(sin(phase)) * minf(.04,speed*.02)
+	set_flash(hurt)
+
+func set_flash(hurt: bool) -> void:
 	if hurt != (parts[0].material_overlay != null):
 		for part in parts:
 			part.material_overlay = flash if hurt else null

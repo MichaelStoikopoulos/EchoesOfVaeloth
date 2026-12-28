@@ -1,6 +1,6 @@
 # Art direction
 
-Use the [visual studies](concepts/README.md) for the target look and the [v0.2 frame](screenshots/v0.2-combat.png) for the current prototype. Keep the 45° diagonal camera and 50° downward pitch in mind when judging silhouettes.
+Use the [visual studies](concepts/README.md) for the target look and the [v0.3 frame](screenshots/v0.3-combat.png) for the current prototype. Keep the 45° diagonal camera and 50° downward pitch in mind when judging silhouettes.
 
 ## Greyhaven
 
@@ -11,3 +11,18 @@ Wet slate, tarnished brass, reflected jade water and warm lanterns mark the rout
 Durgan reads as a broad teal silhouette with a copper beard, round shield and square hammer. Preserve Kael’s green cloak and longbow and Elyndra’s fair complexion, silver braid, ivory collar and indigo coat. Compare all three at gameplay scale before adding small details.
 
 Keep the local hero above compact companion panels at upper left. Reserve red for danger and health, amber for Rage and blue for shield contact. Pair colours with shape, movement or text. The attack arc brightens before impact and a successful parry interrupts the swing. Check these cues over both dark stone and brightly lit water.
+
+## Durgan model
+
+[In-engine close-up](screenshots/v0.3-durgan.png) · [Combat view](screenshots/v0.3-combat.png)
+
+The first model uses faceted surfaces, vertex colours and rigid articulated meshes. The proportions target a 140 cm dwarf and a 115 cm hammer. Check the shield silhouette from the front and the copper hair and teal mantle from the rear. The concept painting remains the long-term material and detail reference.
+
+Godot imports the committed GLB directly. Blender is only needed to change the source geometry. To regenerate from the repository root with Blender 4.3.2, run the following command and then reimport in Godot.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python art/source/durgan.py
+godot --headless --import
+```
+
+Keep mesh node names, parent relationships and joint pivots in sync with `art/durgan.gd`. Run the model and combat checks before committing a rebuilt GLB.

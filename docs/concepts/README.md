@@ -1,6 +1,6 @@
 # Echoes of Vaeloth · First visual studies
 
-These AI-generated paintings explore a possible visual direction for [the game](../Echoes-of-Vaeloth-GDD.md). The playable prototype still uses placeholder geometry.
+These AI-generated paintings explore a possible visual direction for [the game](../Echoes-of-Vaeloth-GDD.md). The [first in-game Durgan model](../screenshots/v0.3-durgan.png) is playable. The sentinels still use placeholder geometry.
 
 ## Heroes
 

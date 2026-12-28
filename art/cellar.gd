@@ -1,37 +1,82 @@
 extends Node3D
 
 const S = preload("shapes.gd")
-const SLATE = ["434857","525562","565968","494e5b"]
+const SLATE = ["41494c","424849","454d51","464d50"]
+var grain: ImageTexture
+var stones := {}
+var fires: Array[OmniLight3D] = []
+var elapsed := 0.0
 var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	rng.seed = 17
+	var noise := FastNoiseLite.new()
+	noise.frequency = .06
+	noise.fractal_octaves = 5
+	var surface := noise.get_seamless_image(256, 256)
+	surface.generate_mipmaps()
+	grain = ImageTexture.create_from_image(surface)
 	S.solid(self, Vector3(0,-0.2,0), Vector3(16,0.4,16))
-	for x in range(-8,8):
-		for z in range(-8,8):
-			S.part(self, Vector3(x+0.5,-0.1,z+0.5), Vector3(.982,.2,.982), stone())
+	for z in range(-8, 8):
+		var x := -8.0
+		while x < 8:
+			var width := rng.randf_range(.96, 1.75)
+			if 8 - x - width < .67:
+				width = 8 - x
+			masonry(self, Vector3(x + width/2, -.1, z+.5), Vector3(width-.014, .2, .986))
+			x += width
 	for i in 4:
 		wall(i)
 	# Inlaid rings around the old drain.
 	var height := 0.0
 	for d in [4.6,4.42,3.98,3.9]:
 		height += .007
-		S.part(self, Vector3(0,height,0), Vector3(d,.006,d), "a28250" if d == 4.6 or d == 3.98 else "313442",32)
+		if d == 4.6 or d == 3.98:
+			S.part(self, Vector3(0,height,0), Vector3(d,.006,d), "94683c",48)
+		else:
+			masonry(self, Vector3(0,height,0), Vector3(d,.006,d), 48, "323f44")
 	for i in 8:
 		var angle := i*PI/4
 		S.part(self,Vector3(sin(angle),.034,cos(angle))*Vector3(2.1,1,2.1), Vector3(.16,.01,.16),"d2ac61").rotation.y = angle+PI/4
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55,-35,0)
-	sun.light_color = Color("cedeff")
-	sun.light_energy = 1.15
+	sun.light_color = Color("ddf2ff")
+	sun.light_energy = 1.0
 	sun.shadow_enabled = true
 	add_child(sun)
 	var env := WorldEnvironment.new()
 	env.environment = Environment.new()
 	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.environment.ambient_light_color = Color("99aed9")
-	env.environment.ambient_light_energy = .46
+	env.environment.ambient_light_color = Color("bacde0")
+	env.environment.ambient_light_energy = .43
 	add_child(env)
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-32, 145, 0)
+	rim.light_color = Color("ffdeb8")
+	rim.light_energy = .31
+	add_child(rim)
+
+func _process(dt: float) -> void:
+	elapsed += dt
+	for i in fires.size():
+		var t := elapsed * 8 + i * 2.61
+		fires[i].light_energy = 3.0 + .23 * sin(t) + .17 * sin(t * 2.43)
+
+func masonry(parent: Node3D, pos: Vector3, size: Vector3, sides := 0, tint := "") -> void:
+	var piece := S.part(parent, pos, size, "ffffff", sides)
+	if tint.is_empty():
+		tint = stone()
+	var key := tint + str(sides)
+	if stones.has(key):
+		piece.material_override = stones[key]
+		return
+	var mat := ShaderMaterial.new()
+	stones[key] = mat
+	mat.shader = preload("stone.gdshader")
+	mat.set_shader_parameter("grain", grain)
+	mat.set_shader_parameter("slate", Color(tint))
+	mat.set_shader_parameter("block", sides == 0)
+	piece.material_override = mat
 
 func stone() -> String:
 	return SLATE[rng.randi_range(0,3)]
@@ -44,7 +89,7 @@ func wall(index: int) -> void:
 	# Cut down the camera-facing walls without removing their collision.
 	for row in (7 if index < 2 else 1):
 		for i in 12:
-			S.part(side,Vector3((i-5.5)*1.4+(row%2)*.5,row*.5+.22,-8.25),Vector3(1.38,.48,.5),stone())
+			masonry(side, Vector3((i-5.5)*1.4+(row%2)*.5,row*.5+.22,-8.25),Vector3(1.38,.48,.5))
 	if index >= 2:
 		return
 	for x in [-7,-3,3,7]:
@@ -52,12 +97,16 @@ func wall(index: int) -> void:
 		for y in [.22,3.22]:
 			S.part(side,Vector3(x,y,-8),Vector3(.91,.42,.9),stone())
 		S.part(side,Vector3(x,1.65,-7.55),Vector3(.16,.7,.18),"422b24")
-		S.part(side,Vector3(x,2,-7.55),Vector3(.27,.46,.27),"ffba41",5,true)
+		S.part(side,Vector3(x,1.81,-7.55),Vector3(.4,.19,.4),"87603c",8)
+		for j in 3:
+			var flame := S.part(side,Vector3(x+.06*(j-1),2.02,-7.55),
+				Vector3(.13,.5-.13*abs(j-1),.18),"ffdb70" if j==1 else "ff9427",5,true)
+			flame.rotation.z = (1-j)*.37
 		var fire := OmniLight3D.new()
 		fire.position = Vector3(x,2.1,-7)
 		fire.light_color = Color("ff8935")
-		fire.light_energy = 5
-		fire.omni_range = 6
+		fires.append(fire)
+		fire.omni_range = 5.2
 		side.add_child(fire)
 	S.part(side,Vector3(0,1,-7.97),Vector3(2,2,.1),"080a11")
 	S.part(side,Vector3(0,1.65,-7.96),Vector3(2,.1,2),"080a11",24).rotation.x = PI/2

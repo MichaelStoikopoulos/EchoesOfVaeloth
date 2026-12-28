@@ -1,8 +1,12 @@
-# Echoes of Vaeloth · v0.2
+# Echoes of Vaeloth · v0.3
 
 Play Durgan Ironhand in a solo Greyhaven cellar encounter. Defeat three sentinels with a hammer and shield.
 
-![Godot Compatibility render of Durgan hitting a sentinel during its windup](docs/screenshots/v0.2-combat.png)
+![Durgan’s in-engine model, seen in a staged close-up](docs/screenshots/v0.3-durgan.png)
+
+The close-up above uses a portrait camera for inspection. Press **Z** or click the **right stick** during play to switch between two distances at the gameplay angle.
+
+![Godot Compatibility render of Durgan hitting a sentinel during its windup](docs/screenshots/v0.3-combat.png)
 
 This frame comes from a staged hit in the prototype. The red arc shows the next enemy strike. The upper-left panel shows HP, Rage, current weapons and a spell slot that unlocks at level 10 in the planned progression system.
 
@@ -16,6 +20,7 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | Face | Point at the floor near the target’s feet | Right stick, or move with right stick neutral |
 | Swing | Left click | RT / R2 |
 | Block | Space | RB / R1 |
+| Toggle close view | Z | Right stick click |
 | Restart anytime | R | Start |
 
 ## Windows • Watch and Play
@@ -47,8 +52,9 @@ godot --headless --import
 godot --headless --quit-after 10
 godot --headless --fixed-fps 60 --script tests/smoke.gd
 godot --headless --fixed-fps 60 --script tests/combat.gd
+godot --headless --fixed-fps 60 --script tests/durgan.gd
 ```
 
-With default tuning expect 10 smoke checks and 16 combat checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks and 9 model and camera checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)
