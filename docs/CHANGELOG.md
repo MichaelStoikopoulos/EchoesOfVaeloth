@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.1 · Ranged aiming and balance
+
+- Added a projected line and first-target marker using the same launch height, range and collision query as the projectile. Ranged mouse aim now follows the cursor at shot height.
+- Kael and Elyndra must stop to fire. Stepping during windup cancels the shot without spending resources.
+- This playtest revises the GDD’s free basic attack rule for ranged weapons. Arrows cost 8 Stamina and bolts cost 10 Mana on release. The existing 1 Mana return per staff hit still applies. Melee remains free.
+- Added Inspector settings under Greyhaven → Rules → Ranged weapons and a cost readout on the HUD.
+
 ## v0.4 · Kael and Elyndra
 
 - Added two selectable solo heroes with original articulated models, animations, portraits and resource bars. Use 1–3 or Y / Triangle to start a new run.

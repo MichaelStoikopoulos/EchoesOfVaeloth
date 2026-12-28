@@ -17,6 +17,7 @@ func _initialize() -> void:
 
 class Archer extends Node:
 	var room
+	var retreat := Vector2.ZERO
 	func sample(_camera, origin) -> Dictionary:
 		var nearest := INF
 		var aim := Vector2.ZERO
@@ -25,7 +26,13 @@ class Archer extends Node:
 			if enemy.hp and offset.length() < nearest:
 				nearest = offset.length()
 				aim = Vector2(offset.x,offset.z).normalized()
-		return {"move":Vector2.ZERO, "attack":true, "aim":aim}
+		# Reposition between volleys instead of spending every point as it regenerates.
+		var hero = room.party[1].hero
+		if hero.energy < hero.shot_cost() and not retreat:
+			retreat = -aim
+		if hero.energy >= 4 * hero.shot_cost():
+			retreat = Vector2.ZERO
+		return {"move":retreat, "attack":not retreat, "aim":aim}
 
 func select_hero(keycode: Key) -> void:
 	var event := InputEventKey.new()

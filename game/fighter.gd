@@ -27,6 +27,8 @@ var combo := 0
 var chain_time := 0.0
 var buffered := 0.0
 var held := false
+var aim_yaw := 0.0
+var moving := false
 var strike_yaw := 0.0
 var swing_delay := 0.0
 var hp: int
@@ -77,6 +79,12 @@ func setup(foe: bool, health: int, pace: float, damage: int, distance: float, in
 	if foe:
 		model.telegraph(reach)
 
+func shot_cost() -> int:
+	return rules.bolt_cost if mage else rules.arrow_cost
+
+func can_shoot() -> bool:
+	return not moving and velocity.is_zero_approx() and energy >= shot_cost() and evade_left <= 0
+
 func tick(dt: float, command: Dictionary, targets: Array) -> void:
 	if hp <= 0:
 		return
@@ -90,6 +98,13 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		rage = maxf(0, rage - rules.decay_rate * dt)
 
 	var aim: Vector2 = command.aim
+	moving = not command.move.is_zero_approx()
+	if ranged and moving and pending:
+		# Stepping out of a draw cancels before release, even on the final tick.
+		pending = false
+		recovery = 0
+		swing_delay = 0
+	aim_yaw = strike_yaw if pending else (atan2(-aim.x, -aim.y) if aim else rotation.y)
 	if pending and not hostile:
 		rotation.y = rotate_toward(rotation.y, strike_yaw, PI * dt / swing_delay)
 	elif not pending and stagger <= 0 and aim:
@@ -108,17 +123,18 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 	var guard: bool = pressed and not ranged and not pending and stagger <= 0
 	guard_time = guard_time + dt if guard and blocking else 0.0
 	blocking = guard
-	if blocking or stagger > 0:
+	var ranged_blocked := ranged and not can_shoot()
+	if blocking or stagger > 0 or ranged_blocked:
 		buffered = 0
 	elif command.attack and not held and not hostile:
 		buffered = rules.tap_buffer
 	held = command.attack
-	if (held or buffered > 0) and not blocking and stagger <= 0 and recovery <= 0 and not pending:
+	if (held or buffered > 0) and not ranged_blocked and not blocking and stagger <= 0 and recovery <= 0 and not pending:
 		combo = 1 if ranged or hostile or chain_time <= 0 else combo % 3 + 1
 		chain_time = rules.combo_timeout
 		buffered = 0
 		pending = true
-		strike_yaw = atan2(-aim.x, -aim.y) if aim else rotation.y
+		strike_yaw = aim_yaw
 		swing_delay = clampf(windup * (1.4 if combo == 3 else 1.0), .01, period)
 		if hostile:
 			rotation.y = strike_yaw
@@ -146,7 +162,11 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 	if pending and elapsed >= swing_delay:
 		pending = false
 		if ranged:
-			fired.emit(self, mage)
+			if can_shoot():
+				rotation.y = strike_yaw
+				energy -= shot_cost()
+				quiet = 0
+				fired.emit(self, mage)
 		else:
 			strike(targets)
 	var progress := elapsed / maxf(swing_delay, .001)

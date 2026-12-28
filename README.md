@@ -1,4 +1,4 @@
-# Echoes of Vaeloth · v0.4
+# Echoes of Vaeloth · v0.4.1
 
 Fight three sentinels in the Greyhaven cellar as one of three solo heroes. The game opens with Durgan. **Choosing a hero starts a fresh encounter.** Restart keeps your selection until you quit.
 
@@ -7,8 +7,8 @@ Fight three sentinels in the Greyhaven cellar as one of three solo heroes. The g
 | Key | Hero | Basic attack | Defence |
 | --- | --- | --- | --- |
 | 1 | Durgan Ironhand | Hammer combo | Hold a frontal shield block |
-| 2 | Kael Thornwood | Longbow with unlimited arrows | Roll for 20 Stamina |
-| 3 | Elyndra Vael | Crystal staff bolts | Blink for 15 Mana |
+| 2 | Kael Thornwood | Longbow · 8 Stamina per arrow | Roll for 20 Stamina |
+| 3 | Elyndra Vael | Crystal staff · 10 Mana per bolt | Blink for 15 Mana |
 
 The lineup is a staged comparison. Co-op and AI companions are future work.
 
@@ -19,7 +19,7 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | Action | Keyboard and mouse | Controller 0 |
 | --- | --- | --- |
 | Move | WASD | Left stick |
-| Face | Point at the floor near the target’s feet | Right stick, or move with right stick neutral |
+| Face | Aim at the torso for ranged shots or the floor for melee | Right stick, or move with right stick neutral |
 | Choose hero and restart | 1 / 2 / 3 | Y / Triangle cycles |
 | Attack | Left click | RT / R2 |
 | Defend | Space | RB / R1 |
@@ -38,9 +38,15 @@ The watcher pauses on a different branch, local commits, tracked changes or untr
 
 ## Kael and Elyndra
 
-Aim at a sentinel’s feet and hold attack to repeat. Basic shots are free. Move sideways to keep your distance. Tap defend to evade in the movement direction, or along your aim when stationary. Release and press again for another evade. Finish the current draw or cast before evading.
+Aim at the torso with the mouse or use the right stick. The guide shows the path to the first enemy or wall, up to 14 metres. A diamond marks an enemy in the line of fire. Lead moving targets because shots take time to travel.
 
-- Kael recovers 20 Stamina per second after one second without rolling.
+- **Solid gold or blue** means you can fire or are already winding up. The direction locks when the draw or cast begins.
+- **Dashed grey** means you’re moving, braking or recovering. Stop to shoot. Moving during windup cancels the shot for free.
+- **Dashed red** means you need more Stamina or Mana. Each shot costs its listed amount on release, even on a miss.
+
+Hold attack to repeat when stationary and funded. Tap defend to evade in the movement direction, or along your aim when stationary. Release and press again for another evade. Step to cancel a pending shot before evading.
+
+- Kael recovers 20 Stamina per second after one second without firing or rolling.
 - Elyndra can cross enemies with blink. Walls stop her and an occupied landing shortens the blink. She recovers 2 Mana per second and 1 per staff hit.
 
 Weapon swaps, alternate swords, perfect-dodge bonuses and learned spells are outside this first pass.
@@ -55,7 +61,7 @@ Weapon swaps, alternate swords, perfect-dodge bonuses and learned spells are out
 
 ## Tuning and checks
 
-Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, impact pause and damage numbers. Expand Rules for guard, combo, stagger, Rage, shot speed, evasion and resource tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
+Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, impact pause and damage numbers. Expand Rules for guard, combo, stagger, Rage, shot cost, shot speed, evasion and resource tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
 
 Run from the checkout with Godot on PATH.
 
@@ -66,8 +72,9 @@ godot --headless --fixed-fps 60 --script tests/smoke.gd
 godot --headless --fixed-fps 60 --script tests/combat.gd
 godot --headless --fixed-fps 60 --script tests/durgan.gd
 godot --headless --fixed-fps 60 --script tests/heroes.gd
+godot --headless --fixed-fps 60 --script tests/ranged.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks and 19 hero checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks and 17 ranged checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

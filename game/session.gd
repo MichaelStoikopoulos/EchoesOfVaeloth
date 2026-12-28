@@ -55,6 +55,8 @@ func _ready() -> void:
 	selection = get_tree().get_meta("cellar_hero", 0)
 	add_child(shots)
 	add_player(LOCAL_SLOT, $LocalInput, Vector3(-1,0,-1), HEROES[selection])
+	if party[LOCAL_SLOT].hero.ranged:
+		$LocalInput.aim_height = Shot.HEIGHT
 	for i in enemy_count:
 		var enemy := Fighter.new()
 		enemy.setup(true, enemy_health, enemy_speed, enemy_damage, enemy_reach,

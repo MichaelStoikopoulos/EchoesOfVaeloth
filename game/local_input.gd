@@ -6,6 +6,7 @@ extends Node
 @export_range(0.0, 0.8) var aim_deadzone := 0.23
 @export_range(0.5, 2.0) var move_curve := 1.25
 @export_range(0.5, 2.0) var aim_sensitivity := 1.0
+var aim_height := 0.0
 var pointer := true
 var queued := false
 var restart := false
@@ -56,7 +57,7 @@ func sample(camera: Camera3D, origin: Vector3) -> Dictionary:
 	aim = aim.rotated(-camera.rotation.y)
 	if keyboard and pointer:
 		var mouse := get_viewport().get_mouse_position()
-		var hit = Plane(Vector3.UP,origin.y).intersects_ray(camera.project_ray_origin(mouse),camera.project_ray_normal(mouse))
+		var hit = Plane(Vector3.UP,origin.y + aim_height).intersects_ray(camera.project_ray_origin(mouse),camera.project_ray_normal(mouse))
 		if hit != null:
 			aim = Vector2(hit.x-origin.x,hit.z-origin.z)
 	elif not aim:

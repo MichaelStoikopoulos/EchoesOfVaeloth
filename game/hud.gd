@@ -9,6 +9,7 @@ const RESOURCES = {"Durgan": "RAGE", "Kael": "STAMINA", "Elyndra": "MANA"}
 const WEAPONS = {"Durgan": "HAMMER + SHIELD", "Kael": "LONGBOW", "Elyndra": "STAFF"}
 const TINTS = {"Durgan": "e48a24", "Kael": "88c64c", "Elyndra": "55bdff"}
 
+var guide := preload("aim_guide.gd").new()
 var rows: Array[Panel] = []
 var foe_bars: Array[ProgressBar] = []
 var result := Label.new()
@@ -114,12 +115,19 @@ func show_party(party: Dictionary, local_slot: int) -> void:
 		rage.max_value = hero.rules.pool_size if hero.ranged else hero.rules.rage_limit
 		rage.value = hero.energy if hero.ranged else hero.rage
 		if i == 0:
-			row.get_node("Equipment").text = "%s %d    %s" % [RESOURCES[id], rage.value, WEAPONS[id]]
+			var equipment: Label = row.get_node("Equipment")
+			equipment.text = "%s %d    %s" % [RESOURCES[id], int(rage.value), WEAPONS[id]]
+			if hero.ranged:
+				equipment.text += "  ·  %d/shot" % hero.shot_cost()
+				equipment.add_theme_color_override("font_color",
+					Color("ff846a") if hero.energy < hero.shot_cost() else Color(TINTS[id]))
 	hint.visible = slots.size() == 1
 	for i in range(slots.size(), rows.size()):
 		rows[i].hide()
 
 func _ready() -> void:
+	add_child(guide)
+	guide.hide()
 	hint.text = "NEW RUN    1 Durgan    2 Kael    3 Elyndra    /    Y"
 	hint.position = Vector2(22, 118)
 	hint.add_theme_font_size_override("font_size", 14)
@@ -153,5 +161,8 @@ func refresh(party: Dictionary, local_slot: int, enemies: Array, camera: Camera3
 			foe.max_value = enemy.maximum
 			foe.value = enemy.hp
 			foe.position = camera.unproject_position(enemy.position + Vector3.UP*2.15) - Vector2(40,0)
+	guide.visible = hero.ranged and hero.hp > 0 and hero.evade_left <= 0 and not cleared
+	if guide.visible:
+		guide.update_line(hero, camera)
 	if not hero.hp or cleared:
 		result.text = ("CELLAR CLEARED" if hero.hp else "FALLEN") + "\nR  /  Start to retry"

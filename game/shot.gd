@@ -1,16 +1,27 @@
 extends Node3D
 
 const S = preload("../art/shapes.gd")
+const HEIGHT := 1.12
 var shooter: CharacterBody3D
 var remaining: float
 var speed: float
+
+static func origin_for(source: CharacterBody3D) -> Vector3:
+	return source.global_position + Vector3.UP * HEIGHT
+
+static func trace(world: World3D, start: Vector3, end: Vector3) -> Dictionary:
+	var query := PhysicsRayQueryParameters3D.create(start, end, 1)
+	return world.direct_space_state.intersect_ray(query)
+
+static func is_enemy(target: Object) -> bool:
+	return target.has_method("receive_strike") and target.hostile and target.hp > 0
 
 func launch(source: CharacterBody3D, mage: bool) -> void:
 	shooter = source
 	remaining = source.rules.shot_range
 	speed = source.rules.bolt_speed if mage else source.rules.arrow_speed
 	global_transform = source.global_transform
-	global_position.y += 1.12
+	global_position = origin_for(source)
 	if mage:
 		S.part(self, Vector3.ZERO, Vector3(.17,.17,.22), "b8fcff", 6, true)
 		S.part(self, Vector3(0,0,.24), Vector3(.075,.075,.52), "46bfff", 6, true)
@@ -28,11 +39,10 @@ func launch(source: CharacterBody3D, mage: bool) -> void:
 func advance(dt: float) -> void:
 	var distance := minf(remaining, speed*dt)
 	var end := global_position - global_basis.z*distance
-	var query := PhysicsRayQueryParameters3D.create(global_position, end, 1)
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	var hit := trace(get_world_3d(), global_position, end)
 	if hit:
 		var target = hit.collider
-		if target.has_method("receive_strike") and target.hostile and target.hp > 0:
+		if is_enemy(target):
 			target.receive_strike(shooter)
 		queue_free()
 	else:

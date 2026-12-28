@@ -27,6 +27,8 @@ extends Resource
 
 @export_group("Ranged weapons")
 @export var shot_range := 14.0
+@export_range(0, 100) var arrow_cost := 8
+@export_range(0, 100) var bolt_cost := 10
 @export var arrow_speed := 17.0
 @export var bolt_speed := 12.0
 @export var pool_size := 100.0
