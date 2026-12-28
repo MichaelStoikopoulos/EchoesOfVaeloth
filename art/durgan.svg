@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+ <defs>
+  <linearGradient id="bronze" x2="0" y2="1"><stop stop-color="#ffe2a1"/><stop offset="1" stop-color="#996035"/></linearGradient>
+  <linearGradient id="beard" x2="0" y2="1"><stop stop-color="#e68136"/><stop offset="1" stop-color="#722b1c"/></linearGradient>
+ </defs>
+ <circle cx="80" cy="80" r="76" fill="#192d34" stroke="url(#bronze)" stroke-width="6"/>
+ <path fill="#61778a" d="M12 101Q30 77 80 79T148 101L131 127H29Z"/>
+ <path fill="#602a20" d="M30 74L28 45L51 25L47 18L91 12L119 26L132 60L123 106L81 146L36 110Z"/>
+ <path fill="url(#beard)" d="M35 64L38 38L59 32L55 22L90 17L111 26L74 28L122 39L112 57L83 50Z"/>
+ <path fill="#c2744a" d="M43 58L68 38L104 44L119 69L102 102L56 97Z"/>
+ <path fill="#efb471" d="M64 47L95 43L109 55L89 63L69 56L48 60Z"/>
+ <path fill="#351e1c" d="M41 54L84 64L117 51L108 71L86 74L55 70Z"/>
+ <path fill="#fff1ba" d="M57 63L73 66L67 70L60 69ZM95 66L110 61L105 68L99 69Z"/>
+ <path fill="url(#beard)" d="M37 67L58 89L82 81L111 86L123 67L128 108L111 101L117 121L101 113L82 148L59 117L44 124L47 103L28 112Z"/>
+ <path fill="#4d221c" d="M58 93L85 86L108 97L83 103Z"/>
+ <path fill="#f2a04b" d="M85 78Q51 72 43 101L70 91L85 85L118 98Q112 75 85 78Z"/>
+ <path fill="#ed9864" d="M79 62L90 61L99 80L85 86L73 79Z"/>
+ <path fill="none" stroke="#632318" stroke-width="5" d="M62 105L68 123M103 104L96 124M76 104L90 116L78 125"/>
+ <path fill="url(#bronze)" d="M68 123L97 123L92 134L73 134Z"/>
+</svg>

@@ -1,9 +1,16 @@
 extends Node3D
 
 const Fighter = preload("fighter.gd")
+const Rules = preload("combat_rules.gd")
+const Impact = preload("../art/impact.gd")
+const SPAWNS = [Vector3(-4,0,-4), Vector3(4,0,-2), Vector3(-2,0,5)]
 const PARTY_LIMIT := 3
 const LOCAL_SLOT := 1
 
+@export var rules: Rules = Rules.new()
+@export var damage_numbers := true
+@export var hit_pause := .045
+@export var camera_follow := 6.0
 @export_group("Durgan")
 @export var player_health := 100
 @export var player_speed := 4.6
@@ -12,6 +19,8 @@ const LOCAL_SLOT := 1
 @export var player_interval := .5
 @export var player_windup := .12
 @export_group("Sentinel")
+@export_range(1, 3) var enemy_count := 3
+@export var detection_radius := 6.5
 @export var enemy_health := 96
 @export var enemy_speed := 1.6
 @export var enemy_damage := 12
@@ -20,22 +29,30 @@ const LOCAL_SLOT := 1
 @export var enemy_windup := .39
 
 var party := {}
-var enemy := Fighter.new()
+var enemies: Array[Fighter] = []
+var pause_left := 0.0
 @onready var camera: Camera3D = $Camera
 
 func _ready() -> void:
 	add_player(LOCAL_SLOT, $LocalInput, Vector3(-1,0,-1), "Durgan")
-	enemy.setup(true,enemy_health,enemy_speed,enemy_damage,enemy_reach,enemy_interval,enemy_windup)
-	enemy.position = Vector3(-4,0,-4)
-	add_child(enemy)
+	for i in enemy_count:
+		var enemy := Fighter.new()
+		enemy.setup(true, enemy_health, enemy_speed, enemy_damage, enemy_reach,
+			enemy_interval, enemy_windup, rules)
+		enemy.position = SPAWNS[i]
+		enemy.impact.connect(on_impact)
+		add_child(enemy)
+		enemies.append(enemy)
 	camera.rotation_degrees = Vector3(-50,45,0)
 	camera.position = framing()
+	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)
 
 func add_player(slot: int, source: Node, spawn: Vector3, hero_name: String) -> void:
 	if party.has(slot) or party.size() >= PARTY_LIMIT:
 		return
 	var hero := Fighter.new()
-	hero.setup(false,player_health,player_speed,player_damage,player_reach,player_interval,player_windup)
+	hero.setup(false,player_health,player_speed,player_damage,player_reach,player_interval,player_windup,rules)
+	hero.impact.connect(on_impact)
 	hero.position = spawn
 	add_child(hero)
 	party[slot] = {"hero": hero, "source": source, "hero_name": hero_name}
@@ -46,28 +63,46 @@ func framing() -> Vector3:
 		center += player.hero.position
 	return center/party.size() + camera.basis.z*16 + Vector3.UP*1.1
 
+func on_impact(point: Vector3, caption: String, tint: Color, strong: bool) -> void:
+	var effect := Impact.new()
+	add_child(effect)
+	effect.position = point
+	effect.play(caption, tint, strong, damage_numbers)
+	pause_left = maxf(pause_left, hit_pause * (1.7 if strong else 1.0))
+
+func pursuit(enemy: Fighter, living: Array) -> Dictionary:
+	var nearest := INF
+	var direction := Vector2.ZERO
+	for hero in living:
+		var offset: Vector3 = hero.position - enemy.position
+		if offset.length() < nearest:
+			nearest = offset.length()
+			direction = Vector2(offset.x, offset.z).normalized()
+	if nearest <= detection_radius or enemy.hp < enemy.maximum:
+		enemy.alert = true
+	var advance := enemy.alert and nearest > enemy.reach * .76
+	return {
+		"aim": direction if enemy.alert else Vector2.ZERO,
+		"move": direction if advance else Vector2.ZERO,
+		"attack": enemy.alert and nearest <= enemy.reach * .88
+	}
+
 func _physics_process(dt: float) -> void:
 	if $LocalInput.restart:
 		get_tree().reload_current_scene()
 		return
+	if pause_left > 0:
+		pause_left -= dt
+		return
 	var living := []
-	var nearest := INF
-	var direction := Vector2.ZERO
 	for player in party.values():
 		var hero: Fighter = player.hero
-		if hero.hp <= 0:
-			continue
-		hero.tick(dt,player.source.sample(camera,hero.position),[enemy])
-		living.append(hero)
-		var offset := hero.position-enemy.position
-		if offset.length() < nearest:
-			nearest = offset.length()
-			direction = Vector2(offset.x,offset.z).normalized()
-	if living:
-		enemy.tick(dt,{
-			"aim":direction,
-			"move":direction if nearest > enemy.reach*.76 else Vector2.ZERO,
-			"attack":nearest <= enemy.reach*.88
-		},living)
-	camera.position = camera.position.lerp(framing(),1-exp(-8*dt))
-	$HUD.refresh(party, LOCAL_SLOT, enemy, camera)
+		if hero.hp > 0:
+			hero.tick(dt, player.source.sample(camera, hero.position), enemies)
+			living.append(hero)
+	for enemy in enemies:
+		if enemy.hp > 0:
+			enemy.tick(dt, pursuit(enemy, living), living)
+		living = living.filter(func(hero): return hero.hp > 0)
+	camera.position = camera.position.lerp(framing(), 1 - exp(-camera_follow * dt))
+	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)

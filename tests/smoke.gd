@@ -17,7 +17,7 @@ func run() -> void:
 	await scene_changed
 	var room := current_scene
 	var hero = room.party[1].hero
-	var enemy = room.enemy
+	var enemy = room.enemies[0]
 	var start: float = hero.position.distance_to(enemy.position)
 	for i in 20:
 		await physics_frame
@@ -33,7 +33,7 @@ func run() -> void:
 		hero.tick(1.0/60,command,[enemy])
 	check(enemy.hp == enemy.maximum,"strike facing away misses")
 	command.aim *= -1
-	for i in 150:
+	for i in 210:
 		await physics_frame
 		hero.tick(1.0/60,command,[enemy])
 	check(enemy.hp == 0 and not enemy.visible,"held melee defeats sentinel")
@@ -45,7 +45,7 @@ func run() -> void:
 		hero.tick(1.0/60,command,[])
 	check(hero.position.x > 7.5 and hero.position.x < 7.65,"wall blocks motion")
 	hero.take_hit(hero.maximum)
-	check(hero.hp == 0 and not hero.visible,"lethal damage")
+	check(hero.hp == 0 and hero.collision_layer == 0,"lethal damage")
 	room.get_node("LocalInput").restart = true
 	room.set_physics_process(true)
 	await scene_changed

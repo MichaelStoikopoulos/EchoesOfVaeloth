@@ -1,0 +1,15 @@
+# Development roadmap
+
+The [GDD](Echoes-of-Vaeloth-GDD.md) defines the campaign and mechanics. These milestones describe proposed delivery order. Revisit scope after each playtest.
+
+| Stage | Goal and exit check |
+| --- | --- |
+| v0.1 · Complete | Launch the solo cellar and verify basic melee, collision and restart. |
+| v0.2 · Implemented | Clear three sentinels with combos and practise timed blocks. Check pacing and readability with a physical controller before finalizing values. |
+| Next · Durgan playtest | Tune turn speed, perfect block, enemy spacing and camera against feedback. Add a checkpoint and verify death and recovery. |
+| Visual benchmark | Build one modular sluice room, a rigged Durgan and one sentinel. Compare silhouettes and frame time with the current prototype. |
+| Hero and RPG systems | Add Kael and Elyndra, weapons, class resources, skills, loot and progression. Test each hero independently. |
+| Local party | Verify independent controls, inventories, shared camera, revive and join or leave for up to three. Test network command boundaries early. |
+| Greyhaven vertical slice | Connect the cellar, pump gallery, store and return route. Solve the gates solo and in co-op. Verify saves at the sanctuary entrance. |
+| Online party | Verify private host sessions, mixed local and remote parties, reconnects and campaign ownership. |
+| Campaign and release | Expand through the five seals after the slice proves viable. Test audio, accessibility, performance, exports, New Game+, Abyss and Gauntlet. |

@@ -13,11 +13,13 @@ func _ready() -> void:
 	for i in 4:
 		wall(i)
 	# Inlaid rings around the old drain.
+	var height := 0.0
 	for d in [4.6,4.42,3.98,3.9]:
-		S.part(self, Vector3(0,.003*(5-d),0), Vector3(d,.006,d), "a28250" if d == 4.6 or d == 3.98 else "313442",32)
+		height += .007
+		S.part(self, Vector3(0,height,0), Vector3(d,.006,d), "a28250" if d == 4.6 or d == 3.98 else "313442",32)
 	for i in 8:
 		var angle := i*PI/4
-		S.part(self,Vector3(sin(angle),.011,cos(angle))*Vector3(2.1,1,2.1), Vector3(.16,.01,.16),"d2ac61").rotation.y = angle+PI/4
+		S.part(self,Vector3(sin(angle),.034,cos(angle))*Vector3(2.1,1,2.1), Vector3(.16,.01,.16),"d2ac61").rotation.y = angle+PI/4
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55,-35,0)
 	sun.light_color = Color("cedeff")

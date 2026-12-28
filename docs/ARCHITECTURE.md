@@ -1,0 +1,16 @@
+# Prototype architecture
+
+`main.tscn` starts Greyhaven. The session owns party slots, enemies, camera and the combat clock. One local Durgan is playable. The roster accepts three sources. Joining, replication and remote authority remain future work.
+
+## Physics tick
+
+1. `game/local_input.gd` converts keyboard, pointer or controller state to world-space movement and aim, attack, block and an optional turn multiplier. A future remote input source can supply the same command shape.
+2. `game/session.gd` advances heroes, then gives alerted sentinels commands toward the nearest living hero. It passes only opposing targets to each fighter.
+3. `game/fighter.gd` owns per-actor timers, HP, Rage and velocity. An attack commits to its direction, checks a cone once at contact and recovers. A perfect block or heavy strike can interrupt a sentinel. Shared `game/combat_rules.gd` settings hold tuning values only.
+4. A fighter emits an impact signal. The session briefly holds simulation ticks while the UI and presentation continue. Restart remains available. The camera tracks the party and the HUD reads current values.
+
+## Presentation and tests
+
+`art/cellar.gd` creates the room and static colliders. `art/figure.gd` owns procedural poses, shield and attack indicators. `art/impact.gd` creates transient labels and sparks. The HUD uses an original SVG portrait. Concept art and documentation screenshots have separate Godot import exclusions.
+
+Run the [README checks](../README.md) after changes. Smoke tests cover integration and party panel order. Combat tests check individual timing rules, then drive a fresh encounter through the same command interface used by local input.

@@ -18,4 +18,4 @@ Use the warm lamps to mark paths above the cold water. The raised gate, lit fish
 
 ![Elevated view of a hammer strike with three player panels stacked at the upper left](cooperative-combat.png)
 
-The active hero occupies the larger upper-left panel. Companions stack underneath, leaving the bottom edge clear. The playable prototype shows live names and health for occupied slots. Portraits, resources, potions, weapons and spells remain visual targets. The mockup shows unlocked spells. Follow the GDD for locked slots before level 10.
+The active hero occupies the larger upper-left panel. Companions stack underneath, leaving the bottom edge clear. The prototype shows names and health for occupied slots, plus Durgan’s placeholder portrait, Rage, weapon text and locked spell slot. Potions and usable spells remain planned. The mockup shows unlocked spells. Follow the GDD for locked slots before level 10.

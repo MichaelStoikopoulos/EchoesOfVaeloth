@@ -1,12 +1,11 @@
 extends CanvasLayer
 
 var rows: Array[Panel] = []
-var foe := ProgressBar.new()
+var foe_bars: Array[ProgressBar] = []
 var result := Label.new()
 
 func bar(parent: Node, widget: ProgressBar, width: int, height: int, tint: String) -> void:
 	parent.add_child(widget)
-	widget.size = Vector2(width,height)
 	widget.show_percentage = false
 	for key in ["background","fill"]:
 		var style := StyleBoxFlat.new()
@@ -14,10 +13,17 @@ func bar(parent: Node, widget: ProgressBar, width: int, height: int, tint: Strin
 		style.set_border_width_all(1)
 		style.border_color = Color("a68758")
 		widget.add_theme_stylebox_override(key,style)
+	widget.size = Vector2(width,height)
+
+func draw_lock(slot: Panel) -> void:
+	var gold := Color("ceb278")
+	slot.draw_arc(Vector2(18,16), 6, PI, TAU, 16, gold, 3, true)
+	slot.draw_rect(Rect2(9,16,18,13), gold)
+	slot.draw_circle(Vector2(18,22), 2, Color("352526"))
 
 func make_row(primary: bool) -> Panel:
 	var row := Panel.new()
-	row.size = Vector2(280, 62) if primary else Vector2(230, 52)
+	row.size = Vector2(360, 94) if primary else Vector2(268, 74)
 	var frame := StyleBoxFlat.new()
 	frame.bg_color = Color("151318ed")
 	frame.border_color = Color("cda562") if primary else Color("85704e")
@@ -26,14 +32,39 @@ func make_row(primary: bool) -> Panel:
 	row.add_theme_stylebox_override("panel", frame)
 	var title := Label.new()
 	title.name = "Title"
-	title.position = Vector2(12, 6)
+	title.position = Vector2(96 if primary else 12, 6)
 	title.add_theme_color_override("font_color", Color("ffe7b5"))
 	title.add_theme_font_size_override("font_size", 17 if primary else 14)
 	row.add_child(title)
 	var health := ProgressBar.new()
 	health.name = "Health"
-	bar(row, health, int(row.size.x) - 24, 15 if primary else 11, "b82f42")
-	health.position = Vector2(12, 35 if primary else 29)
+	bar(row, health, 212 if primary else 244, 13, "b82f42")
+	health.position = Vector2(title.position.x, 33 if primary else 28)
+	var rage := ProgressBar.new()
+	rage.name = "Rage"
+	bar(row, rage, int(health.size.x), 9, "e48a24")
+	rage.position = health.position + Vector2(0, 17)
+	if primary:
+		var portrait := TextureRect.new()
+		portrait.name = "Portrait"
+		portrait.texture = preload("../art/durgan.svg")
+		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		portrait.position = Vector2(6, 6)
+		portrait.size = Vector2(82, 82)
+		row.add_child(portrait)
+		var equipment := Label.new()
+		equipment.name = "Equipment"
+		equipment.position = Vector2(96, 65)
+		equipment.add_theme_font_size_override("font_size", 13)
+		equipment.add_theme_color_override("font_color", Color("ffcb79"))
+		row.add_child(equipment)
+		var lock := Panel.new()
+		lock.position = Vector2(315, 30)
+		lock.size = Vector2(36, 36)
+		lock.add_theme_stylebox_override("panel", frame)
+		lock.tooltip_text = "First spell unlocks at level 10"
+		lock.draw.connect(draw_lock.bind(lock))
+		row.add_child(lock)
 	add_child(row)
 	return row
 
@@ -56,26 +87,44 @@ func show_party(party: Dictionary, local_slot: int) -> void:
 		var health: ProgressBar = row.get_node("Health")
 		health.max_value = hero.maximum
 		health.value = hero.hp
+		var rage: ProgressBar = row.get_node("Rage")
+		rage.max_value = hero.rules.rage_limit
+		rage.value = hero.rage
+		var dwarf: bool = member.hero_name == "Durgan"
+		rage.visible = dwarf
+		if i == 0:
+			row.get_node("Portrait").visible = dwarf
+			row.get_node("Equipment").text = "RAGE %d    HAMMER + SHIELD" % hero.rage if dwarf else ""
 	for i in range(slots.size(), rows.size()):
 		rows[i].hide()
 
 func _ready() -> void:
-	bar(self, foe, 80, 8, "ec593a")
 	add_child(result)
 	result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	result.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	result.position = Vector2(-260,80)
+	result.offset_left = -260
+	result.offset_top = 150
 	result.size = Vector2(520,90)
 	result.add_theme_font_size_override("font_size",24)
 	result.add_theme_color_override("font_color", Color("ffe7b5"))
 	result.add_theme_constant_override("outline_size", 6)
 
-func refresh(party: Dictionary, local_slot: int, enemy, camera: Camera3D) -> void:
+func refresh(party: Dictionary, local_slot: int, enemies: Array, camera: Camera3D) -> void:
 	show_party(party, local_slot)
 	var hero = party[local_slot].hero
-	foe.max_value = enemy.maximum
-	foe.value = enemy.hp
-	foe.position = camera.unproject_position(enemy.position+Vector3.UP*2.15)-Vector2(40,0)
-	foe.visible = enemy.hp > 0
-	if not hero.hp or not enemy.hp:
+	var cleared := true
+	for i in enemies.size():
+		if i == foe_bars.size():
+			var widget := ProgressBar.new()
+			bar(self, widget, 80, 8, "ec593a")
+			foe_bars.append(widget)
+		var enemy = enemies[i]
+		var foe := foe_bars[i]
+		foe.visible = enemy.hp > 0
+		if foe.visible:
+			cleared = false
+			foe.max_value = enemy.maximum
+			foe.value = enemy.hp
+			foe.position = camera.unproject_position(enemy.position + Vector3.UP*2.15) - Vector2(40,0)
+	if not hero.hp or cleared:
 		result.text = ("CELLAR CLEARED" if hero.hp else "FALLEN") + "\nR  /  Start to retry"
