@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 const PORTRAITS = {
-	"Durgan": preload("../art/durgan.svg"),
+	"Durgan": preload("../art/durgan.png"),
 	"Kael": preload("../art/kael.png"),
 	"Elyndra": preload("../art/elyndra.png")
 }
@@ -65,10 +65,13 @@ func make_row(primary: bool) -> Panel:
 	if primary:
 		var portrait := TextureRect.new()
 		portrait.name = "Portrait"
-		portrait.texture = preload("../art/durgan.svg")
+		portrait.texture = preload("../art/durgan.png")
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		portrait.position = Vector2(6, 6)
 		portrait.size = Vector2(82, 82)
+		var medallion := ShaderMaterial.new()
+		medallion.shader = preload("../art/medallion.gdshader")
+		portrait.material = medallion
 		row.add_child(portrait)
 		var equipment := Label.new()
 		equipment.name = "Equipment"
@@ -113,12 +116,6 @@ func show_party(party: Dictionary, local_slot: int) -> void:
 			if i == 0:
 				var portrait: TextureRect = row.get_node("Portrait")
 				portrait.texture = PORTRAITS[id]
-				if hero.uses_energy:
-					var medallion := ShaderMaterial.new()
-					medallion.shader = preload("../art/medallion.gdshader")
-					portrait.material = medallion
-				else:
-					portrait.material = null
 		rage.max_value = hero.rules.pool_size if hero.uses_energy else hero.rules.rage_limit
 		rage.value = hero.energy if hero.uses_energy else hero.rage
 		if i == 0:
@@ -134,6 +131,13 @@ func show_party(party: Dictionary, local_slot: int) -> void:
 		rows[i].hide()
 
 func _ready() -> void:
+	var shading := ColorRect.new()
+	shading.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var fade := ShaderMaterial.new()
+	fade.shader = preload("../art/vignette.gdshader")
+	shading.material = fade
+	add_child(shading)
+	shading.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	style_label(zone, 18)
 	zone.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	zone.set_anchors_preset(Control.PRESET_TOP_RIGHT)

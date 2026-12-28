@@ -26,8 +26,16 @@ void fragment() {
 	float variation = mix(.91 + .14*wear.g,.64 + .32*polish + .19*wear.g,forged);
 	float scars = texture(scratches,uv*.43).r;
 	variation *= mix(1.0, .56 + .61*scars, forged);
+	// Break up large cloth panels and soften glints along beaten plate.
+	vec3 fibre = texture(mineral,uv*vec2(2.4,.74)).rgb;
+	float warp = smoothstep(.06,.68,fibre.g + .22*fibre.r);
+	variation *= mix(.64+.36*warp,.73+.38*wear.r,forged);
 	ALBEDO = tint * variation;
+	SPECULAR = mix(.29,.44,forged);
 	EMISSION = vec3(.12,.17,.19) * rim * forged * polish;
+	if (COLOR.r > .95 && COLOR.g < .06 && COLOR.b < .02) {
+		EMISSION = vec3(3.2,.11,.016);
+	}
 	METALLIC = metal;
-	ROUGHNESS = clamp(finish + forged * (.25 - .38*polish),.2,1.);
+	ROUGHNESS = clamp(finish + forged * (.32 - .31*polish),.37,1.);
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.9.0 · The drowned watch
+
+- Rebuilt all three playable meshes and portraits with new facial geometry, hair and fitted gear. Replaced the primitive sentinels with crested, armoured guards.
+- Added vaulted combat halls, worn brass floor seals, moving dust, candle clusters, shadowed skylight and solid casks. Lowered the combat camera to 37°.
+- Widened the Sluice races, added bridges and mooring chains, and tied the waterfall spray and reflected light to puzzle state.
+- Added automated checks for the rig, portraits and hall replacement across the route.
+
 ## v0.8.0 · Greyhaven floodgates
 
 - Enabled Forward+ with an OpenGL fallback. Rebuilt the Sluice around six gated arches with water, mist, moss, lanterns and a lower camera angle.

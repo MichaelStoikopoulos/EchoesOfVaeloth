@@ -89,7 +89,7 @@ func block(hall, pos: Vector3, size: Vector3, tint: String, angle := 0.0) -> voi
 func waterfall(parent: Node3D, step: int) -> void:
 	var sheet := MeshInstance3D.new()
 	var quad := QuadMesh.new()
-	quad.size = Vector2(1.7-step*.47,1.84)
+	quad.size = Vector2(2.3-step*.57,1.84)
 	quad.subdivide_depth = 8
 	quad.subdivide_width = 16
 	sheet.mesh = quad
@@ -100,6 +100,7 @@ func waterfall(parent: Node3D, step: int) -> void:
 	sheet.material_override = mat
 	parent.add_child(sheet)
 	var spray := CPUParticles3D.new()
+	spray.add_to_group("spray")
 	spray.position = Vector3(0,.08,.56)
 	spray.amount = 65
 	spray.lifetime = .56

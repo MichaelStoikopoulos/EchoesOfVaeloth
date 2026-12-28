@@ -1,16 +1,33 @@
 # Art direction
 
-Use the [visual studies](concepts/README.md) for the target look and the [v0.3 frame](screenshots/v0.3-combat.png) for the current prototype. Keep the 45° diagonal camera and 50° downward pitch in mind when judging silhouettes.
+Use the [visual studies](concepts/README.md) for the target look and the [v0.9 frame](screenshots/v0.9-cellar.png) for the current prototype. Keep the 45° diagonal camera and 37° combat pitch in mind when judging silhouettes.
 
 ## Greyhaven
 
 Wet slate, tarnished brass, reflected jade water and warm lanterns mark the route through the sluice. Use the broken ring motif on mechanisms and equipment. Leave clear stone around the fighting area. Show corruption sparingly in black crystal deposits.
 
+### The drowned watch · v0.9
+
+[Hero lineup](screenshots/v0.9-heroes.png) · [Sentinel detail](screenshots/v0.9-sentinel.png) · [Sluice](screenshots/v0.9-sluice.png)
+
+The combat rooms share a stone arcade and a broken brass inlay. The Cellar uses red standards and cooper’s casks, the Gallery has moving machinery, the Store has stacked cargo, and the Aqueduct has a ring of candles. Keep the floor markings dimmer than a sentinel’s attack warning.
+
+The hero and sentinel close-ups are staged in-engine. The game remains solo. The current character faces, folded cloth and individual locks are generated meshes with rigid joints. Garments can intersect limbs in motion. Rebuild all models and portraits from the project root using Blender 4.3.2 and Godot 4.8. The portrait step requires a graphical display and overwrites the three portrait PNGs.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python art/source/durgan.py
+blender -b --factory-startup --python-exit-code 1 --python art/source/companions.py
+blender -b --factory-startup --python-exit-code 1 --python art/source/sentinel.py
+godot --headless --import
+godot --fixed-fps 60 --script art/source/portraits.gd
+godot --headless --import
+```
+
 ### Floodgates · v0.8
 
 [Forward+ game view](screenshots/v0.8-sluice.png) · [Staged Durgan detail](screenshots/v0.8-durgan.png)
 
-The Sluice uses a 30° downward view at gameplay distance and 39° up close. Other rooms retain 50°. Both F8 settings use the same camera. The two bulkheads share the existing room collision. Ambient occlusion, fog, lamps and moving water separate the playable area from the darker lower cistern. F8 changes the scenery and its lighting, keeping the renderer and character models fixed.
+The Sluice uses a 30° downward view at gameplay distance and 39° up close. Other rooms used 50° in v0.8. Both F8 settings use the same camera. The two bulkheads share the existing room collision. Ambient occlusion, fog, lamps and moving water separate the playable area from the darker lower cistern. F8 changes the scenery and its lighting, keeping the renderer and character models fixed.
 
 The [texture sources and license](../art/masonry/README.md) cover the scanned-looking brickwork and cobbles. The dwarf retains the original rigid joints with new smooth shading, swept hair and beard strands, folded mantle, fur collar and pauldron inlays. The close-up uses a staged camera and hidden HUD. Final anatomy and animation polish remain open.
 
@@ -30,7 +47,7 @@ Keep the local hero above compact companion panels at upper left. Reserve red fo
 
 ## Hero lineup
 
-[In-engine comparison](screenshots/v0.4-heroes.png)
+[In-engine comparison](screenshots/v0.9-heroes.png)
 
 Kael’s mantle and angular longbow identify him from behind. Elyndra’s pale braid, split indigo coat and crystal staff distinguish her from the ranger. Their HUD portraits use head-and-shoulders renders of the same meshes. Run the following in the project root to regenerate both GLBs. All three builds share the primitives in `art/source/meshkit.py`.
 

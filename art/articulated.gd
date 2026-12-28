@@ -22,20 +22,7 @@ func assemble(scene: PackedScene) -> void:
 	left_arm = torso.get_node("LeftArm")
 	legs = [hips.get_node("RightThigh"), hips.get_node("LeftThigh")]
 	prepare_flash()
-	var finishes := {}
-	for piece in parts:
-		piece.layers = 2
-		for surface in piece.mesh.get_surface_count():
-			var base: StandardMaterial3D = piece.mesh.surface_get_material(surface)
-			if not finishes.has(base):
-				var mat := ShaderMaterial.new()
-				mat.shader = preload("patina.gdshader")
-				mat.set_shader_parameter("mineral",preload("mineral.png"))
-				mat.set_shader_parameter("scratches",preload("masonry/rock_albedo.jpg"))
-				mat.set_shader_parameter("metal", base.metallic)
-				mat.set_shader_parameter("finish", base.roughness)
-				finishes[base] = mat
-			piece.set_surface_override_material(surface, finishes[base])
+	dress_meshes()
 
 # Solve the knee against a floor-relative ankle target. Counter-rotate each boot
 # so strafing, breathing and torso twist don't drive the toe through the floor.
