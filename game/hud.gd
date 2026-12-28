@@ -161,7 +161,7 @@ func refresh(party: Dictionary, local_slot: int, enemies: Array, camera: Camera3
 			foe.max_value = enemy.maximum
 			foe.value = enemy.hp
 			foe.position = camera.unproject_position(enemy.position + Vector3.UP*2.15) - Vector2(40,0)
-	guide.visible = hero.ranged and hero.hp > 0 and hero.evade_left <= 0 and not cleared
+	guide.visible = hero.ranged and hero.pending and hero.hp > 0 and hero.evade_left <= 0 and not cleared
 	if guide.visible:
 		guide.update_line(hero, camera)
 	if not hero.hp or cleared:

@@ -27,7 +27,6 @@ var combo := 0
 var chain_time := 0.0
 var buffered := 0.0
 var held := false
-var aim_yaw := 0.0
 var moving := false
 var strike_yaw := 0.0
 var swing_delay := 0.0
@@ -104,7 +103,6 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		pending = false
 		recovery = 0
 		swing_delay = 0
-	aim_yaw = strike_yaw if pending else (atan2(-aim.x, -aim.y) if aim else rotation.y)
 	if pending and not hostile:
 		rotation.y = rotate_toward(rotation.y, strike_yaw, PI * dt / swing_delay)
 	elif not pending and stagger <= 0 and aim:
@@ -134,7 +132,7 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		chain_time = rules.combo_timeout
 		buffered = 0
 		pending = true
-		strike_yaw = aim_yaw
+		strike_yaw = atan2(-aim.x, -aim.y) if aim else rotation.y
 		swing_delay = clampf(windup * (1.4 if combo == 3 else 1.0), .01, period)
 		if hostile:
 			rotation.y = strike_yaw

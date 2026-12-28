@@ -15,3 +15,7 @@ The [GDD](Echoes-of-Vaeloth-GDD.md) defines the campaign and mechanics. These mi
 | Greyhaven vertical slice | Connect the cellar, pump gallery, store and return route. Solve the gates solo and in co-op. Verify saves at the sanctuary entrance. |
 | Online party | Verify private host sessions, mixed local and remote parties, reconnects and campaign ownership. |
 | Campaign and release | Expand through the five seals after the slice proves viable. Test audio, accessibility, performance, exports, New Game+, Abyss and Gauntlet. |
+
+## Future playtest
+
+Try a limited supply of arrows for Kael and compare it with the current unlimited supply. Decide how he replenishes arrows and how he fights when empty before changing the GDD.

@@ -38,11 +38,9 @@ The watcher pauses on a different branch, local commits, tracked changes or untr
 
 ## Kael and Elyndra
 
-Aim at the torso with the mouse or use the right stick. The guide shows the path to the first enemy or wall, up to 14 metres. A diamond marks an enemy in the line of fire. Lead moving targets because shots take time to travel.
+Aim at the torso with the mouse or use the right stick. Stop to shoot. The guide appears only while Kael draws his bow (gold) or Elyndra charges her staff (blue). It shows the locked path to the first enemy or wall, up to 14 metres. A diamond marks an enemy in the line of fire. Lead moving targets because shots take time to travel.
 
-- **Solid gold or blue** means you can fire or are already winding up. The direction locks when the draw or cast begins.
-- **Dashed grey** means you’re moving, braking or recovering. Stop to shoot. Moving during windup cancels the shot for free.
-- **Dashed red** means you need more Stamina or Mana. Each shot costs its listed amount on release, even on a miss.
+The guide disappears when the projectile launches or you move to cancel. A cancelled shot is free. A released shot costs its listed amount even on a miss. Red equipment text means you need more Stamina or Mana.
 
 Hold attack to repeat when stationary and funded. Tap defend to evade in the movement direction, or along your aim when stationary. Release and press again for another evade. Step to cancel a pending shot before evading.
 
@@ -75,6 +73,6 @@ godot --headless --fixed-fps 60 --script tests/heroes.gd
 godot --headless --fixed-fps 60 --script tests/ranged.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks and 17 ranged checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks and 21 ranged checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)
