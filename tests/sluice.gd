@@ -24,7 +24,7 @@ func run() -> void:
 	press(KEY_F8)
 	await physics_frame
 	await physics_frame
-	check(current_scene.get_node("Cellar").paving.visible and not current_scene.benchmark, "comparison scoped to Sluice")
+	check(not current_scene.get_node("Cellar").paving.visible and not current_scene.benchmark, "comparison scoped to Sluice")
 	press(KEY_F7)
 	await scene_changed
 	await physics_frame
@@ -38,7 +38,7 @@ func run() -> void:
 	check(get_nodes_in_group("sluice_plates").size() == 3, "three visible symbol meshes")
 	check(room.scenery.find_children("*","MultiMeshInstance3D",true,false).size() > 0, "batched room props")
 	check(get_nodes_in_group("sluice_gate_marks").size() == 6, "six marked vaulted gates")
-	check(room.scenery.find_children("*","CPUParticles3D",true,false).size() == 2, "both races receive water")
+	check(get_nodes_in_group("spray").size() == 2, "both races receive water")
 	check(shell.env.environment.fog_enabled and not shell.sides[0].visible, "Sluice replaces the cellar walls and lighting")
 	check(is_equal_approx(room.camera.rotation_degrees.x,-30), "wide camera shows the gates")
 	hero.position = room.dungeon.PLATES[0]
@@ -60,8 +60,8 @@ func run() -> void:
 		press(KEY_E)
 		await physics_frame
 		await physics_frame
-	check(room.dungeon.solved() and room.scenery.find_children("*","CPUParticles3D",true,false).is_empty(), "solving stops both cascades")
+	check(room.dungeon.solved() and get_nodes_in_group("spray").is_empty(), "solving stops both cascades")
 	press(KEY_R)
 	await scene_changed
-	check(current_scene.get_node("Cellar").paving.visible and not current_scene.dungeon.crank and current_scene.enemies.size()==3, "restart restores ordinary campaign")
+	check(not current_scene.get_node("Cellar").paving.visible and not current_scene.dungeon.crank and current_scene.enemies.size()==3, "restart restores ordinary campaign")
 	quit(1 if failures else 0)

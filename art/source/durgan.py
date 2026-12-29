@@ -14,15 +14,7 @@ metal.update([steel, iron, gold, brass])
 teal = '164049'
 fur = ['584636','715b43','987d61','3a302b']
 
-# Smooth round forged plates and organic forms, keeping sharp plate breaks.
-def finish():
-    import meshkit
-    meshkit.finish()
-    obj = objects[meshkit.part]
-    obj.data.set_sharp_from_angle(angle=math.radians(47))
-    for poly in obj.data.polygons:
-        poly.use_smooth = True
-
+finish = sculpt
 
 start('Hips', (0,59,0))
 profile(0,0, [(41,29,20),(55,25,18),(67,22,17)], teal, 16)
@@ -33,6 +25,7 @@ box((0,60,-21),(10,6,2),iron)
 for s in [-1,1]:
     box((s*16,60,-16),(6,10,5),leather)
     box((s*16,60,-19),(4,2,2),brass)
+    drape([(s*5,56,-17,5),(s*6,42,-21,6),(s*8,28,-20,7)],teal,brass,2,1,.6)
     for y in [49,54]:
         box((s*23,y,0),(9,6,26),steel)
 finish()
@@ -46,15 +39,16 @@ for i in range(3):
 profile(0,0, [(79,29,22),(93,36,23),(101,32,20),(107,21,17)],steel,16)
 profile(0,0, [(101,33,21),(103,30,20)],edge,16)
 profile(0,0, [(104,25,19),(109,23,17)],gold)
-# Folded wool panels sweep out over the back of the belt.
-for side in [-1, 1]:
-    for j in range(10):
-        x = (j+.5)*side
-        z = 22+1.6*cos(j*1.72)
-        bottom = 40+abs(j-5)*1.4
-        strand([(x*1.7,102,z-6),(x*2,93,z),(x*2.15,71,z+2),
-                (x*2.4,bottom+1,z+4)], [2,2.1,2.1,1.8], teal if j!=9 else brass)
-    strand([(side*3,84,27),(side*13,75,27),(side*3,65,28)], [.95,1.3,.95],gold)
+drape([(0,104,19,21),(0,92,25,26),(0,68,27,25),(0,36,32,31)],teal,brass,5,0,1.3)
+ring(0,77,30,13,2.4,brass,3)
+for side in [-1,1]:
+    # Outer shoulder strap and overlapped, flared tassets.
+    strand([(side*19,105,-14),(side*22,93,-19),(side*17,78,-18)],
+           [2.4,2.9,1.8],hide)
+    for i in range(3):
+        y = 63+i*5
+        box((side*(18-i),y,-16),(15,6,6),iron,side*.26,1.5)
+        box((side*(18-i),y-2,-19),(15,.9,1),brass,side*.26)
     # Pelt ruff, individual tapered tufts laid over a darker lining.
     for j in range(58):
         a = rng.uniform(-1.32,1.52)
@@ -69,61 +63,48 @@ for side in [-1, 1]:
 finish()
 
 start('Head',(0,105,-4),'Torso')
-oval((0,119,-6),(16.5,17,15.5),skin,n=16)
-oval((0,124,-1),(17.4,15,15.4),auburn,n=16)
-for s in [-1,1]:
-    oval((s*16,116,-6),(3.1,5,3.8),skin)
-    oval((s*9,115,-17),(6,4,4),skin)
-    oval((s*7,119,-20),(5.4,2.6,1.6),shadow)
-    oval((s*7,119,-21.5),(3.4,1.3,.8),'ffdfac')
-    oval((s*6.6,119,-22.3),(1.3,1.4,.6),'202029')
-    strand([(s*1,121,-22),(s*7,123,-22),(s*15,123,-16)], [1.7,2.4,.5],auburn)
-    strand([(s*12,129,-15),(s*15,121,-12),(s*16,108,-13)], [2,3.6,.6],hair)
-    # Swept temple locks
-    for j in range(3):
-        strand([(s*14,125+j*2,-12),(s*16,127+j*2,1),(s*12,116+j*3,12)],
-               [1.6,2.8,.4], [hair,fire,hair][j])
-oval((0,116,-22),(5.1,5,5),cheek)
-for j in range(-3,4):
-    x = j*4
-    h = abs(j)*1.3
-    strand([(x,128-h,-16),(x-2,134-h,-11),(x,136-h,1),(x+2,130-h,12),(x*.55,111,16)],
-           [2,4,4,3.6,.6],fire if j in [-2,1] else hair)
-# Tied hair and engraved beard clasps
-strand([(0,126,12),(0,116,18),(0,104,19),(0,95,21)], [7,6,4,1],hair)
-profile(0,19,[(106,5,5),(110,5,5)],gold)
-oval((0,105,-15),(16,12,10),auburn)
-for s in [-1,1]:
-    for j in range(3):
-        strand([(s*(14-j*3),114,-16),(s*(14-j*3),104,-20-j*2),(s*7,88,-26)],
-               [2.4,4.2,1],hair if j!=1 else fire)
-    for j in range(6):
-        oval((s*6,101-j*3.35,-26),(4.5-j*.24,4.6,3.7),hair if j%2 else fire,(0,0,(-1)**j*.67))
-    profile(s*6,-26,[(79,3.8,3.6),(84,4.2,4)],gold)
-    strand([(s*6,79,-26),(s*6,74,-26)],[3.3,.3],auburn)
-    strand([(s*.5,111,-25),(s*8,111,-26),(s*16,105,-23),(s*18,108,-22)],
-           [2,3.5,1.9,.25],fire)
-# Flyaway locks, silver threads and overlapping moustache hairs.
-for side in [-1,1]:
-    for j in range(58):
-        x = rng.uniform(1,14)
-        z = -26+rng.uniform(-2,1.7)
-        shade = rng.choice([auburn,hair,fire,'9a4623','653523','a79078' if j%10==0 else hair])
-        strand([(side*x,112,-23),(side*(x+.9),104,z),(side*(x*.64+2),94,z-2),
-                (side*(5+rng.random()*3),rng.uniform(82,90),z-.3)],
-               [.33,.68,.44,.03], shade,5)
-    for j in range(20):
-        d = rng.uniform(-2,2)
-        strand([(side,111+d,-26),(side*8,111+d,-29),(side*15,106+d,-26),
-                (side*18,105+d,-24)],[.25,.6,.35,.04],rng.choice([hair,fire,auburn]),5)
-    for j in range(36):
-        x = rng.uniform(.3,14)
-        y = 139-x*.44
-        strand([(side*x,y-10,-15),(side*x,y-3,-11),(side*x,y,.1),
-                (side*x*.8,y-7,13),(side*x*.33,116,18)],
-               [.29,.75,.91,.68,.05],rng.choice([hair,fire,'8d4526']),5)
-    oval((side*2.45,113.6,-25.5),(1.15,.68,.65),shadow)
-    oval((side*7.1,119.7,-22.88),(.27,.29,.12),'f3eee1')
+visage((0,120,-8),(1.44,1.36,1.27),skin,auburn,'55727b')
+# Swept-back copper mane. The sides gather behind the jaw into bound plaits.
+oval((0,126,-2),(12.8,13.4,13.2),auburn,n=24)
+tints = [hair,fire,auburn,'824523','914927','693620','a96737']
+for s in (-1,1):
+    for j in range(38):
+        x = s*(9+3.6*sin(pi*j/38))
+        z = -12+j*.52
+        lock([(x*.66,134,z),(x,131,z),(x*1.1,125,z+2),(s*14,119,z+2)],
+             [.21,1.5,1.5,.1],rng.choice(tints))
+    for j in range(83):
+        x = rng.uniform(.0,12.85)
+        y = 139-6.5*(x/13)**2+rng.random()*1.8
+        lock([(s*x,128-x*.12,-18+x*.51),(s*x-1.6,y-6,-15+x*.44),
+                (s*(x+.32)+1.4,y,-5),(s*x,y-3,6),(s*x*.85,120,13),(s*x*.62,102,17)],
+               [.33,1.47,1.61,1.4,1.5,.04],rng.choice(tints),6)
+    for j in range(44):
+        z = rng.uniform(-12,6)
+        lock([(s*9,132,z),(s*12,124,z),(s*13.8,113,z+1),(s*11,101,z-4)],
+               [.14,1.66,1.05,.05],rng.choice(tints),6)
+    # Layered beard with forked lower edge, two braids and engraved cuffs.
+    for j in range(110):
+        t = rng.random()
+        z = rng.uniform(-28,-20)
+        y = 72+t*13+rng.random()*6
+        lock([(s*t*11,112+t*7,-19+t*7),(s*t*13,105,-22+t*3),
+                (s*t*14+1.3*sin(16*t),99,z-1),(s*t*13-1.6*cos(14*t),88,z),(s*t*12+sin(t*12),y,z+3)],
+               [.33,1.32,1.37,.96,.04],rng.choice(tints),5)
+    for k in range(3):
+        strand([(s*(10.3+1.47*cos(i*.88+k*tau/3)),106-i*1.25,-27+1.47*sin(i*.88+k*tau/3))
+                for i in range(21)], [1.32]*21,tints[k],8)
+    for y,paint in [(79,gold),(80,iron),(82,brass),(84,gold)]:
+        profile(s*10.3,-27,[(y,3.2,3.2),(y+1.7,3.2,3.2)],paint)
+    strand([(s*10.3,80,-27),(s*11.7,73,-25)],[2.6,.1],hair)
+    for i in range(16):
+        d = rng.uniform(-1.5,1.5)
+        lock([(s,122+d*.5,-20.3),(s*5,122.8+d,-20.9),(s*11,123+d,-16)],
+             [.21,.47,.02],rng.choice(tints))
+    for i in range(24):
+        d = rng.uniform(-1.3,1.6)
+        strand([(s*.2,113+d,-21),(s*6,112+d,-23),(s*11,107+d,-25),
+                (s*14,102+d,-23)],[.18,.74,.54,.04],rng.choice(tints),5)
 finish()
 
 for s, side in [(-1,'Right'),(1,'Left')]:
@@ -200,10 +181,10 @@ finish()
 start('Shield',(36,73,-25),'LeftForearm')
 x, y = 36,73
 strand([(x,y,-29),(x,y,-35)], [39,38],iron,40)
-strand([(x,y,-35),(x,y,-38)], [36,33],teal,40)
+strand([(x,y,-35),(x,y,-38)], [36,33],iron,40)
 ring(x,y,-35.5,39,4,gold)
 ring(x,y,-38.5,31,1,brass)
-ring(x,y,-39,24,5,gold,3)
+ring(x,y,-39,24,3,gold,3)
 for i in range(16):
     a = tau*i/16
     oval((x+37*cos(a),y+37*sin(a),-36),(1.2,1.2,1.2),iron,n=6)

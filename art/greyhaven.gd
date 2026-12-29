@@ -2,7 +2,7 @@ extends Node3D
 
 const S = preload("shapes.gd")
 const D = preload("../game/dungeon.gd")
-const GOLD := "bd8c46"
+const GOLD := "936c3d"
 const IRON := "333946"
 var detailed := true
 var rotors: Array[Node3D] = []
@@ -11,6 +11,10 @@ func build(route: D) -> void:
 	rotors.clear()
 	for item in get_children():
 		item.queue_free()
+	if route.room != D.Room.SLUICE:
+		var hall := preload("hall.gd").new()
+		add_child(hall)
+		hall.build(route)
 	match route.room:
 		D.Room.CELLAR:
 			shrine(D.NORTH + Vector3.FORWARD*.65)
@@ -86,16 +90,22 @@ func glow(pos: Vector3, tint: String) -> void:
 	light.position = pos
 	light.light_color = Color(tint)
 	light.omni_range = 5
-	light.light_energy = 4
+	light.light_energy = 2.65
 
 func shrine(pos: Vector3) -> void:
 	S.solid(self,pos+Vector3.UP*.5,Vector3(1.2,1,1.2))
-	for i in 4:
-		var width := 1.24-i*.2
-		S.part(self,pos+Vector3.UP*(.12+i*.22),Vector3(width,.22,width),IRON if i%2 == 0 else GOLD,8)
-	var gem := S.part(self,pos+Vector3.UP*1.51,Vector3(.47,.47,.47),"64fdea",0,true)
-	gem.rotation = Vector3(.78,0,.78)
-	glow(pos+Vector3.UP*1.65,"54ffd6")
+	for i in 7:
+		var width: float = [1.24,1.05,.93,.76,.83,1.02,1.1][i]
+		S.part(self,pos+Vector3.UP*(.08+i*.142),Vector3(width,.145,width),IRON if i!=4 else "88643c",12)
+	for i in 8:
+		var a := i*TAU/8
+		var point := pos+Vector3(cos(a),0,sin(a))*.46
+		S.part(self,point+Vector3.UP*.62,Vector3(.065,.75,.065),"876843",6)
+		S.part(self,point+Vector3.UP*1.12,Vector3(.06,.32,.06),"ad8c4b",6)
+	var gem := S.part(self,pos+Vector3.UP*1.42,Vector3(.27,.58,.27),"83f6dd",6,true)
+	var crystal := PrismMesh.new()
+	gem.mesh = crystal
+	glow(pos+Vector3.UP*1.57,"53c7b2")
 
 func wheel(pos: Vector3, radius: float, spinning: bool) -> Node3D:
 	var pivot := Node3D.new()
@@ -119,7 +129,8 @@ func channel(x: float, level: int) -> void:
 	if level < 3:
 		var water := S.part(self,Vector3(x,.026,0),Vector3(1.36-level*.38,.01,16),"187485")
 		var material := ShaderMaterial.new()
-		material.shader = preload("current.gdshader")
+		material.shader = preload("sluice_water.gdshader")
+		material.set_shader_parameter("mineral",preload("mineral.png"))
 		water.material_override = material
 	for edge in [-.76,.76]:
 		S.part(self,Vector3(x+edge,.04,0),Vector3(.1,.08,16),GOLD)

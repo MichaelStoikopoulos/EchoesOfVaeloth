@@ -1,114 +1,22 @@
-extends Node3D
-
-const D = preload("../game/dungeon.gd")
-const Bulkhead = preload("bulkhead.gd")
-const MINERAL = preload("mineral.png")
-const BRASS := "c38c46"
-const DARK := "373838"
-const IRON := "555552"
-const STONE := "666868"
-const LIT := "71ffda"
-const FIRE := "ffcf75"
-var materials := {}
-var batches := {}
-var rotor := Node3D.new()
-var spinning := false
-
-# Batch repeated masonry, bars and rivets by material, mesh and moving parent.
-func part(pos: Vector3, size: Vector3, color: String, sides := 0, rotation := Vector3.ZERO, moving := false) -> void:
-	var key := [color,sides,moving]
-	if not batches.has(key):
-		batches[key] = []
-	batches[key].append(Transform3D(Basis.from_euler(rotation).scaled_local(size),pos))
-
-func finish() -> void:
-	for key in batches:
-		var instances := MultiMesh.new()
-		instances.transform_format = MultiMesh.TRANSFORM_3D
-		if key[1]:
-			var cylinder := CylinderMesh.new()
-			cylinder.radial_segments = key[1]
-			cylinder.rings = 0
-			cylinder.height = 1
-			instances.mesh = cylinder
-		else:
-			instances.mesh = BoxMesh.new()
-		instances.instance_count = batches[key].size()
-		for i in instances.instance_count:
-			instances.set_instance_transform(i,batches[key][i])
-		var group := MultiMeshInstance3D.new()
-		group.multimesh = instances
-		group.material_override = material(key[0])
-		(rotor if key[2] else self).add_child(group)
-	batches.clear()
-
-func material(color: String) -> Material:
-	if not materials.has(color):
-		if color == FIRE or color == LIT:
-			var glow := StandardMaterial3D.new()
-			glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			glow.albedo_color = Color(color)
-			glow.emission_enabled = true
-			glow.emission = Color(color)
-			glow.emission_energy_multiplier = 3.2
-			materials[color] = glow
-		else:
-			var mat := ShaderMaterial.new()
-			mat.shader = preload("patina_metal.gdshader")
-			mat.set_shader_parameter("tint",Color(color))
-			mat.set_shader_parameter("mineral",MINERAL)
-			materials[color] = mat
-	return materials[color]
-
-func surface(pos: Vector3, width: float, length: float, water := false) -> void:
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(width,length)
-	var piece := MeshInstance3D.new()
-	piece.mesh = plane
-	piece.position = pos
-	var mat: ShaderMaterial
-	if water:
-		mat = ShaderMaterial.new()
-		mat.shader = preload("sluice_water.gdshader")
-		mat.set_shader_parameter("mineral",MINERAL)
-		mat.set_shader_parameter("cistern",width > 20)
-	else:
-		mat = Bulkhead.masonry(false)
-	piece.material_override = mat
-	add_child(piece)
+extends "dungeon_kit.gd"
 
 func build(route: D) -> void:
 	surface(Vector3.ZERO,16,16)
-	# Dark lower cistern beyond the cutaway walls.
-	surface(Vector3(0,-1.34,0),58,58,true)
-	for axis in [Vector3.RIGHT,Vector3.BACK]:
-		for i in 16:
-			var base: Vector3 = axis*7.84 + axis.rotated(Vector3.UP,PI/2)*(i-7.5)
-			part(base-Vector3.UP*.8,Vector3(.96,1.63,.96),DARK)
-			part(base+Vector3.UP*.04,Vector3(.98,.19,.98),STONE)
-			if i%3 == 0:
-				part(base+Vector3.UP*.28,Vector3(.24,.68,.24),IRON,10)
-				part(base+Vector3.UP*.51,Vector3(.27,.07,.27),BRASS,10)
+	perimeter()
 	for west in [false,true]:
 		var wall := Bulkhead.new()
 		add_child(wall)
 		wall.build(self,west,route.step)
-	# A broad key on the hero layer keeps the silhouette legible in deep shade.
-	var key := DirectionalLight3D.new()
-	key.light_cull_mask = 2
-	key.rotation_degrees = Vector3(-48,24,0)
-	key.light_color = Color("ffe6be")
-	key.light_energy = 1.65
-	key.light_volumetric_fog_energy = 0
-	add_child(key)
+	character_light()
 	spinning = route.crank
+	rotor = Node3D.new()
 	add_child(rotor)
 	rotor.position = Vector3(0,1.21,0)
-	rotor.rotation.y = .55
+	rotor.rotation.y = .81
 	capstan()
 	for side in [-1,1]:
-		race(side*4.5,route.step)
-		lantern(Vector3(side*3.48,0,-side*3.6))
+		race(side*4.67,route.step)
+		lantern(Vector3(side*3.04,0,-side*3.74))
 	for i in 3:
 		plate(i,i < route.step)
 	if route.solved():
@@ -151,50 +59,46 @@ func capstan() -> void:
 		part(Vector3(.76,0,.24),Vector3(.09,.47,.09),BRASS,10,Vector3(PI/2,0,0),true)
 
 func race(x: float, step: int) -> void:
-	part(Vector3(x,.01,0),Vector3(1.84,.01,16),"13191e")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 572 if x < 0 else 614
+	part(Vector3(x,.01,0),Vector3(2.68,.012,16),"13191e")
 	if step < 3:
-		surface(Vector3(x,.024,0),1.81-step*.46,16,true)
+		surface(Vector3(x,.024,0),2.65-step*.61,16,true)
+		var bounce := OmniLight3D.new()
+		bounce.position = Vector3(x,.8,-6.8)
+		bounce.light_color = Color("57c3c0")
+		bounce.light_energy = 2.4
+		bounce.omni_range = 4
+		add_child(bounce)
 	for side in [-1,1]:
-		for i in 16:
-			var point := Vector3(x+side*.96,.05,i-7.5)
-			part(point,Vector3(.23,.14,.98),STONE)
-			part(point+Vector3.UP*.08,Vector3(.06,.027,.985),IRON)
-		for i in 32:
-			part(Vector3(x+side*.77,.09,i*.5-7.75),Vector3(.08,.065,.08),BRASS,8)
-	for i in 32:
-		part(Vector3(x,.06,i*.5-7.75),Vector3(1.84,.037,.036),DARK)
+		for i in 21:
+			var point := Vector3(x+side*1.36,.05,i*.76-7.6)
+			part(point,Vector3(.32,.13,.741),STONE if i%3 else DARK)
+			for j in 4:
+				var pos := point+Vector3(-side*.147,.021,rng.randf_range(-.37,.37))
+				part(pos,Vector3(.16,.104,.18),"434635" if j%2 else IRON,6,Vector3(.29,i+j,.13))
+		# Low bronze mooring posts at the ends of the three crossings.
+		for z in [-5.,0.,5.]:
+			for d in [-.94,.94]:
+				var foot := Vector3(x+side*1.37,0,z+d)
+				part(foot+Vector3.UP*.28,Vector3(.15,.55,.15),DARK,10)
+				for y in [.16,.46,.54]:
+					part(foot+Vector3.UP*y,Vector3(.181,.044,.181),BRASS,10)
+		for z in [-2.5,2.5]:
+			for i in 20:
+				var t := i/19.0
+				var point := Vector3(x+side*1.37,.45-.68*t*(1.-t),z+3.12*(t-.5))
+				part(point,Vector3(.045,.044,.18),IRON,0,Vector3(.22-.44*t,0,0))
+	# Recessed crossbars keep the shallow channels traversable.
+	for i in 16:
+		part(Vector3(x,.036,i-7.5),Vector3(2.65,.025,.048),DARK)
 	for z in [-5.0,0.0,5.0]:
-		for i in 7:
-			part(Vector3(x,.078,z+(i-3)*.17),Vector3(2,.085,.14),IRON)
-		for edge in [-.63,.63]:
-			part(Vector3(x,.125,z+edge),Vector3(2,.025,.044),BRASS)
-
-func lantern(base: Vector3) -> void:
-	part(base+Vector3.UP*.17,Vector3(.53,.34,.53),STONE,8)
-	part(base+Vector3.UP*.55,Vector3(.23,.53,.23),DARK,8)
-	for y in [.36,.72,1.21]:
-		part(base+Vector3.UP*y,Vector3(.42,.08,.42),BRASS,8)
-	part(base+Vector3.UP*.96,Vector3(.256,.42,.256),FIRE,8)
-	for i in 6:
-		var a := TAU*i/6
-		part(base+Vector3(.15*cos(a),.97,.15*sin(a)),Vector3(.032,.5,.032),DARK)
-	part(base+Vector3.UP*1.3,Vector3(.24,.14,.24),DARK,8)
-	part(base+Vector3.UP*1.41,Vector3(.095,.12,.095),BRASS,8)
-	var light := OmniLight3D.new()
-	light.position = base + Vector3.UP*1.05
-	light.light_color = Color("ff9f4f")
-	light.light_energy = 4.5
-	light.omni_range = 3.9
-	add_child(light)
-	var halo := MeshInstance3D.new()
-	halo.mesh = QuadMesh.new()
-	halo.position = light.position
-	halo.scale = Vector3.ONE*2.35
-	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var haze := ShaderMaterial.new()
-	haze.shader = preload("lamplight.gdshader")
-	halo.material_override = haze
-	add_child(halo)
+		for i in 11:
+			part(Vector3(x,.073,z+(i-5)*.156),Vector3(2.86,.079,.146),"664b34" if i%3 else "533923")
+		for side in [-1,1]:
+			part(Vector3(x+side*1.1,.116,z),Vector3(.083,.022,1.71),IRON)
+			for j in range(-2,3):
+				part(Vector3(x+side*1.1,.13,z+j*.31),Vector3(.043,.023,.043),BRASS,6)
 
 func plate(i: int, active: bool) -> void:
 	var p: Vector3 = D.PLATES[i]

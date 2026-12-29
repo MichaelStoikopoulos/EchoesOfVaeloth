@@ -1,12 +1,12 @@
 # Echoes of Vaeloth
 
-Game Design Document  •  v1.0  •  28 December 2026
+Game Design Document  •  v1.1  •  29 December 2026
 
 *Some gods were never meant to be remembered.*
 
 ## The adventure
 
-> Three strangers follow different clues into the same sewer. Before they leave, they must decide whether to trust the only man who can read the inscriptions beneath the city.
+> Four strangers follow different clues into the same sewer. Before they leave, they must decide whether to trust the only man who can read the inscriptions beneath the city.
 
 ### What players do
 
@@ -19,14 +19,19 @@ Explore a branching dungeon, fight through a mixed group of enemies, read the ro
 |Durgan|Block, build Rage, break a crowd|Redirect sunlight with a shield|
 |Kael|Move, evade, switch range|Shoot a distant mechanism|
 |Elyndra|Manage Mana and elemental zones|Power a sequence of ancient altars|
+|Nyssara|Flank, build combos, strike priority targets|Pick locks and disarm traps|
 
 ### The design contract
 
-One player can complete the whole story with any hero. Up to two friends can join without falling behind in level. A puzzle may reward a specialist, but the main route must always work without one.
+One player can complete the whole story with any hero. Up to three friends can join without falling behind in level. A puzzle may reward a specialist, but the main route must always work without one.
 
 Weapon attacks carry combat. One selected spell and a 15-second personal spell lockout make timing matter. The ranger’s wolf is the only player summon.
 
 A fire sword has visible flames even at low settings. A dwarf’s hammer fits his hands and reach. Players must read both details from the gameplay camera.
+
+### Changes in v1.1 · 29 December 2026
+
+Nyssara joins the roster. Local, private online and hybrid groups support one to four players. Her kit and the new encounter budgets are draft tuning. This edition describes the intended game, including features still to build.
 
 ### Reading this edition
 
@@ -34,7 +39,7 @@ Rules capture player decisions. Drafts are proposed content, numbers or implemen
 
 ## Heroes and loadouts
 
-> Each hero needs a different answer to the same threat. Test all three against a shield bearer backed by two archers before adding more equipment.
+> Each hero needs a different answer to the same threat. Test all four against a shield bearer backed by two archers before adding more equipment.
 
 ### Weapon rules
 
@@ -43,6 +48,7 @@ Rules capture player decisions. Drafts are proposed content, numbers or implemen
 |Dwarf|One hand + shield|Heavy two-hander|Block|
 |Ranger|Two-handed sword|Bow|Dodge roll|
 |Mage|One-handed blade|Staff|Blink|
+|Rogue|Paired daggers|Paired short swords|Shadow Step|
 
 Two weapon sets switch freely in combat. Use unlimited basic arrows. No quiver, ammunition counter or magical off-hand slot. Switching preserves resource and cooldowns. Only the dwarf has a shield slot, tied to his one-handed set.
 
@@ -53,6 +59,8 @@ Dwarf axes cleave or bleed, hammers break armour and maces stagger. Give each a 
 The ranger chooses a quick bastard sword, balanced greatsword or sweeping claymore. Shortbows favour movement, longbows favour precision and composite bows penetrate armour.
 
 The mage chooses a longsword, rapier or sabre. Wooden staves improve recovery, crystal staves increase damage and runic staves widen spell areas. Staff material and elemental enchantment are separate properties.
+
+Nyssara favours quick dagger attacks or the longer reach of paired short swords. Draft each pair as one item to keep swapping and trading simple.
 
 ### Draft resource rhythms
 
@@ -119,7 +127,7 @@ Each hero has four actives and four always-on learned passives. Each skill has f
 |Endurance|13|10|12|+2 class resource|
 |Luck|6|7|8|+1% magic find, +0.5% gold|
 
-Each starts with 60 points. Draft maximum resource is 100 at starting Endurance. Apply increases above that baseline. Equipment requires level and attributes. Allow unspent points. Test a 100-point limit per attribute before adopting it.
+Each starts with 60 points. Nyssara’s draft spread and resource rule appear in her profile. Draft maximum resource is 100 for Rage, Mana and Stamina at starting Endurance. Apply increases above that baseline. Equipment requires level and attributes. Allow unspent points. Test a 100-point limit per attribute before adopting it.
 
 ## Spell rotation
 
@@ -147,7 +155,7 @@ Failed casts spend nothing. A cancelled cast after activation retains both timer
 
 The sewer chapter teaches weapons and defence before the first spell. Target level 10 at the chapter finale. Draft safeguard awards any missing XP to reach 10 on victory. If players reach 10 early, queue the free rank until that victory. Explain the gate in the skill panel.
 
-The next three pages give draft costs, cooldowns and ranks. Each five-value sequence runs from rank 1 to rank 5. Damage uses the stated weapon or spell base before defence.
+The hero profiles give draft costs, cooldowns and ranks. Each five-value sequence runs from rank 1 to rank 5. Damage uses the stated weapon or spell base before defence.
 
 ## Durgan Ironhand
 
@@ -255,6 +263,51 @@ Storm deals 100 / 120 / 140 / 160 / 180% per second in a 4 / 4.5 / 5 / 5.5 / 6 m
 
 Read the equipped staff even while the sword is drawn. An ice staff and fire sword yield ice spells and flaming melee strikes. Unenchanted staves give Arcane. Capture the element at cast time. Draft fallback for an empty staff slot is Arcane.
 
+## Nyssara
+
+> The dark elf rogue failed to kill Aldren. Now her order wants her dead, and the one man who can explain the contract is asking her to trust him.
+
+### The fourth hero
+
+A former assassin of an order that silences witnesses to Vaeloth’s history, Nyssara follows Aldren to Greyhaven. Let her recognize a false inscription early. She suspects the mentor before she understands his motive. In a party without her, leave the same clue in a discarded contract.
+
+### Draft combat loop
+
+Flank an archer, strike with twin daggers and build up to five combo points. Award one per consecutive basic hit, at most once per swing. The next successful active spends all points for a stronger effect. Allow a base cast at zero. Failed casts keep points. Keep the 15-second global cooldown and one selected skill.
+
+Shadow Step slips behind a nearby enemy. Validate a clear landing point and never cross locked geometry. Keep it independent of spell timers. Try a short directional dash when no enemy is present.
+
+|Level|Draft active|Effect|Combo bonus|
+|---|---|---|---|
+|10|Fan of Knives|Throw blades in a circle|Damage|
+|15|Venomous Blades|Coat both weapons in poison|Duration|
+|20|Smoke Bomb|Blind nearby enemies|Radius|
+|25|Dance of Death|Chain backstabs between enemies|Strike damage|
+
+### Equipment and progression · draft
+
+Start with STR 8, DEX 16, VIT 9, INT 6, END 9 and LCK 12. Strength gives 66 kg capacity. Keep five visible pips. Test Endurance as a longer combo retention window. Resource potions restore half the bar rounded up to three pips, capped at five.
+
+Prefer light armour. Test one through four matching pieces for movement, backstab damage, poison duration and Shadow Step recovery respectively. These replace mage bonuses. Keep all armour wearable. Passive names and effects at levels 2, 4, 6 and 8 remain open.
+
+### Optional discovery
+
+A trapped guild strongbox hides an alternate account of Aldren’s contract. Read the pin marks and release the springs in order. Reset a failed attempt locally. Leave a map marker for other parties. Never require Nyssara for a story lock.
+
+## Rogue visual reference
+
+> At gameplay distance, identify Nyssara by her split oxblood mantle, low stance and unequal blades.
+
+*The PDF edition includes the approved character concept sheet.*
+
+### Costume and silhouette
+
+Ash-violet skin, amber eyes, a brow scar and a silver streak distinguish her portrait. Keep the dark leather fitted, boots flat and steel shoulder guard asymmetrical. The copper clasp, braid and lockpicks should survive a costume change where the armour allows.
+
+### Camera test
+
+Check her beside the mage in low light. The short mantle should open into two tails on a lunge. Keep both blade tips readable against stone and avoid obscuring the hands with poison effects. Test a fourth fitted version of every shared armour set.
+
 ## Equipment and carrying weight
 
 > A mage can carry a dwarf’s warhammer back to him. The inventory checks weight on pickup and weapon compatibility on equip.
@@ -274,7 +327,7 @@ Draft cumulative bonuses reward each additional matching piece. Light favours ma
 
 ### Weight rules
 
-Capacity in kilograms equals 50 + 2 × current Strength. Starting limits are 82 kg, 70 kg and 62 kg respectively. Equipped items, including both sets, gold and quest objects weigh nothing. Stacked potions weigh 0.2 kg each. No slots, spatial grid or backpack upgrades.
+Capacity in kilograms equals 50 + 2 × current Strength. Draft limits in kg are Durgan 82, Kael 70, Elyndra 62 and Nyssara 66. Equipped items, including both sets, gold and quest objects weigh nothing. Stacked potions weigh 0.2 kg each. No slots, spatial grid or backpack upgrades.
 
 |Draft weights|Kilograms|
 |---|---|
@@ -325,7 +378,7 @@ The Alchemist sells unlimited potions. The Mystic resets skills or attributes fo
 |Potion|Effect|Weight|Shared potion lockout|
 |---|---|---|---|
 |Health|50% maximum HP|0.2 kg|10 seconds|
-|Resource|50% maximum Rage, Stamina or Mana|0.2 kg|10 seconds|
+|Resource|50% of class resource, see rogue rule|0.2 kg|10 seconds|
 
 There are no tiers. A potion found at level 1 still restores half the corresponding maximum at 50. Use instantly, clamp to maximum and reject use on a full bar. Each hero has one potion timer for both types, separate from spell timers.
 
@@ -343,7 +396,7 @@ At zero HP in co-op, collapse and retain shared XP. Draft downed state lasts unt
 
 Manual rescue is free. Hold interact for four continuous seconds. Movement or incoming damage interrupts the channel. Instant rescue consumes exactly two health potions from the rescuer. Draft rule treats this as a separate interaction even during potion cooldown.
 
-Test both revivals at 30% HP with two seconds of protection. If two allies attempt rescue together, finish once and only charge the successful instant rescuer.
+Test both revivals at 30% HP with two seconds of protection. If multiple allies attempt rescue together, finish once and only charge the successful instant rescuer.
 
 ### Defeat
 
@@ -357,13 +410,14 @@ Outside combat, health slowly recovers up to 30% of maximum. Never reduce health
 
 ### Encounter budget
 
-Match enemies to shared level in every act. Draft offsets add one level for elites and minibosses and two for bosses. The player cap stays 50. Give each encounter a fixed shared XP budget. A 500 XP room awards 500 once to the campaign at every party size.
+Match enemies to shared level in every act. Draft offsets add one level for elites and minibosses and two for bosses. The hero level cap stays 50. Give each encounter a fixed shared XP budget. A 500 XP room awards 500 once to the campaign at every party size.
 
-|Draft multiplier|Solo|Two heroes|Three heroes|
-|---|---|---|---|
-|Normal count / HP|1 / 1|1.6 / 1.1|2.2 / 1.2|
-|Elite count / HP|1 / 1|1.25 / 1.4|1.5 / 1.8|
-|Boss HP / damage|1 / 1|1.75 / 1.1|2.5 / 1.2|
+|Draft multiplier|Solo|Two heroes|Three heroes|Four heroes|
+|---|---|---|---|---|
+|Normal count / HP|1 / 1|1.6 / 1.1|2.2 / 1.2|2.8 / 1.3|
+|Elite count / HP|1 / 1|1.25 / 1.4|1.5 / 1.8|1.75 / 2.2|
+|Elite damage|1|1.05|1.10|1.15|
+|Boss HP / damage|1 / 1|1.75 / 1.1|2.5 / 1.2|3.25 / 1.3|
 
 Keep normal hit damage constant across party sizes. Add boss minions selectively. In small rooms, feed reinforcements through doors or graves in waves. On late joins, adjust unspawned groups first. Preserve current boss health percentage if its maximum changes.
 
@@ -382,7 +436,44 @@ Draft champions carry one modifier and elites two. Draw from burning, frost, lif
 |Hard|1.25|1.50|1.15|1.15|1.25|1.25|
 |Nightmare|1.60|2|1.30|1.30|1.50|1.50|
 
-Nightmare requires New Game+. Apply difficulty to the room budget once. Normalize rarity weights after adjustments. Stress-test three-player Nightmare before accepting combined density and HP.
+Nightmare requires New Game+. Apply difficulty to the room budget once. Normalize rarity weights after adjustments. Stress-test four-player Nightmare before accepting combined density and HP.
+
+## Four-player balance
+
+> Count active heroes. The wolf never takes a player slot, changes an encounter budget or prevents a party wipe.
+
+### Draft room budgets · relative to solo
+
+Measure the entire encounter. More enemies split its reward pool. Apply each party multiplier once. Keep rarity odds constant across party sizes. Roll fractional counts across rooms.
+
+|Measure|Solo|Duo|Trio|Four|
+|---|---|---|---|---|
+|Campaign XP|100%|100%|100%|100%|
+|Shared gold|100%|160%|220%|280%|
+|Equipment and potion quantities|100%|175%|250%|325%|
+|Guaranteed story boss items|1|2|3|4|
+|Active enemy limit|16|22|28|32|
+|Maximum camera distance|100%|115%|130%|145%|
+
+### Crypt playtest · authored example
+
+|Enemy|Solo|Duo|Trio|Four|
+|---|---|---|---|---|
+|Skeleton warrior|6|10|14|18|
+|Archer|2|3|4|5|
+|Mage|1|2|2|3|
+|Captain|1|1|2|2|
+|Total|10|16|22|28|
+
+Treat these counts as a hand-tuned mix. A 500 XP, 100 gold room gives four players 500 campaign XP and 280 shared gold. Stage excess enemies in waves. Keep attack warnings visible when bosses target multiple heroes.
+
+### Four local HUDs · draft
+
+P1 blue at top left, P2 red at top right, P3 green at bottom left and P4 purple at bottom right. Use slot numbers and portraits alongside colour. Anchor each spell icon within its panel. Keep level, health, resource, potions and weapon set visible. Frame only local heroes on each screen.
+
+### Change of party size
+
+On a late join, rebalance remaining enemies without repeating rewards. Test a fourth player joining mid-boss, a 2–2 vote and three rescuers reaching one ally. Check input ownership and readability at maximum zoom. Record frame times during the busiest wave.
 
 ## Dungeon design
 
@@ -405,6 +496,7 @@ Optional rooms may need a specialist. Record the required class on the map, perm
 |Dwarf|Aim a shield beam at crystals in order|Loan a polished shield|
 |Ranger|Shoot marked ropes above a ravine|Supply a practice bow|
 |Mage|Charge elemental altars in riddle order|Provide temporary conduits|
+|Rogue|Disarm a trapped lock by reading pins|Built-in lockpicks|
 
 ### Secrets and danger
 
@@ -440,7 +532,7 @@ With the dwarf, use the shield and right stick to hit receptors in the mural’s
 
 ### What this room proves
 
-A solo mage can leave without the chapel. A returning dwarf can solve it without repeating the sluice. Two friends can join from the same couch or online without changing the answer. Random props never hide a symbol or obstruct the beam.
+A solo mage can leave without the chapel. A returning dwarf can solve it without repeating the sluice. Three friends can join from the same couch or online without changing the answer. Random props never hide a symbol or obstruct the beam.
 
 ## The five seals
 
@@ -448,7 +540,7 @@ A solo mage can leave without the chapel. A returning dwarf can solve it without
 
 ### Story commitments
 
-The three heroes arrive independently. Durgan seeks his missing brother, Kael follows the source of a poisoned forest and Elyndra investigates a weakening seal. Their discoveries lead to the same black crystals. Begin with ordinary medieval life and let the horror appear through changes in familiar people and places.
+The four heroes arrive independently. Durgan seeks his missing brother, Kael traces a poisoned forest, Elyndra investigates a weakening seal and Nyssara hunts the truth behind a failed assassination. Their discoveries lead to the same black crystals. Begin with ordinary medieval life and let the horror appear through changes in familiar people and places.
 
 Vaeloth still loves mortals. Centuries of isolation have made vengeance almost irresistible. Their magical mentor betrays the party. Brokk becomes a corrupted boss. The campaign has one definitive ending. The following act names, events and final scene are a draft.
 
@@ -476,11 +568,11 @@ Let solo players discover missing heroes’ evidence through journals or scenes 
 
 Use a main story and authored side quests. Show search areas on the map. Give NPCs optional lore branches, written dialogue and occasional voice lines. Offer XP, gold, equipment and exclusive rewards. Avoid missable quests by transferring unfinished objectives to a surviving contact when the story changes.
 
-Everyone sees conversations. Vote on important decisions. Let local outcomes affect who helps, which reward appears or how an NPC responds while preserving the single ending. Draft voting gives each active player one vote, ends after 20 seconds or all votes, and sends ties to the host. Test a host abstention.
+Everyone sees conversations. Vote on important decisions. Let local outcomes affect who helps, which reward appears or how an NPC responds while preserving the single ending. Draft voting gives each active player one vote, ends after 20 seconds or all votes, and lets the host break ties, including a 2–2 split. Test a host abstention.
 
 ### Save ownership
 
-The host owns unlimited campaign slots, with manual shrine saves and automatic checkpoint saves. Keep manual and automatic recovery points separate. Save hero identities independently from transient players and controllers.
+The host owns unlimited campaign slots, with manual shrine saves and automatic checkpoint saves. Keep manual and automatic recovery points separate. Save four hero records independently of player slots and controllers. When loading a three-hero save, add Nyssara once with earned points at campaign level. Preserve existing builds and wallet.
 
 |Scope|Save these fields|
 |---|---|
@@ -498,11 +590,11 @@ Save each shared reward and its claim flag together. Write a versioned snapshot,
 
 ## Playing together
 
-> One host, one campaign, up to three distinct heroes. A second player on the host’s couch can join an online friend in the same dungeon.
+> One host, one campaign, up to four distinct heroes. Two friends on one couch can join two friends on another.
 
 ### Supported configurations
 
-Solo, two or three local players, private online parties and mixed local plus online groups share the same progression rules. Mix keyboard and mouse with controllers. Permit joins and departures during play. No public matchmaking.
+Solo, two to four local players, private online parties and mixed local plus online groups share the same progression rules. Support four controllers or keyboard and mouse plus three controllers. Permit joins and departures during play. No public matchmaking.
 
 A joining player claims a free hero with existing equipment and allocations. On departure, preserve the hero and release the slot. Draft spawn rule uses the closest safe floor beside the party. Reconnecting players may reclaim their hero if free. Leaving must never revive a downed hero or reset a boss.
 
@@ -528,7 +620,7 @@ Choose private invitation and network transport services after a two-machine con
 
 ### Grounded anatomy
 
-Build three fitted armour versions with matching materials. Preserve weapon grip, hand spacing, stance and reach. Draft heights are 140 cm for Durgan, 182 cm for Kael and 175 cm for Elyndra. Test a 115 cm dwarf hammer, a 140 cm ranger greatsword and a 180 cm mage staff. Adjust each grip and shaft independently.
+Build four fitted armour versions with matching materials. Preserve weapon grip, hand spacing, stance and reach. Draft heights are 140 cm for Durgan, 182 cm for Kael and 175 cm for Elyndra. Test a 115 cm dwarf hammer, a 140 cm ranger greatsword and a 180 cm mage staff. Adjust each grip and shaft independently.
 
 Plant feet on heavy blows, show hips and shoulders driving a swing, animate bowstring draw and keep a shield between the body and incoming damage. Check two-handed grips during movement and at contact. Look for clipping on the back and belt.
 
@@ -548,7 +640,7 @@ A red tint alone fails the fire test. Keep flame shapes on low. Scale sparks, di
 
 Target attractive 1080p play on established hardware. Test 30 FPS on a GTX 1050 Ti or RX 570 class system with 8 GB RAM and 60 FPS on GTX 1660 Super or RX 5600 XT class hardware with 16 GB. These are goals. The development PC has not been measured.
 
-Bake static light, instance repeated scenery and cap shadow-casting lights. Reduce fog, reflections, vegetation, particles and shadows before sacrificing gameplay cues. Profile the worst three-player wave with a wolf, active elemental zones and environmental hazards. Record frame times, memory and hardware before publishing requirements.
+Bake static light, instance repeated scenery and cap shadow-casting lights. Reduce fog, reflections, vegetation, particles and shadows before sacrificing gameplay cues. Profile the worst four-player wave with a wolf, active elemental zones and environmental hazards. Record frame times, memory and hardware before publishing requirements.
 
 ## Beyond the ending
 
@@ -575,7 +667,7 @@ Assemble authored rooms into a changing route. Increase enemy challenge and equi
 
 ### The Gauntlet · survival arena
 
-Fight increasingly difficult waves. Draft cadence gives 15 seconds of preparation, potion drops, a chest every five waves, champions on wave five and bosses on tens. Test two compatible bosses at wave 20. Track solo, duo and trio records separately.
+Fight increasingly difficult waves. Draft cadence gives 15 seconds of preparation, potion drops, a chest every five waves, champions on wave five and bosses on tens. Test two compatible bosses at wave 20. Track solo, duo, trio and four-player records separately.
 
 ### Reward boundaries
 
@@ -587,15 +679,15 @@ Unlock both modes after the ending in the draft. Use distinct challenge bosses t
 
 ### Build order · proposed for Codex
 
-01   Foundation. Use Godot 4 with GDScript as a working assumption. Record the engine version and target PC. Separate hero, item, skill and encounter definitions from runtime state. Expose global cooldown, damage, weight and party scaling as data.
+01   Foundation. Use Godot 4 Standard and GDScript, Forward+ with a Compatibility fallback. Record the engine version and target PC. Separate hero, item, skill and encounter definitions from runtime state. Expose global cooldown, damage, weight and party scaling as data.
 
-02   Solo room. Block out the cellar and junction with simple geometry. Implement one local hero, fixed camera, directional aim, three-hit combo, block, one enemy and readable hit reactions. Add the other two heroes and their defences before testing class independence.
+02   Solo room. Block out the cellar and junction with simple geometry. Implement one local hero, fixed camera, directional aim, three-hit combo, block, one enemy and readable hit reactions. Add the other three heroes and their defences before testing class independence.
 
 03   Return route. Build the two branches, sluice puzzle, optional beam, one chest, switchable roster, shrine and shortcut. Reload after opening the gate. Use a separate level-10 test save for spells so early story pacing remains intact.
 
-04   Local co-op. Add a second controller, then three players. Exercise independent inventories, group camera limits, drops and both rescues. Profile the largest room. Give the fire weapon a visible low-setting flame.
+04   Local co-op. Add a second controller, then three and four players. Exercise independent inventories, group camera limits, drops and both rescues. Profile the largest room. Give the fire weapon a visible low-setting flame.
 
-05   Online trial. Run the same room with two local players and a remote friend. Exercise simultaneous purchases and late joins before expanding content. Record host and client results separately.
+05   Online trial. Run the same room with two local and two remote players. Exercise simultaneous purchases and late joins before expanding content. Record host and client results separately.
 
 ### Acceptance checks
 
@@ -604,7 +696,7 @@ Unlock both modes after the ending in the draft. Use distinct challenge bosses t
 |Solo completion|Each hero exits alone. Optional chapel can wait.|
 |Spell timing|Cycle at 2 s, reject at 14.99 s, allow at 15 s if ready.|
 |Trade|Mage drops a hammer. Dwarf gets one intact copy.|
-|Wipe|Three deaths with 1,000 gold leave exactly 900.|
+|Wipe|Four down together with 1,000 gold leave exactly 900.|
 |Rescue|Interrupt free rescue at 3.9 s. Instant costs two once.|
 |Reset|Ordinary groups return. Solved gate and boss state persist.|
 

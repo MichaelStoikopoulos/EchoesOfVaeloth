@@ -5,52 +5,78 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from meshkit import *
 
-pine, moss, leaf = '244034', '547039', '99ad52'
-ink, silk, ivory, pearl = '262340', '493e78', 'f7eaca', 'dfddea'
+pine, moss, leaf = '1c2a22', '445032', '787448'
+ink, silk, ivory, pearl = '232339', '343452', 'd4c7af', 'ebe9df'
 wood, braid, dark = '925029', '422619', '25191b'
 frost = '74eaff'
+import random
+rng = random.Random(37)
+finish = sculpt
+gold, brass, leather = 'b89555', '87663c', '583c2e'
+metal.update([gold,brass])
 
 
 def face(elf):
-    flesh = 'ffd6bd' if elf else 'c08156'
-    locks = pearl if elf else braid
+    flesh = 'f1ccbb' if elf else 'b9805b'
     start('Head', (0, 153, -1), 'Torso')
-    profile(0, -2, [(155, 5, 6), (160, 9, 9), (168, 10, 10), (174, 9, 9)], flesh, 16)
-    oval((0, 170, 1), (11, 11, 11), locks, n=16)
-    for s in (-1, 1):
-        oval((s*9.5, 163, -1), (2, 3.3, 2), flesh)
+    visage((0,165,-2),(.94 if elf else 1.07,1.03,1.04),flesh,
+           '94715b' if elf else dark,'53849a' if elf else '443420',elf)
+    locks = [pearl,'b7b2aa','e1d9cb','d7cbc2'] if elf else ['2c211c','4c3628','241c18','392820']
+    oval((0,171,1.6),(8.88,7.75,9.94),locks[1],n=24)
+    for s in [-1,1]:
+        # Side part and temple locks cover the transition from crown to ear.
+        for j in range(31):
+            t = j/30
+            z = -7.65+12*t
+            x = s*(7.1+t*1.6)
+            lock([(s*3.5,176,z*.66),(x,174,z),(x+s*1.1,170,z+.6),
+                  (s*9.3,166.4,z+1.3),(s*9.2,163.4,z+2)],
+                 [.34,1.14,1.13,.91,.08],rng.choice(locks))
+        for i in range(66):
+            t = rng.uniform(.0,1.0)
+            x = s*(.4+7.82*t)
+            h = 178-5*t*t+rng.uniform(-.28,.33)
+            if elf:
+                path = [(x*.8,h-7,-9+t*2),(x,h-1,-5),(x*1.12,h,1),
+                        (x*.95,174,8),(x*.4,171,13)]
+            else:
+                path = [(x*.68,173,10),(x,h-1,4),(x-1.8,h+.82,-3),
+                        (x+.63,h-3,-8),(x+1.3,169+3*cos(t*4),-10+t*2)]
+            lock(path,[.17,.74,.83,.68,.056],rng.choice(locks),5)
+        for i in range(29):
+            z = rng.uniform(-5,5)
+            x = s*rng.uniform(7.7,9.0)
+            strand([(x*.8,174,z),(x,170,z-1),(x,166,z),
+                    (x*.95,162 if elf else 154+rng.random()*5,z+4)],
+                   [.46,.62,.56,.06],rng.choice(locks),5)
         if elf:
-            strand([(s*9,162,-1),(s*12,165,0),(s*16,170,3)], [2,1.8,.1], flesh)
-            ring(s*10, 159, -2, 1.65, .6, gold)
-        oval((s*4,165,-11), (2.65,1.15,.75), dark, (0,0,s*.12))
-        oval((s*4,164.8,-11.5), (2.1,.78,.45), ivory)
-        oval((s*4,165,-11.9), (.89,.95,.38), teal if elf else pine)
-        strand([(s*1.6,167,-12),(s*5,168,-11),(s*9,168,-8)], [.42,.85,.23], '86584b' if elf else dark)
-        strand([(s*7,174,-8),(s*10,168,-6),(s*10,157 if elf else 162,-5)], [2,1.5,.1], locks)
-        for j in range(3):
-            strand([(s*(1+j*2),177-j,-8),(s*(6+j*2),176-j,-3),
-                    (s*(7+j),172-j,6),(s*4,166,10)], [1,2.4,2.4,.4], ivory if elf else dark)
-    strand([(0,166,-10),(0,162,-13),(0,161,-12)], [1,1.55,1], flesh)
-    oval((0,159,-10.35), (2.5,.65,.6), 'a0454a' if elf else shadow)
+            for j in range(12):
+                lock([(s*7,174,-6),(s*8.6,167,-7),(s*8,158,-8),(s*(9+j*.21),149+j*.33,-10)],
+                     [.31,.36,.23,.02],rng.choice(locks))
+            strand([(0,168,-11.8),(s*6,170,-9),(s*9,172,-3)],[.36,.51,.22],gold)
+            ring(s*8.6,161,-2,1.46,.36,gold)
+            strand([(s*8,171,-6),(s*8.7,166,-7),(s*8,158,-8),(s*10,151,-9)],
+                   [.48,.73,.51,.02],pearl)
+        else:
+            for i in range(33):
+                z = rng.uniform(-4,6)
+                lock([(s*6,174,z),(s*10,167,z-1),(s*9,162,z+1),(s*12,154+rng.random()*5,z+4)],
+                     [.32,.93,.87,.02],rng.choice(locks))
+            for i in range(60):
+                t = rng.random()
+                strand([(s*8*t,159+5*t**3,-11+t*t*6),
+                        (s*7*t,155+4*t*t,-11.2+t*t*5),
+                        (s*6*t,152+4*t*t+1.8*rng.random(),-10.3+t*t*4)],
+                       [.18,.61,.09],rng.choice(locks),5)
+            strand([(0,160,-12),(s*2,160,-12),(s*4.3,157,-9)],[.18,.63,.1],braid)
     if elf:
-        strand([(-9,171,-7),(0,169,-12),(9,171,-7)], [.45,.65,.45], gold)
-        box((0,169,-12.5),(2,2,.75),frost,pi/4)
-        oval((0,177,9),(6,6,6),ivory)
-        profile(0,11,[(171,4,4),(175,5,5)],gold)
-        for j in range(11):
-            oval(((-1)**j*.88,171-3.3*j,12+min(j,6)*1.3),
-                 (3.4-j*.13,3.8,3), pearl if j%2 else ivory, (0,0,(-1)**j*.62))
-        profile(0,20,[(134,2.5,2.5),(137,2.5,2.5)],gold)
-        strand([(0,134,20),(0,127,21)],[2.5,.3],pearl)
-    else:
-        for i in range(-4,5):
-            x = i*2.35
-            strand([(x,177-abs(i),4),(x-2,179-abs(i),-3),(x+1,174-abs(i)*.45,-9),(x+3,169+2*cos(i),-11)],
-                   [1.7,3.2,2.7,.3], wood if i in [-2,3] else braid)
-            strand([(x,172,5),(x,166,9),(x+2,154+cos(i),10)],[3,3,.4],dark)
-        for s in [-1,1]:
-            strand([(s*9,165,-5),(s*8,158,-7),(s*4,155,-9),(0,154,-9)],[1.5,2,2.2,2],braid)
-            strand([(0,161,-11),(s*4,160,-10),(s*6,158,-9)],[.6,1,.4],braid)
+        box((0,168,-12.1),(1.6,1.6,.7),frost,pi/4)
+        profile(0,12,[(170,3,3),(174,4,4)],gold)
+        for j in range(3):
+            strand([(cos(i*.9+j*tau/3)*1.6,171-i*1.2,13+min(i,12)*.77+sin(i*.9+j*tau/3)*1.6)
+                    for i in range(39)], [1.73-.017*i for i in range(39)],locks[j],8)
+        profile(0,22,[(124,2.7,2.7),(128,2.8,2.8)],gold)
+        strand([(0,125,22),(1,115,23)],[2.5,.1],pearl)
     finish()
 
 
@@ -59,14 +85,11 @@ def tailor(elf):
     start('Hips',(0,93,0))
     profile(0,0,[(77,18,14),(89,18,13),(101,14,11)],cloth)
     for s in (-1,1):
-        # Split coat flares away from the boot path.
-        bottom = 32 if elf else 64
-        loft([[(s*x,y,z) for x,z in [(1,d-1),(w,d-2),(w+3,2),(w+5,3),(w+1,d),(1,d+1)]]
-              for y,w,d in [(bottom,24,24),(69,20,18),(96,15,12)]], silk if elf else leather)
-        strand([(s*23,bottom,24),(s*19,69,18),(s*15,96,12)],[.7,1,.8],gold)
+        drape([(s*8,94,12,9),(s*11,79,16,12),(s*13,64,21,14),
+               (s*15,16 if elf else 45,27,15)],silk if elf else hide,brass,3)
         if elf:
-            strand([(s*9,91,-12),(s*11,73,-15),(s*16,50,-14),(s*20,42,-14)],[4,4,3,.2],silk)
-            strand([(s*9,91,-16),(s*11,73,-19),(s*16,50,-17),(s*20,42,-14)],[1,.85,.7,.1],gold)
+            strand([(s*9,91,-12),(s*11,73,-15),(s*16,50,-22),(s*20,42,-14)],[4,4,3,.2],silk)
+            strand([(s*9,91,-16),(s*11,73,-19),(s*16,50,-25),(s*20,42,-14)],[1,.85,.7,.1],gold)
         box((s*13,91,-10),(8,11,6),leather)
         box((s*13,92,-13),(3,3,1),brass,pi/4)
     finish()
@@ -82,8 +105,16 @@ def tailor(elf):
         profile(0,0,[(y,17,13),(y+5,17,13)],hide)
         box((0,y+2,-13),(8,4,2),gold)
     if elf:
-        profile(0,1,[(143,14,10),(151,18,12),(157,21,14)], ivory)
-        profile(0,1,[(156,21,14),(157,21.5,14.5)],gold)
+        # Swept open collar, long ivory stole and fitted split gown.
+        for s in [-1,1]:
+            loft([[(s*x,y,z) for x,z in [(w*.25,-13),(w,-5),(w,7),(w*.24,11),
+                     (w*.23,10),(w-1,6),(w-1,-5),(w*.25,-12)]]
+                  for y,w in [(142,10),(151,14),(161,19)]],ivory)
+            strand([(s*3,142,-13),(s*14,152,-6),(s*19,161,-5)],[.43,.68,.28],gold)
+            drape([(s*5,99,-14,4),(s*7,82,-17,5),(s*11,62,-22,6),(s*19,23,-24,7)],
+                  ivory,gold,2,1,.86)
+            for i in range(6):
+                strand([(s*9,141-i*5,-14),(0,136-i*5,-16)],[.38,.26],brass)
         box((0,142,-13),(7,7,3),gold,pi/4)
         box((0,142,-15),(4,4,2),frost,pi/4)
         box((0,121,15),(22,49,3),ivory)
@@ -92,16 +123,24 @@ def tailor(elf):
         for x,y in [(-14,91),(14,124)]:
             strand([(x,y,16),(x+2,y+2,16)],[5,5],gold)
     else:
-        profile(0,0,[(134,29,18),(146,25,16),(152,13,12)],moss)
-        profile(0,0,[(134,29.3,18.3),(136,29,18)],leaf)
-        oval((0,144,13),(16,11,10),pine)
+        drape([(0,148,11,19),(0,128,19,25),(-2,91,23,26),(-5,51,28,30)],pine,leaf,5,1,5)
+        for i in range(4):
+            profile(0,1,[(134+i*4,28-i*3,18-i*1.4),(140+i*4,25-i*3,17-i*1.4)],
+                    moss if i%2 else pine,24)
+        for s in [-1,1]:
+            drape([(s*12,147,-10,8),(s*15,136,-16,11),(s*22,120,-13,9)],moss,leaf,3,.6,3)
         strand([(-19,135,-14),(0,121,-15),(15,100,-8)],[2,3,2],hide)
-        for i in range(-3,4):
-            h = 63 + i*5 + (i%2)*6
-            strand([(i*6,142,12),(i*7,127,16),(i*8,h+9,23),(i*8-4,h,24)],
-                   [5,6,5,.3], moss if i%2 else pine)
-        ring(0,118,23,10,2,gold,3)
-        ring(13,141,-15,5,1.6,gold,3)
+        ring(13,141,-17,5,1.6,gold,3)
+        # Diagonal quiver and individually fletched arrows.
+        strand([(-15,94,23),(15,148,20)],[5.3,6.4],leather,16)
+        for y in (0,1,8):
+            strand([(15-y,148-y*1.8,20),(14-y,146-y*1.8,20)],[6.8,6.8],brass,16)
+        for i in range(6):
+            x = 14+rng.uniform(-3,4)
+            h = rng.uniform(164,173)
+            z = 20+rng.uniform(-4,4)
+            strand([(x,145,z),(x+12,h,z)],[.38,.33],wood)
+            strand([(x+8,h-8,z),(x+12,h,z)],[1.31,.68],leaf if i%2 else ivory,4)
     finish()
 
 
@@ -134,7 +173,16 @@ def limbs(elf):
         strand([(x,112,0),(x,112,-25)], [7,5], ink if elf else leather)
         for z in [-6,-19,-23]:
             strand([(x,112,z),(x,112,z-2)],[7,7],gold if elf else brass)
-        box((x,112,-29),(10,12,10),'ffd6bd' if elf else hide,bevel=3)
+        if elf:
+            strand([(x,115,-5),(x+s*2,108,-10),(x+s*3,96,-12),(x+s*5,80,-8)],
+                   [6.8,7.7,6,.22],ink)
+            strand([(x+s*6,115,-5),(x+s*9,108,-10),(x+s*9,96,-12),(x+s*5,80,-8)],
+                   [.6,.6,.54,.08],gold)
+        hand = 'ebc4af' if elf else hide
+        oval((x,112,-29),(5.2,5.7,5.3),hand)
+        for j in range(4):
+            oval((x+s*3.2,108.5+j*2.35,-31),(2.5,1.18,4.2),hand)
+        oval((x-s*2.7,114,-33),(1.72,3.8,2),hand,(0,.2,s*.6))
         finish()
 
 

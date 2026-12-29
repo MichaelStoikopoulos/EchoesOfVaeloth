@@ -105,7 +105,7 @@ func enter_room() -> void:
 		enemy.impact.connect(on_impact)
 		add_child(enemy)
 		enemies.append(enemy)
-	$Cellar.sluice_lighting(dungeon.room == Dungeon.Room.SLUICE and scenery.detailed)
+	$Cellar.dungeon_lighting(dungeon.room != Dungeon.Room.SLUICE or scenery.detailed)
 	scenery.build(dungeon)
 	camera.position = framing()
 
@@ -158,8 +158,8 @@ func framing() -> Vector3:
 		var wide := smoothstep(close_size,default_size,camera.size)
 		camera.rotation_degrees.x = lerpf(-39,-30,wide)
 		return center/party.size() + camera.basis.z*22 + Vector3.UP*lerpf(1.05,3.8,wide)
-	camera.rotation_degrees.x = -50
-	return center/party.size() + camera.basis.z*16 + Vector3.UP*1.1
+	camera.rotation_degrees.x = -37
+	return center/party.size() + camera.basis.z*20 + Vector3.UP*1.65
 
 func on_shot(source: CharacterBody3D, mage: bool) -> void:
 	var shot := Shot.new()
@@ -199,7 +199,7 @@ func _physics_process(dt: float) -> void:
 		$LocalInput.compare = false
 		if dungeon.room == Dungeon.Room.SLUICE:
 			scenery.detailed = not scenery.detailed
-			$Cellar.sluice_lighting(scenery.detailed)
+			$Cellar.dungeon_lighting(scenery.detailed)
 			scenery.build(dungeon)
 			benchmark = true
 	if $LocalInput.choice >= 0:
