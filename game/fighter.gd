@@ -5,9 +5,11 @@ signal impact(point: Vector3, caption: String, tint: Color, strong: bool)
 
 const Rules = preload("combat_rules.gd")
 const Figure = preload("../art/figure.gd")
+const Ironhand = preload("../art/ironhand/model.gd")
 const Durgan = preload("../art/durgan.gd")
 const Ranged = preload("../art/ranged.gd")
 const Articulated = preload("../art/articulated.gd")
+var classic_durgan := false
 var uses_energy := false
 var secondary := false
 var swap_queued := false
@@ -78,8 +80,12 @@ func setup(foe: bool, health: int, pace: float, damage: int, distance: float, in
 	if ranged:
 		energy = rules.pool_size
 		model = Ranged.new(mage)
+	elif foe:
+		model = Figure.new()
+	elif classic_durgan or "--classic-durgan" in OS.get_cmdline_user_args():
+		model = Durgan.new()
 	else:
-		model = Figure.new() if foe else Durgan.new()
+		model = Ironhand.create()
 	add_child(model)
 	model.build()
 	if foe:

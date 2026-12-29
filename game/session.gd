@@ -21,6 +21,7 @@ const LOCAL_SLOT := 1
 @export_range(3.0, 10.0) var close_size := 5.5
 var default_size: float
 @export_group("Durgan")
+@export var classic_durgan := false
 @export var player_health := 100
 @export var player_speed := 4.6
 @export var player_damage := 24
@@ -143,6 +144,7 @@ func add_player(slot: int, source: Node, spawn: Vector3, hero_name: String) -> v
 		"Elyndra":
 			hero.setup(false, elyndra_health, elyndra_speed, staff_damage, rules.shot_range, staff_interval, staff_windup, rules, hero_name)
 		_:
+			hero.classic_durgan = classic_durgan
 			hero.setup(false, player_health, player_speed, player_damage, player_reach, player_interval, player_windup, rules)
 	hero.fired.connect(on_shot)
 	hero.impact.connect(on_impact)

@@ -13,7 +13,10 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
-	change_scene_to_file("res://main.tscn")
+	# Exercise the original rigid fallback and its node-specific assertions.
+	var classic := preload("res://main.tscn").instantiate()
+	classic.classic_durgan = true
+	change_scene_to_node(classic)
 	await scene_changed
 	var room := current_scene
 	var hero = room.party[1].hero

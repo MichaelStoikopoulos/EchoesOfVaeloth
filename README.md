@@ -82,6 +82,12 @@ Perfect-dodge bonuses and learned spells are outside this first pass.
 
 ## Durgan playtest
 
+F5 starts with the 1.40 m skinned Durgan. Press **Z** or click the right stick for a closer view. Strafe with WASD or the left stick while aiming with the mouse or right stick. Use left click or RT to attack, Space or RB to guard and Q or LB to switch weapons.
+
+For the original rigid character, enable **Classic Durgan** on Greyhaven in the Inspector or run `godot --path . -- --classic-durgan`. The original also loads if the new model is unavailable. The HUD still uses the original portrait.
+
+The project owner provided `art/preview/Durgan_BeardFix.glb`, a Tripo-derived model, and confirmed commercial use and redistribution rights. The runtime rig in `art/ironhand/` uses the existing hammer, shield and warhammer. The fighter still controls movement, collision and hit timing.
+
 1. Equip the hammer and shield and close to within two metres. Tap to swing once or hold to chain hits for 24, 24 and 31 damage. The third strike pushes survivors away and interrupts their attacks. Move with them to land the next blow.
 2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. A raised shield leaves your back vulnerable. A committed swing must reach contact before you can block.
 3. Raise your shield in the final 0.18 seconds before impact to stagger the attacker. Look for the blue PERFECT message. Holding early gives a normal BLOCK.
@@ -100,6 +106,7 @@ godot --headless --quit-after 10
 godot --headless --fixed-fps 60 --script tests/smoke.gd
 godot --headless --fixed-fps 60 --script tests/combat.gd
 godot --headless --fixed-fps 60 --script tests/durgan.gd
+godot --headless --fixed-fps 60 --script tests/ironhand.gd
 godot --headless --fixed-fps 60 --script tests/heroes.gd
 godot --headless --fixed-fps 60 --script tests/ranged.gd
 godot --headless --fixed-fps 60 --script tests/weapons.gd
