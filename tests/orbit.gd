@@ -32,7 +32,7 @@ func run() -> void:
 	var start := camera.rotation.y
 	var center := camera.unproject_position(hero.position)
 	axis(JOY_AXIS_RIGHT_X,1)
-	room.orbit(source.camera_input(),90.0/room.orbit_degrees_per_second)
+	room.rotate_camera(source.camera_input(),90.0/room.yaw_degrees_per_second)
 	axis(JOY_AXIS_RIGHT_X,0)
 	check(is_equal_approx(camera.rotation.y,start-PI/2),"right stick orbits a quarter turn")
 	check(center.distance_to(camera.unproject_position(hero.position))<.1,"orbit holds the focal point")
@@ -68,19 +68,26 @@ func run() -> void:
 	hero.swap_weapon()
 	hero.tick(DT,block,[])
 	check(hero.blocking and hero.velocity.length()>0,"warhammer retains moving guard")
-	room.orbit(Vector2.UP,2)
-	check(camera.rotation_degrees.x>=-60,"pitch is bounded")
+	var facing := camera.rotation
+	for y in [-1.0,1.0]:
+		axis(JOY_AXIS_RIGHT_Y,y)
+		room.rotate_camera(source.camera_input(),2)
+		check(camera.rotation.is_equal_approx(facing),"vertical stick input leaves camera unchanged")
+	axis(JOY_AXIS_RIGHT_Y,0)
 	for area in [0,1,2,3,4]:
 		room.dungeon.room = area
 		room.enter_room()
+		var pitch := camera.rotation.x
 		var valid := true
 		for i in 8:
-			room.orbit(Vector2.LEFT,45.0/room.orbit_degrees_per_second)
+			camera.size = room.close_size if i%2 else room.default_size
+			room.rotate_camera(-1.0,45.0/room.yaw_degrees_per_second)
+			valid = valid and is_equal_approx(camera.rotation.x,pitch)
 			room.update_cutaway()
 			for wall in room.scenery.architecture.cutaway_walls:
 				var inward: Vector3 = wall.get_meta("inward")
 				valid = valid and wall.visible==(inward.dot(camera.basis.z)>.001)
-		check(valid and room.scenery.architecture.cutaway_walls.size()>=2,"wall cutaways in "+room.dungeon.NAMES[area])
+		check(valid and room.scenery.architecture.cutaway_walls.size()>=2,"fixed pitch and wall cutaways in "+room.dungeon.NAMES[area])
 	for slot in [1,2]:
 		set_meta("cellar_hero",slot)
 		reload_current_scene()

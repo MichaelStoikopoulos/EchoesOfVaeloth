@@ -22,7 +22,7 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | --- | --- | --- |
 | Move | WASD | Left stick |
 | Face | Aim at the torso for ranged shots or the floor for melee | Left stick |
-| Orbit and tilt camera | Arrow keys | Right stick |
+| Rotate camera left or right | Left / right arrows | Right stick left / right |
 | Choose hero and restart | 1 / 2 / 3 | Y / Triangle cycles |
 | Swap weapon | Q | LB / L1 |
 | Attack | Left click | RT / R2 |
@@ -97,7 +97,7 @@ The project owner provided `art/preview/Durgan_BeardFix.glb`, a Tripo-derived mo
 
 ## Tuning and checks
 
-Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, orbit and tilt speeds, impact pause and damage numbers. Expand Rules for alternate weapon stats, guard, combo, stagger, Rage, shot cost, shot speed, evasion and resource tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
+Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, horizontal rotation speed, impact pause and damage numbers. Expand Rules for alternate weapon stats, guard, combo, stagger, Rage, shot cost, shot speed, evasion and resource tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
 
 Run from the checkout with Godot on PATH.
 
@@ -117,6 +117,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 9 classic model checks, 26 skinned model checks, 24 camera and control checks, 19 hero checks, 21 ranged checks, 36 weapon checks, 22 dungeon checks, 14 benchmark checks and 9 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, orbit the party and check that near walls cut away and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 9 classic model checks, 26 skinned model checks, 25 camera and control checks, 19 hero checks, 21 ranged checks, 36 weapon checks, 22 dungeon checks, 14 benchmark checks and 9 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

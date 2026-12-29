@@ -27,7 +27,7 @@ godot --headless --import
 
 [Forward+ game view](screenshots/v0.8-sluice.png) · [Staged Durgan detail](screenshots/v0.8-durgan.png)
 
-The Sluice uses a 30° downward view at gameplay distance and 39° up close. Other rooms used 50° in v0.8. Both F8 settings use the same camera. The two bulkheads share the existing room collision. Ambient occlusion, fog, lamps and moving water separate the playable area from the darker lower cistern. F8 changes the scenery and its lighting, keeping the renderer and character models fixed.
+The Sluice keeps a 30° downward view at both zoom levels. Combat rooms keep a 37° downward view. Other rooms used 50° in v0.8. Both F8 settings use the same camera. The two bulkheads share the existing room collision. Ambient occlusion, fog, lamps and moving water separate the playable area from the darker lower cistern. F8 changes the scenery and its lighting, keeping the renderer and character models fixed.
 
 The [texture sources and license](../art/masonry/README.md) cover the scanned-looking brickwork and cobbles. The dwarf retains the original rigid joints with new smooth shading, swept hair and beard strands, folded mantle, fur collar and pauldron inlays. The close-up uses a staged camera and hidden HUD. Final anatomy and animation polish remain open.
 

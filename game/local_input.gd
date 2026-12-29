@@ -56,14 +56,15 @@ func stick(axis_x: JoyAxis, axis_y: JoyAxis, deadzone: float, curve := 1.0) -> V
 	var raw := Vector2(Input.get_joy_axis(device,axis_x),Input.get_joy_axis(device,axis_y))
 	return response(raw, deadzone, curve)
 
-func camera_input() -> Vector2:
-	var orbit := stick(JOY_AXIS_RIGHT_X,JOY_AXIS_RIGHT_Y,camera_deadzone,1.35)
-	if orbit:
+func camera_input() -> float:
+	# Apply the dead zone to X alone so vertical drift cannot cause a turn.
+	var x := Input.get_joy_axis(device,JOY_AXIS_RIGHT_X)
+	var turn := response(Vector2(x,0),camera_deadzone,1.35).x
+	if turn != 0:
 		pointer = false
 	if keyboard:
-		orbit += Vector2(int(Input.is_physical_key_pressed(KEY_RIGHT))-int(Input.is_physical_key_pressed(KEY_LEFT)),
-			int(Input.is_physical_key_pressed(KEY_DOWN))-int(Input.is_physical_key_pressed(KEY_UP)))
-	return orbit.limit_length()
+		turn += int(Input.is_physical_key_pressed(KEY_RIGHT))-int(Input.is_physical_key_pressed(KEY_LEFT))
+	return clampf(turn,-1,1)
 
 func pad_command(left: Vector2, trigger: bool, guard: bool, yaw: float) -> Dictionary:
 	var direction := left.rotated(-yaw)

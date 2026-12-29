@@ -17,9 +17,7 @@ const LOCAL_SLOT := 1
 @export var rules: Rules = Rules.new()
 @export var damage_numbers := true
 @export var hit_pause := .045
-@export_range(30,240) var orbit_degrees_per_second := 125.0
-@export_range(10,90) var tilt_degrees_per_second := 42.0
-var tilt_offset := 0.0
+@export_range(30,240) var yaw_degrees_per_second := 125.0
 var focus := Vector3.ZERO
 @export var camera_follow := 6.0
 @export_range(3.0, 10.0) var close_size := 5.5
@@ -164,9 +162,8 @@ func party_center() -> Vector3:
 		center += player.hero.position
 	return center/party.size()
 
-func orbit(input: Vector2, dt: float) -> void:
-	camera.rotation.y = wrapf(camera.rotation.y-deg_to_rad(orbit_degrees_per_second)*input.x*dt,-PI,PI)
-	tilt_offset = clampf(tilt_offset+input.y*tilt_degrees_per_second*dt,-20,9)
+func rotate_camera(input: float, dt: float) -> void:
+	camera.rotation.y = wrapf(camera.rotation.y-deg_to_rad(yaw_degrees_per_second)*input*dt,-PI,PI)
 	camera.position = framing()
 
 # Smooth only the focal point. Interpolating the camera position itself would
@@ -174,9 +171,7 @@ func orbit(input: Vector2, dt: float) -> void:
 func framing() -> Vector3:
 	var sluice := dungeon.room == Dungeon.Room.SLUICE
 	var wide := smoothstep(close_size,default_size,camera.size)
-	var pitch := lerpf(-39,-30,wide) if sluice else -37.0
-	tilt_offset = minf(tilt_offset,-27-pitch)
-	camera.rotation_degrees.x = pitch+tilt_offset
+	camera.rotation_degrees.x = -30.0 if sluice else -37.0
 	var height := lerpf(1.05,3.8,wide) if sluice else 1.65
 	var distance := 22.0 if sluice else 20.0
 	return focus + camera.basis.z*distance + Vector3.UP*height
@@ -247,7 +242,7 @@ func _physics_process(dt: float) -> void:
 	if pause_left > 0:
 		pause_left -= dt
 		return
-	orbit($LocalInput.camera_input(),dt)
+	rotate_camera($LocalInput.camera_input(),dt)
 	var living := []
 	for player in party.values():
 		var hero: Fighter = player.hero
