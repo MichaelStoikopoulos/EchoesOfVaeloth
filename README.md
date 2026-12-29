@@ -21,7 +21,8 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | Action | Keyboard and mouse | Controller 0 |
 | --- | --- | --- |
 | Move | WASD | Left stick |
-| Face | Aim at the torso for ranged shots or the floor for melee | Right stick, or move with right stick neutral |
+| Face | Aim at the torso for ranged shots or the floor for melee | Left stick |
+| Orbit and tilt camera | Arrow keys | Right stick |
 | Choose hero and restart | 1 / 2 / 3 | Y / Triangle cycles |
 | Swap weapon | Q | LB / L1 |
 | Attack | Left click | RT / R2 |
@@ -69,7 +70,7 @@ Try holding attack while walking with each melee weapon. All melee combos are fr
 
 ## Kael and Elyndra
 
-Aim at the torso with the mouse or use the right stick. Stop to shoot. The guide appears only while Kael draws his bow (gold) or Elyndra charges her staff (blue). It shows the locked path to the first enemy or wall, up to 14 metres. A diamond marks an enemy in the line of fire. Lead moving targets because shots take time to travel.
+With a controller, hold RT / R2 to brake and use the left stick to aim while stationary. Steer during the draw to update the shot. Release the trigger to move again. With a mouse, stop and aim at the torso before clicking. The guide appears only while Kael draws his bow (gold) or Elyndra charges her staff (blue). It shows the intended path to the first enemy or wall, up to 14 metres. A diamond marks an enemy in the line of fire. Lead moving targets because shots take time to travel.
 
 The guide disappears when the projectile launches or you move to cancel. A cancelled shot is free. A released shot costs its listed amount even on a miss. Red equipment text means you need more Stamina or Mana.
 
@@ -82,21 +83,21 @@ Perfect-dodge bonuses and learned spells are outside this first pass.
 
 ## Durgan playtest
 
-F5 starts with the 1.40 m skinned Durgan. Press **Z** or click the right stick for a closer view. Strafe with WASD or the left stick while aiming with the mouse or right stick. Use left click or RT to attack, Space or RB to guard and Q or LB to switch weapons.
+F5 starts with the 1.40 m skinned Durgan. Press **Z** or click the right stick for a closer view. Movement follows the camera. On a controller, turn the camera with the right stick and face with the left. With a keyboard, use WASD and aim with the mouse. Use left click or RT to attack, Space or RB to guard and Q or LB to switch weapons.
 
 For the original rigid character, enable **Classic Durgan** on Greyhaven in the Inspector or run `godot --path . -- --classic-durgan`. The original also loads if the new model is unavailable. The HUD still uses the original portrait.
 
 The project owner provided `art/preview/Durgan_BeardFix.glb`, a Tripo-derived model, and confirmed commercial use and redistribution rights. The runtime rig in `art/ironhand/` uses the existing hammer, shield and warhammer. The fighter still controls movement, collision and hit timing.
 
 1. Equip the hammer and shield and close to within two metres. Tap to swing once or hold to chain hits for 24, 24 and 31 damage. The third strike pushes survivors away and interrupts their attacks. Move with them to land the next blow.
-2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. A raised shield leaves your back vulnerable. A committed swing must reach contact before you can block.
+2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. Raising the shield plants your feet immediately. Turn with the left stick or mouse while holding guard. Your back stays vulnerable. The two-handed guard still allows slow movement. A committed swing must reach contact before you can block.
 3. Raise your shield in the final 0.18 seconds before impact to stagger the attacker. Look for the blue PERFECT message. Holding early gives a normal BLOCK.
 4. Watch the amber meter. Gain 3 Rage per block or heavy hit, 2 when hurt and 10 per kill. Rage decays after ten seconds without combat contact. Spending Rage and learning spells come later.
 5. Defeat all three sentinels and use the shrine to continue. For timing practice, select Greyhaven in `main.tscn`, change Enemy Count to 1 and run again.
 
 ## Tuning and checks
 
-Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, impact pause and damage numbers. Expand Rules for alternate weapon stats, guard, combo, stagger, Rage, shot cost, shot speed, evasion and resource tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
+Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, orbit and tilt speeds, impact pause and damage numbers. Expand Rules for alternate weapon stats, guard, combo, stagger, Rage, shot cost, shot speed, evasion and resource tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
 
 Run from the checkout with Godot on PATH.
 
@@ -107,6 +108,7 @@ godot --headless --fixed-fps 60 --script tests/smoke.gd
 godot --headless --fixed-fps 60 --script tests/combat.gd
 godot --headless --fixed-fps 60 --script tests/durgan.gd
 godot --headless --fixed-fps 60 --script tests/ironhand.gd
+godot --headless --fixed-fps 60 --script tests/orbit.gd
 godot --headless --fixed-fps 60 --script tests/heroes.gd
 godot --headless --fixed-fps 60 --script tests/ranged.gd
 godot --headless --fixed-fps 60 --script tests/weapons.gd
@@ -115,6 +117,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 9 model and camera checks, 19 hero checks, 21 ranged checks, 36 weapon checks, 22 dungeon checks, 14 benchmark checks and 9 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, verify the camera follows without rotating and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 9 classic model checks, 26 skinned model checks, 24 camera and control checks, 19 hero checks, 21 ranged checks, 36 weapon checks, 22 dungeon checks, 14 benchmark checks and 9 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, orbit the party and check that near walls cut away and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

@@ -3,10 +3,12 @@ extends "dungeon_kit.gd"
 func build(route: D) -> void:
 	surface(Vector3.ZERO,16,16)
 	perimeter()
+	finish()
 	for west in [false,true]:
 		var wall := Bulkhead.new()
 		add_child(wall)
 		wall.build(self,west,route.step)
+		finish_wall(wall)
 	character_light()
 	spinning = route.crank
 	rotor = Node3D.new()

@@ -17,6 +17,10 @@ const LOCAL_SLOT := 1
 @export var rules: Rules = Rules.new()
 @export var damage_numbers := true
 @export var hit_pause := .045
+@export_range(30,240) var orbit_degrees_per_second := 125.0
+@export_range(10,90) var tilt_degrees_per_second := 42.0
+var tilt_offset := 0.0
+var focus := Vector3.ZERO
 @export var camera_follow := 6.0
 @export_range(3.0, 10.0) var close_size := 5.5
 var default_size: float
@@ -108,7 +112,9 @@ func enter_room() -> void:
 		enemies.append(enemy)
 	$Cellar.dungeon_lighting(dungeon.room != Dungeon.Room.SLUICE or scenery.detailed)
 	scenery.build(dungeon)
+	focus = party_center()
 	camera.position = framing()
+	update_cutaway()
 
 func navigate(dt: float) -> void:
 	var hero: Fighter = party[LOCAL_SLOT].hero
@@ -152,16 +158,35 @@ func add_player(slot: int, source: Node, spawn: Vector3, hero_name: String) -> v
 	add_child(hero)
 	party[slot] = {"hero": hero, "source": source, "hero_name": hero_name}
 
-func framing() -> Vector3:
+func party_center() -> Vector3:
 	var center := Vector3.ZERO
 	for player in party.values():
 		center += player.hero.position
-	if dungeon.room == Dungeon.Room.SLUICE:
-		var wide := smoothstep(close_size,default_size,camera.size)
-		camera.rotation_degrees.x = lerpf(-39,-30,wide)
-		return center/party.size() + camera.basis.z*22 + Vector3.UP*lerpf(1.05,3.8,wide)
-	camera.rotation_degrees.x = -37
-	return center/party.size() + camera.basis.z*20 + Vector3.UP*1.65
+	return center/party.size()
+
+func orbit(input: Vector2, dt: float) -> void:
+	camera.rotation.y = wrapf(camera.rotation.y-deg_to_rad(orbit_degrees_per_second)*input.x*dt,-PI,PI)
+	tilt_offset = clampf(tilt_offset+input.y*tilt_degrees_per_second*dt,-20,9)
+	camera.position = framing()
+
+# Smooth only the focal point. Interpolating the camera position itself would
+# drag the party off screen during an orbit.
+func framing() -> Vector3:
+	var sluice := dungeon.room == Dungeon.Room.SLUICE
+	var wide := smoothstep(close_size,default_size,camera.size)
+	var pitch := lerpf(-39,-30,wide) if sluice else -37.0
+	tilt_offset = minf(tilt_offset,-27-pitch)
+	camera.rotation_degrees.x = pitch+tilt_offset
+	var height := lerpf(1.05,3.8,wide) if sluice else 1.65
+	var distance := 22.0 if sluice else 20.0
+	return focus + camera.basis.z*distance + Vector3.UP*height
+
+func update_cutaway() -> void:
+	var direction := camera.basis.z
+	scenery.cutaway(direction)
+	if $Cellar.paving.visible:
+		for side in $Cellar.sides:
+			side.visible = side.basis.z.dot(direction) > 0
 
 func on_shot(source: CharacterBody3D, mage: bool) -> void:
 	var shot := Shot.new()
@@ -222,6 +247,7 @@ func _physics_process(dt: float) -> void:
 	if pause_left > 0:
 		pause_left -= dt
 		return
+	orbit($LocalInput.camera_input(),dt)
 	var living := []
 	for player in party.values():
 		var hero: Fighter = player.hero
@@ -232,7 +258,7 @@ func _physics_process(dt: float) -> void:
 				var shooting := hero.ranged
 				if switching:
 					shooting = hero.uses_energy and hero.secondary
-				player.source.aim_height = Shot.HEIGHT if shooting else 0.0
+				player.source.ranged_weapon = shooting
 			hero.tick(dt, player.source.sample(camera, hero.position), enemies)
 			living.append(hero)
 	for shot in shots.get_children():
@@ -241,9 +267,11 @@ func _physics_process(dt: float) -> void:
 		if enemy.hp > 0:
 			enemy.tick(dt, pursuit(enemy, living), living)
 		living = living.filter(func(hero): return hero.hp > 0)
-	navigate(dt)
-	camera.position = camera.position.lerp(framing(), 1 - exp(-camera_follow * dt))
+	focus = focus.lerp(party_center(),1-exp(-camera_follow*dt))
 	camera.size = lerpf(camera.size, close_size if $LocalInput.close_view else default_size, 1 - exp(-camera_follow * dt))
+	camera.position = framing()
+	navigate(dt)
+	update_cutaway()
 	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)
 	if benchmark and dungeon.room == Dungeon.Room.SLUICE:
 		$HUD.show_benchmark(scenery.detailed)

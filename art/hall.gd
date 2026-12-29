@@ -25,11 +25,13 @@ func build(route: D) -> void:
 	add_child(pavement)
 	perimeter()
 	character_light()
-	for rotation_index in 2:
+	finish()
+	for rotation_index in 4:
 		var wall := Node3D.new()
 		add_child(wall)
 		wall.rotation.y = rotation_index*PI/2
 		arcade(wall,route.room)
+		finish_wall(wall)
 	# Cool ceiling light opposed by amber fire in the lower recesses.
 	var shaft := SpotLight3D.new()
 	shaft.position = Vector3(3.2,8.5,-4)

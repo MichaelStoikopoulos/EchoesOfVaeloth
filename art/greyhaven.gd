@@ -4,15 +4,23 @@ const S = preload("shapes.gd")
 const D = preload("../game/dungeon.gd")
 const GOLD := "936c3d"
 const IRON := "333946"
+const Kit = preload("dungeon_kit.gd")
+var architecture: Kit
 var detailed := true
 var rotors: Array[Node3D] = []
 
+func cutaway(direction: Vector3) -> void:
+	if architecture:
+		architecture.cutaway(direction)
+
 func build(route: D) -> void:
+	architecture = null
 	rotors.clear()
 	for item in get_children():
 		item.queue_free()
 	if route.room != D.Room.SLUICE:
 		var hall := preload("hall.gd").new()
+		architecture = hall
 		add_child(hall)
 		hall.build(route)
 	match route.room:
@@ -22,6 +30,7 @@ func build(route: D) -> void:
 			S.solid(self,Vector3(0,1,0),Vector3(1.95,2,.48))
 			if detailed:
 				var sluice := preload("sluice.gd").new()
+				architecture = sluice
 				add_child(sluice)
 				sluice.build(route)
 				return

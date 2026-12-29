@@ -155,6 +155,8 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 	if swap_queued and can_swap():
 		swap_weapon()
 	if pending and not hostile:
+		if ranged and command.get("steer_shot",false) and aim:
+			strike_yaw = atan2(-aim.x,-aim.y)
 		rotation.y = rotate_toward(rotation.y, strike_yaw, PI * dt / swing_delay)
 	elif not pending and stagger <= 0 and aim:
 		var step := rules.turn_speed * dt * float(command.get("turn", 1.0))
@@ -199,6 +201,11 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		pace *= rules.guard_speed_factor
 	elif pending or elapsed < swing_delay * 1.6:
 		pace *= rules.swing_speed_factor
+	# Shield facing follows aim while the boots stay planted. Preserve knockback.
+	if blocking and not secondary and stagger <= 0:
+		move = Vector2.ZERO
+		moving = false
+		velocity = Vector3.ZERO
 	var desired := Vector3(move.x, 0, move.y) * pace
 	var rate := rules.acceleration if desired else rules.braking
 	if stagger > 0:

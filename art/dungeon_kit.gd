@@ -9,6 +9,7 @@ const IRON := "555552"
 const STONE := "666868"
 const LIT := "71ffda"
 const FIRE := "ffcf75"
+var cutaway_walls: Array[Node3D] = []
 var materials := {}
 var batches := {}
 var rotor: Node3D
@@ -41,6 +42,24 @@ func finish() -> void:
 		group.material_override = material(key[0])
 		(rotor if key[2] else self).add_child(group)
 	batches.clear()
+
+# Flush batches per wall so panels, trim and lamps disappear together.
+# Colliders live in Cellar and remain active at every camera angle.
+func finish_wall(wall: Node3D) -> void:
+	finish()
+	var group := Node3D.new()
+	var pieces := get_children().slice(wall.get_index())
+	add_child(group)
+	for piece in pieces:
+		piece.reparent(group,false)
+	group.set_meta("inward",wall.basis.z)
+	cutaway_walls.append(group)
+	group.visible = wall.basis.z.dot(Vector3(1,0,1))>0
+
+func cutaway(direction: Vector3) -> void:
+	for wall in cutaway_walls:
+		var inward: Vector3 = wall.get_meta("inward")
+		wall.visible = inward.dot(direction) > .001
 
 func material(color: String) -> Material:
 	if not materials.has(color):
@@ -115,7 +134,7 @@ func lantern(base: Vector3) -> OmniLight3D:
 func perimeter() -> void:
 	# Dark lower cistern beyond the cutaway walls.
 	surface(Vector3(0,-1.34,0),58,58,true)
-	for axis in [Vector3.RIGHT,Vector3.BACK]:
+	for axis in [Vector3.RIGHT,Vector3.BACK,Vector3.LEFT,Vector3.FORWARD]:
 		for i in 16:
 			var base: Vector3 = axis*7.84 + axis.rotated(Vector3.UP,PI/2)*(i-7.5)
 			part(base-Vector3.UP*.8,Vector3(.96,1.63,.96),DARK)
