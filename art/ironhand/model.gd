@@ -65,19 +65,35 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	steps.travel(speed,dt)
 	var bounce := steps.pelvis(clock)
 	var offset := pose.hips + Vector3(bounce.x,bounce.y*.65,0)
-	var turn := pose.torso*Basis(Vector3.UP,.085*steps.swing())
+	# Ease the carry out of committed strikes, preserving the contact pose.
+	var carry := steps.weight*(1.0-.82*guard_weight)
+	if attacking:
+		carry *= 1.0-smoothstep(0,.45,swing)+smoothstep(1.45,2.0,swing)
+	var beat := TAU*(steps.cycle-.5*steps.stance)
+	var load_side := cos(beat)*carry
+	var stride := -sin(beat)*carry
+	var forward := direction.z
 	var lean := .2 if stunned else .075*steps.run
-	turn *= Basis(Vector3.RIGHT,lean)
-	# Move both grips with the chest so locomotion doesn't pull the hands apart.
+	var twist := (.12 if heavy else .17)*stride*forward
+	var roll := -(.09 if heavy else .12)*load_side*(1.0-.25*steps.run)
+	var turn := pose.torso*Basis(Vector3.RIGHT,lean)
+	turn *= Basis(Vector3.UP,twist)
 	pose.center += offset-pose.hips
 	pose.guard_hand += offset-pose.hips
+	pose.carry(beat,carry,forward,steps.run)
 	skeleton.reset_bone_poses()
 	var pelvis := driver.bone("Hips")
 	skeleton.set_bone_pose_position(pelvis,skeleton.get_bone_rest(pelvis).origin+offset)
 	var spine := driver.bone("Spine")
 	driver.orient(spine,turn*skeleton.get_bone_global_rest(spine).basis)
+	# Roll from the upper ribs to avoid swinging the head from the waist.
+	var ribs := driver.bone("Spine2")
+	var chest := skeleton.get_bone_global_pose(ribs).basis
+	driver.orient(ribs,Basis(Vector3.BACK,roll)*chest)
 	var head := driver.bone("Head")
-	driver.orient(head,Basis(Vector3.RIGHT,lean*.6)*skeleton.get_bone_global_rest(head).basis)
+	# Keep the gaze on target while the shoulders roll under it.
+	var gaze := Basis(Vector3.RIGHT,lean*.6)*Basis(Vector3.BACK,roll*.16)
+	driver.orient(head,gaze*skeleton.get_bone_global_rest(head).basis)
 	for side in ["Left","Right"]:
 		var s := 1.0 if side=="Left" else -1.0
 		var foot := driver.bone(side+"Foot")
@@ -90,6 +106,11 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 		target += Vector3(step.x,step.y,0)+path
 		driver.solve(driver.bone(side+"UpLeg"),driver.bone(side+"Leg"),foot,target,Vector3(.14*s,0,1))
 		driver.orient(foot,skeleton.get_bone_global_rest(foot).basis)
+		# Lift the opposite clavicle as weight settles over the planted boot.
+		var shoulder := driver.bone(side+"Shoulder")
+		var lift := -.055*load_side - .025*s*carry
+		var clavicle := skeleton.get_bone_global_pose(shoulder).basis
+		driver.orient(shoulder,Basis(Vector3.BACK,lift)*clavicle)
 		driver.solve(driver.bone(side+"Arm"),driver.bone(side+"ForeArm"),driver.bone(side+"Hand"),pose.wrist(s),Vector3(s*.55,-1,-.65))
 		var axes := pose.frame(s>0)
 		driver.pose_hand(side,s,axes.y,axes.z,1.0,true)

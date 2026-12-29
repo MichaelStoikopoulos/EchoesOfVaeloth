@@ -79,3 +79,21 @@ func offset(s: float) -> Vector3:
 func wrist(s: float) -> Vector3:
 	var grip := guard_hand if s>0 and not heavy else center-haft.y*spacing*s
 	return grip-offset(s)
+
+# The load trails the chest by a fraction of a step. Each footfall produces
+# one dip, while the shoulders alternate once per full left/right cycle.
+func carry(beat: float, weight: float, forward: float, run: float) -> void:
+	var lag := beat - (.46 if heavy else .31)
+	var sway := cos(lag)*weight
+	var pump := -sin(lag)*weight*forward
+	var dip := cos(2*lag)*weight*lerpf(.011,-.017,run)
+	if heavy:
+		# Move a single shaft so both hands keep the same spacing.
+		center += Vector3(.033*sway+.022*pump,dip-.016*sway,.018*pump)
+		haft = Basis(Vector3.UP,.115*pump)*Basis(Vector3.BACK,-.085*sway)*haft
+	else:
+		# The hammer swings opposite the shield, which stays closer to the ribs.
+		center += Vector3(.025*sway,dip+.035*sway,.065*pump)
+		guard_hand += Vector3(.021*sway,dip-.024*sway,-.047*pump)
+		haft = Basis(Vector3.RIGHT,.105*pump)*Basis(Vector3.BACK,-.075*sway)*haft
+		shield = Basis(Vector3.UP,.12*pump)*Basis(Vector3.BACK,-.08*sway)*shield

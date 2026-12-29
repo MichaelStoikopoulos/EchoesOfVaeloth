@@ -80,4 +80,36 @@ func run() -> void:
 	for i in 24:
 		hero.tick(DT,{"move":Vector2.ZERO,"aim":Vector2.RIGHT,"attack":false},[])
 	check(driver.rig.global_basis.z.dot(Vector3.RIGHT)>.99,"rig follows fighter aim")
+	check_carry(model)
 	quit(1 if failures else 0)
+
+func check_carry(model: Ironhand) -> void:
+	var driver := model.driver
+	var props := driver.props
+	for heavy in [false,true]:
+		model.equip_secondary(heavy)
+		var label := "maul" if heavy else "hammer and shield"
+		for speed in [.88,4.6]:
+			var low := INF
+			var high := -INF
+			var reach := 0.0
+			var min_carry := INF
+			var max_carry := -INF
+			var head_sway := 0.0
+			for i in 60:
+				model.animate(DT,Vector3.FORWARD*speed,-1,false,false,false,0)
+				var tilt := props.joint("LeftArm").origin.y-props.joint("RightArm").origin.y
+				low = minf(low,tilt)
+				high = maxf(high,tilt)
+				head_sway = maxf(head_sway,absf(props.joint("Head").origin.x))
+				for side in ["Left","Right"]:
+					var actual := props.joint(side+"Hand").origin
+					var target := driver.combat.wrist(1 if side=="Left" else -1)
+					reach = maxf(reach,actual.distance_to(target))
+				var carry := driver.combat.haft.y.z if heavy else driver.combat.center.z-driver.combat.guard_hand.z
+				min_carry = minf(min_carry,carry)
+				max_carry = maxf(max_carry,carry)
+			check(low<-.03 and high>.03 and head_sway<.06,label+" alternates shoulder load with steady head at "+str(speed))
+			check(reach<.002 and max_carry-min_carry>.12,label+" moves with both grips in reach at "+str(speed))
+		model.animate(DT,Vector3.FORWARD*4.6,1,false,false,false,2)
+		check(driver.combat.haft.y.dot(Vector3.BACK)>.999,label+" stays on aim through contact")
