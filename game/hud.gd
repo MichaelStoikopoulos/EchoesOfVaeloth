@@ -151,7 +151,7 @@ func _ready() -> void:
 	prompt.offset_top = -76
 	add_child(guide)
 	guide.hide()
-	hint.text = "NEW RUN    1 Durgan    2 Kael    3 Elyndra    /    Y\nSWAP WEAPON    Q    /    LB     ·     F7   New Sluice preview"
+	hint.text = "NEW RUN    1 Durgan    2 Kael    3 Elyndra    /    Y\nSWAP   Q / L2     ·     AIM   RMB / R1     ·     ATTACK   LMB / Square"
 	hint.position = Vector2(22, 118)
 	hint.add_theme_font_size_override("font_size", 14)
 	hint.add_theme_constant_override("outline_size", 5)
@@ -186,7 +186,7 @@ func refresh(party: Dictionary, local_slot: int, enemies: Array, camera: Camera3
 			foe.max_value = enemy.maximum
 			foe.value = enemy.hp
 			foe.position = camera.unproject_position(enemy.position + Vector3.UP*2.15) - Vector2(40,0)
-	guide.visible = hero.ranged and hero.pending and hero.hp > 0 and hero.evade_left <= 0 and not cleared
+	guide.visible = hero.ranged and (hero.fire_mode or hero.pending) and hero.hp > 0 and hero.evade_left <= 0
 	if guide.visible:
 		guide.update_line(hero, camera)
 	result.text = ""

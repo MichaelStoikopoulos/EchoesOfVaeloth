@@ -9,6 +9,9 @@ extends Node
 var ranged_weapon := false
 var pointer := true
 var queued := false
+var square_queued := false
+var swap_trigger_down := false
+var wait_for_release := false
 var swap_requested := false
 var preview := false
 var compare := false
@@ -33,8 +36,15 @@ func _input(event: InputEvent) -> void:
 		choice = 3
 	if event is InputEventJoypadButton and event.device == device and event.pressed and event.button_index == JOY_BUTTON_A:
 		interact = true
-	if event is InputEventJoypadButton and event.device == device and event.pressed and event.button_index == JOY_BUTTON_LEFT_SHOULDER:
-		swap_requested = true
+	if event is InputEventJoypadMotion and event.device == device and event.axis == JOY_AXIS_TRIGGER_LEFT:
+		# Hysteresis keeps one squeeze from queuing multiple swaps.
+		if event.axis_value >= .55 and not swap_trigger_down:
+			swap_trigger_down = true
+			swap_requested = true
+		elif event.axis_value <= .25:
+			swap_trigger_down = false
+	if event is InputEventJoypadButton and event.device == device and event.pressed and event.button_index == JOY_BUTTON_X:
+		square_queued = true
 	if keyboard and event is InputEventKey and event.physical_keycode == KEY_Z and event.pressed and not event.echo:
 		close_view = not close_view
 	if event is InputEventJoypadButton and event.device == device and event.button_index == JOY_BUTTON_RIGHT_STICK and event.pressed:
@@ -66,35 +76,39 @@ func camera_input() -> float:
 		turn += int(Input.is_physical_key_pressed(KEY_RIGHT))-int(Input.is_physical_key_pressed(KEY_LEFT))
 	return clampf(turn,-1,1)
 
-func pad_command(left: Vector2, trigger: bool, guard: bool, yaw: float) -> Dictionary:
-	var direction := left.rotated(-yaw)
-	var drawing := ranged_weapon and trigger and not guard
-	return {"move": Vector2.ZERO if drawing else direction, "aim": direction.normalized(),
-		"attack": trigger, "block": guard, "steer_shot": drawing, "turn": aim_sensitivity}
-
 func sample(camera: Camera3D, origin: Vector3) -> Dictionary:
 	var left := stick(JOY_AXIS_LEFT_X,JOY_AXIS_LEFT_Y,move_deadzone,move_curve)
-	var trigger := Input.get_joy_axis(device,JOY_AXIS_TRIGGER_RIGHT) > .4
-	var guard := Input.is_joy_button_pressed(device, JOY_BUTTON_RIGHT_SHOULDER)
-	if left or trigger or guard:
+	var attack := square_queued or Input.is_joy_button_pressed(device,JOY_BUTTON_X)
+	var guard := Input.is_joy_button_pressed(device,JOY_BUTTON_LEFT_SHOULDER)
+	var prepare := Input.is_joy_button_pressed(device,JOY_BUTTON_RIGHT_SHOULDER)
+	square_queued = false
+	if left or attack or guard or prepare:
 		pointer = false
-	var command := pad_command(left,trigger,guard,camera.rotation.y)
+	var move := left
 	if keyboard:
-		command.block = guard or Input.is_physical_key_pressed(KEY_SPACE)
-		var keys := Vector2(int(Input.is_physical_key_pressed(KEY_D))-int(Input.is_physical_key_pressed(KEY_A)),
+		move += Vector2(int(Input.is_physical_key_pressed(KEY_D))-int(Input.is_physical_key_pressed(KEY_A)),
 			int(Input.is_physical_key_pressed(KEY_S))-int(Input.is_physical_key_pressed(KEY_W)))
-		command.move = (command.move + keys.rotated(-camera.rotation.y)).limit_length()
-		command.attack = trigger or queued or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		guard = guard or Input.is_physical_key_pressed(KEY_SPACE)
+		prepare = prepare or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+		attack = attack or queued or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 		queued = false
-		if pointer:
-			var mouse := get_viewport().get_mouse_position()
-			var height := preload("shot.gd").HEIGHT if ranged_weapon else 0.0
-			var hit = Plane(Vector3.UP,origin.y+height).intersects_ray(camera.project_ray_origin(mouse),camera.project_ray_normal(mouse))
-			if hit != null:
-				command.aim = Vector2(hit.x-origin.x,hit.z-origin.z).normalized()
-			command.turn = 1.0
-		elif keys:
-			command.aim = command.move.normalized()
-	command.swap = swap_requested
+	move = move.limit_length().rotated(-camera.rotation.y)
+	var aim := move.normalized()
+	if keyboard and pointer:
+		var mouse := get_viewport().get_mouse_position()
+		var height := preload("shot.gd").HEIGHT if ranged_weapon else 0.0
+		var hit = Plane(Vector3.UP,origin.y+height).intersects_ray(camera.project_ray_origin(mouse),camera.project_ray_normal(mouse))
+		if hit != null:
+			aim = Vector2(hit.x-origin.x,hit.z-origin.z).normalized()
+	var fire_mode := ranged_weapon and prepare and not guard
+	# Holding attack before entering fire mode must not spend a shot.
+	if not attack:
+		wait_for_release = false
+	elif not fire_mode:
+		wait_for_release = true
+	if ranged_weapon:
+		attack = attack and fire_mode and not wait_for_release
+	var swap := swap_requested
 	swap_requested = false
-	return command
+	return {"move": Vector2.ZERO if fire_mode else move, "aim": aim, "fire_mode": fire_mode,
+		"attack": attack, "block": guard, "swap": swap, "turn": 1.0 if keyboard and pointer else aim_sensitivity}

@@ -15,6 +15,7 @@ var secondary := false
 var swap_queued := false
 var primary: Dictionary
 var ranged := false
+var fire_mode := false
 var mage := false
 var energy := 0.0
 var evade_left := 0.0
@@ -95,6 +96,7 @@ func can_swap() -> bool:
 	return not hostile and not pending and evade_left <= 0
 
 func swap_weapon() -> void:
+	fire_mode = false
 	swap_queued = false
 	secondary = not secondary
 	ranged = uses_energy and not secondary
@@ -145,8 +147,9 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 
 	var aim: Vector2 = command.aim
 	moving = not command.move.is_zero_approx()
-	if ranged and moving and pending:
-		# Stepping out of a draw cancels before release, even on the final tick.
+	var aiming: bool = command.get("fire_mode",false)
+	if ranged and pending and (moving or (fire_mode and not aiming)):
+		# Leaving aim or moving cancels an unreleased shot without spending energy.
 		pending = false
 		recovery = 0
 		swing_delay = 0
@@ -154,13 +157,21 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		swap_queued = not swap_queued
 	if swap_queued and can_swap():
 		swap_weapon()
+	var was_aiming := fire_mode
+	fire_mode = ranged and aiming and evade_left <= 0 and stagger <= 0
+	if fire_mode:
+		moving = false
+		velocity = Vector3.ZERO
+		if not pending:
+			if aim:
+				strike_yaw = atan2(-aim.x,-aim.y)
+			elif not was_aiming:
+				strike_yaw = rotation.y
 	if pending and not hostile:
-		if ranged and command.get("steer_shot",false) and aim:
-			strike_yaw = atan2(-aim.x,-aim.y)
 		rotation.y = rotate_toward(rotation.y, strike_yaw, PI * dt / swing_delay)
-	elif not pending and stagger <= 0 and aim:
+	elif not pending and stagger <= 0 and (aim or fire_mode):
 		var step := rules.turn_speed * dt * float(command.get("turn", 1.0))
-		rotation.y = rotate_toward(rotation.y, atan2(-aim.x, -aim.y), step)
+		rotation.y = rotate_toward(rotation.y, strike_yaw if fire_mode else atan2(-aim.x,-aim.y), step)
 
 	var pressed: bool = command.get("block", false)
 	if uses_energy:
@@ -174,7 +185,7 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 	var guard: bool = pressed and not uses_energy and not pending and stagger <= 0
 	guard_time = guard_time + dt if guard and blocking else 0.0
 	blocking = guard
-	var ranged_blocked := ranged and not can_shoot()
+	var ranged_blocked := ranged and (not can_shoot() or (command.has("fire_mode") and not fire_mode))
 	if blocking or stagger > 0 or ranged_blocked:
 		buffered = 0
 	elif command.attack and not held and not hostile:
@@ -185,7 +196,8 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		chain_time = rules.combo_timeout
 		buffered = 0
 		pending = true
-		strike_yaw = atan2(-aim.x, -aim.y) if aim else rotation.y
+		if not fire_mode:
+			strike_yaw = atan2(-aim.x, -aim.y) if aim else rotation.y
 		swing_delay = clampf(windup * (1.4 if combo == 3 else 1.0), .01, period)
 		if hostile:
 			rotation.y = strike_yaw
@@ -197,12 +209,10 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 	var pace := speed
 	if stagger > 0 or (hostile and recovery > 0):
 		pace = 0
-	elif blocking:
-		pace *= rules.guard_speed_factor
 	elif pending or elapsed < swing_delay * 1.6:
 		pace *= rules.swing_speed_factor
-	# Shield facing follows aim while the boots stay planted. Preserve knockback.
-	if blocking and not secondary and stagger <= 0:
+	# Both guards and ranged aim allow pivoting but no translation.
+	if blocking or fire_mode:
 		move = Vector2.ZERO
 		moving = false
 		velocity = Vector3.ZERO
@@ -302,6 +312,7 @@ func earn(amount: float) -> void:
 	rage = minf(rules.rage_limit, rage + amount)
 
 func interrupt(duration: float, direction: Vector3) -> void:
+	fire_mode = false
 	pending = false
 	stagger = duration
 	shove = direction * rules.knockback

@@ -24,9 +24,11 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | Face | Aim at the torso for ranged shots or the floor for melee | Left stick |
 | Rotate camera left or right | Left / right arrows | Right stick left / right |
 | Choose hero and restart | 1 / 2 / 3 | Y / Triangle cycles |
-| Swap weapon | Q | LB / L1 |
-| Attack | Left click | RT / R2 |
-| Defend | Space | RB / R1 |
+| Swap weapon | Q | LT / L2 |
+| Attack / fire | Left click | X / Square |
+| Hold fire mode (bow or staff) | Right mouse button | RB / R1 |
+| Spell (reserved) | — | RT / R2 |
+| Block / roll / blink | Space | LB / L1 |
 | Toggle close view | Z | Right stick click |
 | Interact at a marker | E | A / Cross |
 | Retry after death or start a fresh run while alive | R | Start |
@@ -60,7 +62,7 @@ The watcher pauses on a different branch, local commits, tracked changes or untr
 
 ## Weapon playtest
 
-Press **Q or LB / L1** to swap without restarting. Watch the upper-left HUD for the equipped weapon. Swapping resets the combo and preserves health, resources and remaining cooldown. During a committed attack or evade, the swap waits for contact, release or the end of the evade. Press swap again to cancel a queued change.
+Press **Q or LT / L2** to swap without restarting. Watch the upper-left HUD for the equipped weapon. Swapping resets the combo and preserves health, resources and remaining cooldown. During a committed attack or evade, the swap waits for contact, release or the end of the evade. Press swap again to cancel a queued change.
 
 Try holding attack while walking with each melee weapon. All melee combos are free, even at zero Stamina or Mana. The third strike deals 130% damage and staggers surviving enemies.
 
@@ -70,11 +72,11 @@ Try holding attack while walking with each melee weapon. All melee combos are fr
 
 ## Kael and Elyndra
 
-With a controller, hold RT / R2 to brake and use the left stick to aim while stationary. Steer during the draw to update the shot. Release the trigger to move again. With a mouse, stop and aim at the torso before clicking. The guide appears only while Kael draws his bow (gold) or Elyndra charges her staff (blue). It shows the intended path to the first enemy or wall, up to 14 metres. A diamond marks an enemy in the line of fire. Lead moving targets because shots take time to travel.
+Hold **R1 / RB** to plant your feet and display the guide. Aim with the left stick. Press **Square / X** to fire along the indicated line, or hold to repeat. With a mouse, hold the right button to aim at torso height and left-click to fire. Entering fire mode alone never fires a shot.
 
-The guide disappears when the projectile launches or you move to cancel. A cancelled shot is free. A released shot costs its listed amount even on a miss. Red equipment text means you need more Stamina or Mana.
+Kael’s guide is gold and Elyndra’s is blue. A diamond marks the first enemy on the line. The guide stops at walls or 14 metres. Each shot locks its direction when its draw starts. Lead moving targets. Keep holding fire mode through release to shoot, then adjust the next shot. Let go of fire mode to hide the guide, cancel an unfinished shot for free and move again.
 
-Hold attack to repeat when stationary and funded. Tap defend to evade in the movement direction, or along your aim when stationary. Release and press again for another evade. Step to cancel a pending shot before evading.
+A released shot costs its listed amount even on a miss. Red equipment text means you need more Stamina or Mana. Tap L1 / LB or Space to evade. Kael rolls and Elyndra blinks.
 
 - Kael recovers 20 Stamina per second after one second without firing or rolling.
 - Elyndra can cross enemies with blink. Walls stop her and an occupied landing shortens the blink. She recovers 2 Mana per second and 1 per staff hit.
@@ -83,14 +85,14 @@ Perfect-dodge bonuses and learned spells are outside this first pass.
 
 ## Durgan playtest
 
-F5 starts with the 1.40 m skinned Durgan. Press **Z** or click the right stick for a closer view. Movement follows the camera. On a controller, turn the camera with the right stick and face with the left. With a keyboard, use WASD and aim with the mouse. Use left click or RT to attack, Space or RB to guard and Q or LB to switch weapons.
+F5 starts with the 1.40 m skinned Durgan. Press **Z** or click the right stick for a closer view. Movement follows the camera. On a controller, turn the camera with the right stick and face with the left. With a keyboard, use WASD and aim with the mouse. Use left click or Square / X to attack, Space or L1 / LB to guard and Q or L2 / LT to switch weapons.
 
 For the original rigid character, enable **Classic Durgan** on Greyhaven in the Inspector or run `godot --path . -- --classic-durgan`. The original also loads if the new model is unavailable. The HUD still uses the original portrait.
 
 The project owner provided `art/preview/Durgan_BeardFix.glb`, a Tripo-derived model, and confirmed commercial use and redistribution rights. The runtime rig in `art/ironhand/` uses the existing hammer, shield and warhammer. The fighter still controls movement, collision and hit timing.
 
 1. Equip the hammer and shield and close to within two metres. Tap to swing once or hold to chain hits for 24, 24 and 31 damage. The third strike pushes survivors away and interrupts their attacks. Move with them to land the next blow.
-2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. Raising the shield plants your feet immediately. Turn with the left stick or mouse while holding guard. Your back stays vulnerable. The two-handed guard still allows slow movement. A committed swing must reach contact before you can block.
+2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. Blocking with either weapon set plants your feet immediately. Turn with the left stick or mouse while holding guard. Your back stays vulnerable. A committed swing must reach contact before you can block.
 3. Raise your shield in the final 0.18 seconds before impact to stagger the attacker. Look for the blue PERFECT message. Holding early gives a normal BLOCK.
 4. Watch the amber meter. Gain 3 Rage per block or heavy hit, 2 when hurt and 10 per kill. Rage decays after ten seconds without combat contact. Spending Rage and learning spells come later.
 5. Defeat all three sentinels and use the shrine to continue. For timing practice, select Greyhaven in `main.tscn`, change Enemy Count to 1 and run again.
@@ -117,6 +119,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 9 classic model checks, 26 skinned model checks, 25 camera and control checks, 19 hero checks, 21 ranged checks, 36 weapon checks, 22 dungeon checks, 14 benchmark checks and 9 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 9 classic model checks, 26 skinned model checks, 33 camera and control checks, 19 hero checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 9 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

@@ -5,7 +5,6 @@ extends Resource
 @export var braking := 39.0
 @export var turn_speed := 20.0
 @export_range(0, 1) var swing_speed_factor := 0.35
-@export_range(0, 1) var guard_speed_factor := 0.5
 @export_group("Hammer")
 @export var combo_timeout := 1.05
 @export var tap_buffer := 0.18

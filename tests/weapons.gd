@@ -29,9 +29,9 @@ func run() -> void:
 	await physics_frame
 	var dwarf = current_scene.party[1].hero
 	check(dwarf.secondary and not dwarf.model.shield.visible, "Q equips the warhammer once")
-	var pad := InputEventJoypadButton.new()
-	pad.button_index = JOY_BUTTON_LEFT_SHOULDER
-	pad.pressed = true
+	var pad := InputEventJoypadMotion.new()
+	pad.axis = JOY_AXIS_TRIGGER_LEFT
+	pad.axis_value = .8
 	pad.device = 1
 	source._input(pad)
 	await physics_frame
@@ -40,7 +40,16 @@ func run() -> void:
 	source._input(pad)
 	await physics_frame
 	await physics_frame
-	check(not dwarf.secondary and dwarf.model.shield.visible, "LB restores the shield")
+	check(not dwarf.secondary and dwarf.model.shield.visible, "L2 restores the shield")
+	for pressure in [.9,.45,.6,1.0]:
+		pad.axis_value = pressure
+		source._input(pad)
+	check(not source.swap_requested,"holding L2 cannot toggle twice")
+	pad.axis_value = 0
+	source._input(pad)
+	pad.axis_value = 1
+	source._input(pad)
+	check(source.swap_requested,"L2 rearms after release")
 
 	for slot in 3:
 		set_meta("cellar_hero",slot)
