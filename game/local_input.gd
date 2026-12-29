@@ -112,3 +112,7 @@ func sample(camera: Camera3D, origin: Vector3) -> Dictionary:
 	swap_requested = false
 	return {"move": Vector2.ZERO if fire_mode else move, "aim": aim, "fire_mode": fire_mode,
 		"attack": attack, "block": guard, "swap": swap, "turn": 1.0 if keyboard and pointer else aim_sensitivity}
+
+func rumble(weak: float, strong: float, seconds: float) -> void:
+	if not pointer and device in Input.get_connected_joypads():
+		Input.start_joy_vibration(device, weak, strong, seconds)

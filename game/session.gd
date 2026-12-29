@@ -105,7 +105,8 @@ func enter_room() -> void:
 		enemy.setup(true, enemy_health, enemy_speed, enemy_damage, enemy_reach,
 			enemy_interval, enemy_windup, rules)
 		enemy.position = Dungeon.SPAWNS[dungeon.room][i]
-		enemy.impact.connect(on_impact)
+		enemy.impact.connect(on_impact.bind(enemy))
+		enemy.sound.connect($Feedback.play)
 		add_child(enemy)
 		enemies.append(enemy)
 	$Cellar.dungeon_lighting(dungeon.room != Dungeon.Room.SLUICE or scenery.detailed)
@@ -151,7 +152,8 @@ func add_player(slot: int, source: Node, spawn: Vector3, hero_name: String) -> v
 			hero.classic_durgan = classic_durgan
 			hero.setup(false, player_health, player_speed, player_damage, player_reach, player_interval, player_windup, rules)
 	hero.fired.connect(on_shot)
-	hero.impact.connect(on_impact)
+	hero.impact.connect(on_impact.bind(hero))
+	hero.sound.connect($Feedback.play)
 	hero.position = spawn
 	add_child(hero)
 	party[slot] = {"hero": hero, "source": source, "hero_name": hero_name}
@@ -187,12 +189,18 @@ func on_shot(source: CharacterBody3D, mage: bool) -> void:
 	var shot := Shot.new()
 	shots.add_child(shot)
 	shot.launch(source, mage)
+	$Feedback.play(&"cast" if mage else &"bow", shot.global_position)
 
-func on_impact(point: Vector3, caption: String, tint: Color, strong: bool) -> void:
+func on_impact(point: Vector3, caption: String, tint: Color, strong: bool,
+		kind: StringName, attacker: Node, victim: Fighter) -> void:
+	for player in party.values():
+		if player.source is LocalInput and player.hero in [attacker, victim]:
+			$Feedback.contact(kind, point, player.source)
+			break
 	var effect := Impact.new()
 	add_child(effect)
 	effect.position = point
-	effect.play(caption, tint, strong, damage_numbers)
+	effect.play(caption, tint, strong, damage_numbers, kind)
 	pause_left = maxf(pause_left, hit_pause * (1.7 if strong else 1.0))
 
 func pursuit(enemy: Fighter, living: Array) -> Dictionary:
@@ -213,6 +221,13 @@ func pursuit(enemy: Fighter, living: Array) -> Dictionary:
 	}
 
 func _physics_process(dt: float) -> void:
+	camera.h_offset = 0
+	camera.v_offset = 0
+	simulate(dt)
+	if is_inside_tree():
+		$Feedback.shake(camera, dt)
+
+func simulate(dt: float) -> void:
 	if $LocalInput.preview:
 		get_tree().set_meta("preview_sluice",true)
 		get_tree().reload_current_scene()

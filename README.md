@@ -14,6 +14,12 @@ Explore five connected areas of Greyhaven as one of three solo heroes. The game 
 
 Both images are staged in Godot. Co-op and AI companions are future work.
 
+## Combat feedback
+
+Try a three-hit combo against a sentinel. Light hits tilt it away from contact. The third hit adds debris, a deeper impact, stagger on surviving targets and a short camera shake. Tap block just before contact for a sharper clash and a stronger controller pulse. Try blocking immediately after swinging with each hammer. Compare arrow splinters with the staff’s blue ring.
+
+Select **Feedback** in `main.tscn` to adjust **Sound Level**, **Vibration** and **Shake Metres** independently. Zero disables each effect. Rumble requires a compatible controller and active gamepad input. [Sound sources and regeneration](art/audio/README.md)
+
 ## Launch
 
 Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternatively run `godot --path .` after import with a graphical display. The project uses Forward+ on desktop and allows OpenGL fallback. Run `godot --rendering-method gl_compatibility --path .` to force the lighter renderer. The editor viewport is mostly empty before play.
@@ -108,6 +114,7 @@ godot --headless --import
 godot --headless --quit-after 10
 godot --headless --fixed-fps 60 --script tests/smoke.gd
 godot --headless --fixed-fps 60 --script tests/combat.gd
+godot --headless --fixed-fps 60 --script tests/feedback.gd
 godot --headless --fixed-fps 60 --script tests/durgan.gd
 godot --headless --fixed-fps 60 --script tests/ironhand.gd
 godot --headless --fixed-fps 60 --script tests/orbit.gd
@@ -119,6 +126,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 9 classic model checks, 26 skinned model checks, 33 camera and control checks, 19 hero checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 9 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 15 feedback checks, 9 classic model checks, 26 skinned model checks, 33 camera and control checks, 19 hero checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 9 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

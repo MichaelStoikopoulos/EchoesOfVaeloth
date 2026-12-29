@@ -1,7 +1,8 @@
 extends CharacterBody3D
 
 signal fired(source: CharacterBody3D, mage: bool)
-signal impact(point: Vector3, caption: String, tint: Color, strong: bool)
+signal impact(point: Vector3, caption: String, tint: Color, strong: bool, kind: StringName, attacker: Node)
+signal sound(cue: StringName, point: Vector3, pitch: float)
 
 const Rules = preload("combat_rules.gd")
 const Figure = preload("../art/figure.gd")
@@ -47,6 +48,8 @@ var period: float
 var windup: float
 var recovery := 0.0
 var pending := false
+var step_distance := 0.0
+var swing_sounded := false
 var hurt := 0.0
 
 func setup(foe: bool, health: int, pace: float, damage: int, distance: float, interval: float, delay: float, tuning: Rules, hero_name := "Durgan") -> void:
@@ -196,6 +199,7 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		chain_time = rules.combo_timeout
 		buffered = 0
 		pending = true
+		swing_sounded = false
 		if not fire_mode:
 			strike_yaw = atan2(-aim.x, -aim.y) if aim else rotation.y
 		swing_delay = clampf(windup * (1.4 if combo == 3 else 1.0), .01, period)
@@ -225,6 +229,15 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		velocity = velocity.move_toward(desired, rate * dt)
 	move_and_slide()
 
+	if stagger <= 0 and not get_real_velocity().is_zero_approx():
+		step_distance += get_position_delta().length()
+		var stride := .93 if not hostile else .79
+		if step_distance >= stride:
+			step_distance = fmod(step_distance, stride)
+			sound.emit(&"step", global_position, 1.12 if uses_energy else .9)
+	if pending and not ranged and not swing_sounded and elapsed >= swing_delay * .52:
+		swing_sounded = true
+		sound.emit(&"swing", global_position + Vector3.UP, .78 if combo == 3 or hostile else 1.0)
 	if pending and elapsed >= swing_delay:
 		pending = false
 		if ranged:
@@ -281,9 +294,9 @@ func start_evade(move: Vector2, aim: Vector2) -> void:
 			path = path.move_toward(Vector3.ZERO, .15)
 		if path.length() <= .1:
 			return
-		impact.emit(position + Vector3.UP*.5, "", Color("78dcff"), false)
+		impact.emit(position + Vector3.UP*.5, "", Color("78dcff"), false, &"blink", self)
 		position += path
-		impact.emit(position + Vector3.UP*.5, "", Color("78dcff"), false)
+		impact.emit(position + Vector3.UP*.5, "", Color("78dcff"), false, &"blink", self)
 		evade_left = .16
 	else:
 		evade_left = rules.roll_time
@@ -320,10 +333,10 @@ func interrupt(duration: float, direction: Vector3) -> void:
 	swing_delay = 0
 	model.cancel_swing()
 
-func receive_strike(attacker: CharacterBody3D, shot_power := -1) -> void:
+func receive_strike(attacker: CharacterBody3D, shot_power := -1, flight := Vector3.ZERO) -> void:
 	if evade_left > 0:
 		return
-	var toward := position.direction_to(attacker.position)
+	var toward := -flight if flight else position.direction_to(attacker.position)
 	var front := -basis.z.dot(toward) >= cos(deg_to_rad(rules.guard_arc * .5))
 	var point := position + Vector3.UP + toward * .38
 	if blocking and front:
@@ -331,13 +344,14 @@ func receive_strike(attacker: CharacterBody3D, shot_power := -1) -> void:
 		var perfect := guard_time <= rules.perfect_window
 		if perfect:
 			attacker.interrupt(rules.parry_stagger, toward)
+			attacker.model.recoil(attacker.basis.inverse() * toward, true)
 		elif secondary:
 			var loss := roundi(attacker.power * rules.damage_through_guard)
 			if loss > 0:
 				take_hit(loss)
-				impact.emit(point, "BLOCK -%d" % loss, Color("ffcd60"), false)
+				impact.emit(point, "BLOCK -%d" % loss, Color("ffcd60"), false, &"clash", attacker)
 				return
-		impact.emit(point, "PERFECT" if perfect else "BLOCK", Color("86e6ff"), perfect)
+		impact.emit(point, "PERFECT" if perfect else "BLOCK", Color("86e6ff"), perfect, &"parry" if perfect else &"clash", attacker)
 		return
 
 	var projectile := shot_power >= 0
@@ -346,10 +360,15 @@ func receive_strike(attacker: CharacterBody3D, shot_power := -1) -> void:
 	take_hit(damage)
 	if hostile:
 		attacker.reward_strike(heavy, hp == 0, projectile)
+		if hp > 0:
+			model.recoil(basis.inverse() * -toward, heavy)
 		if heavy and hp > 0:
 			interrupt(rules.heavy_stagger, -toward)
+	var kind := &"heavy" if heavy else &"hit"
+	if projectile:
+		kind = &"arcane" if attacker.mage else &"arrow"
 	var tint := Color("ffcd60") if heavy else Color("fff3dc")
-	impact.emit(point, str(damage), tint if hostile else Color("ff735b"), heavy or hp == 0)
+	impact.emit(point, str(damage), tint if hostile else Color("ff735b"), heavy or hp == 0, kind, attacker)
 
 func take_hit(amount: int) -> void:
 	if hp <= 0:

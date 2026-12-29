@@ -8,6 +8,7 @@ var driver := Driver.new()
 var hammer: Node3D
 var shield: Node3D
 var guard_weight := 0.0
+var carry_weight := 0.0
 var heavy := false
 
 # Load on demand so the original character can still launch without the GLB.
@@ -55,7 +56,16 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	var skeleton := driver.rig
 	var steps := driver.gait
 	var attacking := swing >= 0 and not stunned and not guard
-	guard_weight = move_toward(guard_weight,float(guard and not attacking),dt*14)
+	guard_weight = move_toward(guard_weight,float(guard and not attacking),dt*10)
+	if attacking:
+		guard_weight = minf(guard_weight,1.0-smoothstep(0,.55,swing))
+	var previous_haft := pose.haft
+	var previous_center := pose.center
+	var previous_shield := pose.shield
+	var previous_hand := pose.guard_hand
+	var previous_torso := pose.torso
+	var previous_hips := pose.hips
+	var interrupting := guard and pose.swing > 0
 	# Fighter owns the clock, including interrupted attacks and the longer finisher.
 	var progress := 2.0*maxi(0,combo-1)+swing if attacking else 0.0
 	pose.sample(progress,guard_weight>0 and not attacking,heavy,guard_weight)
@@ -66,7 +76,8 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	var bounce := steps.pelvis(clock)
 	var offset := pose.hips + Vector3(bounce.x,bounce.y*.65,0)
 	# Ease the carry out of committed strikes, preserving the contact pose.
-	var carry := steps.weight*(1.0-.82*guard_weight)
+	carry_weight = move_toward(carry_weight, steps.weight, dt*9)
+	var carry := carry_weight*(1.0-.82*guard_weight)
 	if attacking:
 		carry *= 1.0-smoothstep(0,.45,swing)+smoothstep(1.45,2.0,swing)
 	var beat := TAU*(steps.cycle-.5*steps.stance)
@@ -76,11 +87,20 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	var lean := .2 if stunned else .075*steps.run
 	var twist := (.12 if heavy else .17)*stride*forward
 	var roll := -(.09 if heavy else .12)*load_side*(1.0-.25*steps.run)
-	var turn := pose.torso*Basis(Vector3.RIGHT,lean)
-	turn *= Basis(Vector3.UP,twist)
 	pose.center += offset-pose.hips
 	pose.guard_hand += offset-pose.hips
 	pose.carry(beat,carry,forward,steps.run)
+	# Blend shared grip targets before IK so both palms stay on the same shaft.
+	if interrupting or (guard and guard_weight < 1):
+		var blend := minf(1, dt*19)
+		pose.haft = previous_haft.slerp(pose.haft, blend)
+		pose.center = previous_center.lerp(pose.center, blend)
+		pose.shield = previous_shield.slerp(pose.shield, blend)
+		pose.guard_hand = previous_hand.lerp(pose.guard_hand, blend)
+		pose.torso = previous_torso.slerp(pose.torso, blend)
+		pose.hips = previous_hips.lerp(pose.hips, blend)
+		offset = pose.hips + Vector3(bounce.x,bounce.y*.65,0)
+	var turn := pose.torso*Basis(Vector3.RIGHT,lean)*Basis(Vector3.UP,twist)
 	skeleton.reset_bone_poses()
 	var pelvis := driver.bone("Hips")
 	skeleton.set_bone_pose_position(pelvis,skeleton.get_bone_rest(pelvis).origin+offset)

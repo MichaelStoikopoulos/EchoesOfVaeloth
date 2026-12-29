@@ -3,6 +3,9 @@ extends Node3D
 const S = preload("shapes.gd")
 var arm: Node3D
 var boots: Array[Node3D] = []
+var recoil_axis := Vector3.ZERO
+var recoil_left := 0.0
+var recoil_duration := 0.0
 var phase := 0.0
 var trail := MeshInstance3D.new()
 var warning: MeshInstance3D
@@ -80,6 +83,12 @@ func cancel_swing() -> void:
 	if warning:
 		warning.hide()
 
+# Lean the rendered sentinel around its boots without turning its attack cone.
+func recoil(direction: Vector3, heavy: bool) -> void:
+	recoil_axis = Vector3.UP.cross(direction) * (.39 if heavy else .21)
+	recoil_duration = .36 if heavy else .22
+	recoil_left = recoil_duration
+
 func animate(dt: float, motion: Vector3, swing: float, hurt: bool, _guard: bool, stunned: bool, combo: int) -> void:
 	var speed := motion.length()
 	phase += speed * dt * 3
@@ -89,7 +98,9 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, _guard: bool,
 		boots[i].position.y = .85 + maxf(0,cos(phase+i*PI)) * minf(.065,speed*.034)
 	var strike := smoothstep(.62, 1.45, swing)
 	var hand := -1.0 if combo == 2 else 1.0
-	arm.rotation.y = -.25 if swing < 0 else lerpf(-1.28, 1.54, strike) * hand
+	var attack_weight := smoothstep(0,.35,swing) - smoothstep(1.45,2,swing)
+	var target_yaw := lerpf(-.25, lerpf(-1.28, 1.54, strike) * hand, attack_weight)
+	arm.rotation.y = lerp_angle(arm.rotation.y,target_yaw,1-exp(-16*dt)) if stunned else target_yaw
 	arm.rotation.x = sin(swing * PI) * .55 if combo == 3 and swing >= 0 else 0.0
 	# Keep the raised pauldron attached while the weapon sweeps across the chest.
 	var shoulder := Vector3(.29,.32,0)
@@ -101,7 +112,10 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, _guard: bool,
 		var mat: StandardMaterial3D = warning.mesh.surface_get_material(0)
 		mat.albedo_color.a = .23 + .51 * clampf(swing, 0, 1)
 	rotation.y = arm.rotation.y * .21
-	rotation.x = -.3 if hurt else (.48 if stunned else 0.0)
+	recoil_left = maxf(0, recoil_left - dt)
+	var kick := smoothstep(0, recoil_duration, recoil_left) if recoil_left > 0 else 0.0
+	rotation.x = recoil_axis.x * kick - (.19*(1-kick) if stunned else 0.0)
+	rotation.z = recoil_axis.z * kick
 	position.y = absf(sin(phase)) * minf(.04,speed*.02)
 	set_flash(hurt)
 

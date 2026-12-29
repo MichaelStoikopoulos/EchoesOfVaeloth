@@ -45,7 +45,7 @@ func advance(dt: float) -> void:
 	if hit:
 		var target = hit.collider
 		if is_enemy(target):
-			target.receive_strike(shooter, power)
+			target.receive_strike(shooter, power, -global_basis.z)
 		queue_free()
 	else:
 		global_position = end
