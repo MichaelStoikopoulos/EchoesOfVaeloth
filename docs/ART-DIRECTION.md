@@ -18,6 +18,7 @@ Each character uses a 65-bone skeleton. Keep the Mixamo names and local +Z forwa
 The 68 actions in `art/source/HeroActions.blend` are original project work generated with Blender 4.3.2 and `art/source/actions.py`. They include static poses and shared foot curves. No third-party clips or motion capture are required. The file contains four control armatures. To inspect a hero, select its armature, hide the others and choose an action in the Action Editor. Check the skinned result in Godot.
 
 - MainGrip and OffGrip drive weapon position and rotation. Two-handed sets use MainGrip as the midpoint and the weapon marker for spacing.
+- Durgan’s axe uses OffGrip position for stance width, knee turnout and stagger. Its rotation rolls the blade about the handle. The cutting edge points along local −X. After changing a cut, update the OffGrip roll to follow the head’s path through contact. The generator does this in `key_axe_edge()`.
 - RightPalm and LeftPalm store hand orientation and elbow pole direction. Root holds the hip offset and torso turn. The Step actions use WalkBoot and RunBoot for foot recovery.
 - Walk and Run loop from frame 0 to 32. Attack clips span frames 0 to 64 with contact at 32. The fighter sets playback speed and damage timing. Keep keys on even frames for the two-frame bake interval.
 - Godot handles foot planting, weight transfer, joint reach, finger curls and grip corrections. Check both sides in motion and run the stride, wrist, roster and Ironhand tests after editing.

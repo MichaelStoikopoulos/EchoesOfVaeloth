@@ -29,13 +29,13 @@ SWINGS = {
 REST = dict(Free=(4,46,3), Bow=(12,62,2), Staff=(7,78,3), Grace=(1,35,6),
             Sword=(7,57,9), Knife=(13,64,16), Hammer=(11,81,6), Shield=(19,74,1))
 # Two-handed control keys: grip midpoint in metres, pitch, yaw, edge inclination.
-READY = {'Axe':(0,.965,.245,11,0,55),'Greatsword':(-.025,1.215,.32,35,0,35)}
+READY = {'Axe':(-.032,.752,.333,6,0,61),'Greatsword':(-.025,1.215,.32,35,0,35)}
 # Each combo has distinct anticipation, contact and follow-through poses.
 CUTS = {
     'Axe': [
-        ((-.14,1.14,.21,5,-58,54),(-.04,.94,.34,90,0,0),(.115,.83,.26,113,60,8)),
-        ((.13,1.04,.23,18,53,-28),(-.025,.98,.343,90,0,0),(-.16,.89,.23,101,-63,10)),
-        ((-.04,1.27,.18,-46,0,16),(-.05,.92,.34,90,0,0),(-.07,.72,.24,134,0,0))],
+        ((-.16,1.025,.314,8,-32,45),(-.07,.89,.324,90,0,0),(.065,.566,.434,118,48,8)),
+        ((.09,1.01,.34,32,36,-16),(-.07,.91,.33,90,0,0),(-.124,.594,.412,115,-53,8)),
+        ((-.09,1.24,.297,-35,0,24),(-.07,.90,.32,90,0,0),(-.068,.571,.44,126,0,0))],
     'Greatsword': [
         ((-.21,1.4,.22,29,-67,28),(-.03,1.28,.45,90,0,0),(.19,1.09,.24,113,68,13)),
         ((.19,1.17,.23,58,66,-16),(0,1.29,.43,90,0,0),(-.22,1.41,.2,65,-66,15)),
@@ -141,6 +141,8 @@ def controls(weapon,pose,lean,yaw,drop):
         else:
             wrist=wrist+hips
         pole=V((.28*s,-1,-1.45)).normalized()
+        if weapon=='Axe':
+            pole=V((1.65*s,-1,-.82)).normalized()
         if weapon=='Bow' and not j and yaw<-25:
             pole=V((-1,.24,-.58)).normalized()
         a,b=lengths[s]
@@ -156,12 +158,21 @@ def controls(weapon,pose,lean,yaw,drop):
         bend=forward.rotation_difference(axes@Z)
         limit=math.radians(13 if weapon in ('Bow','Staff') else 18)
         palm=Q().slerp(bend,min(1,limit/max(.001,bend.angle))) @ neutral
+        if weapon=='Axe':
+            # Roll the two fists around the haft, bringing the elbows out
+            # as the blade travels forward. Keep both thumbs toward the head.
+            drive=max(0,(shaft@Y).z)
+            palm=shaft@rot(0,-s*(10+100*drive))@rot(-16)
         if weapon in ('Dagger','Shortsword'):
             palm=palm@rot(0,0,s*9)
         grip=wrist+palm@V((-.043*s,0,.108))
         if not dual and weapon not in ('Bow','Staff','Hammer') and abs(yaw)<1 and lean<13:
             axes=palm@rot(12 if weapon=='Sword' else 17)
         arms.append((grip,axes,pole,palm))
+    if weapon=='Axe':
+        # The shared haft supplies both grips. Use the spare OffGrip position
+        # for the planted stance (lateral spread, knee turnout, fore/aft).
+        arms[1]=(V((.097,.32,.053)),rot(0,20),*arms[1][2:])
     return [(hips,spine),(mid,shaft) if dual else arms[0][:2],arms[1][:2],
             arms[0][2:],arms[1][2:]]
 
@@ -205,11 +216,42 @@ def action(name,keys,loop=False):
         if loop:
             curve.modifiers.new('CYCLES')
 
+def key_axe_edge():
+    # The supplied axe has its edge along local -X and the haft along +Y.
+    # Measure travel at the steel head, including translation of both hands.
+    grip=rig.pose.bones['MainGrip']
+    roll=rig.pose.bones['OffGrip']
+    samples={}
+    for frame in range(17,44):
+        bpy.context.scene.frame_set(frame)
+        q=AXES.inverted()@grip.rotation_quaternion.normalized()@AXES
+        samples[frame]=(AXES.inverted()@grip.location+q@Y*.65,q)
+    previous=rot(0,20)
+    for frame in range(18,43,2):
+        before,after=samples[frame-1][0],samples[frame+1][0]
+        travel=samples[frame][1].inverted()@(after-before)
+        angle=math.atan2(travel.z,-travel.x)
+        q=rot(0,math.degrees(angle))
+        if previous.dot(q)<0:
+            q.negate()
+        previous=q
+        roll.rotation_quaternion=AXES@q@AXES.inverted()
+        roll.keyframe_insert(data_path='rotation_quaternion',frame=frame,group='OffGrip')
+    # Hold the blade at the bottom, then return to the carry on the short arc.
+    roll.keyframe_insert(data_path='rotation_quaternion',frame=46,group='OffGrip')
+    q=rot(0,20)
+    if previous.dot(q)<0:
+        q.negate()
+    roll.rotation_quaternion=AXES@q@AXES.inverted()
+    roll.keyframe_insert(data_path='rotation_quaternion',frame=64,group='OffGrip')
+
 def build(hero,weapon):
     idle_pitch={'Durgan':5,'Nyssara':11,'Kael':3,'Elyndra':0}[hero]
     drop={'Durgan':-.04,'Nyssara':-.065,'Kael':-.027,'Elyndra':-.016}[hero]
+    if weapon=='Axe':
+        idle_pitch,drop=11,-.085
     def rest(i=0,amount=0):
-        return controls(weapon,locomotion(weapon,i,amount),idle_pitch,0,drop)
+        return controls(weapon,locomotion(weapon,i,amount),idle_pitch,0,drop+(.046*amount if weapon=='Axe' else 0))
     if weapon==SETS[hero][0]:
         # Lift in cm and pitch during the unplanted part of one step.
         lift,pitch={
@@ -232,7 +274,7 @@ def build(hero,weapon):
     for suffix,amount in [('Walk',.56),('Run',1)]:
         action(weapon+suffix,[(i*4,rest(i%8,amount)) for i in range(9)],True)
     if weapon in ('Axe','Hammer'):
-        stance=[(V((0,1.055,.282)),rot(12,0,71))] if weapon=='Axe' else [
+        stance=[(V((0,.963,.385)),rot(12,0,71))] if weapon=='Axe' else [
             (V((-.326,.87,.105)),rot(13,0,7)),(V((.091,1.054,.302)),rot())]
         action(weapon+'Guard',[(0,controls(weapon,stance,9,-14,drop-.044))])
     if weapon in ('Bow','Staff'):
@@ -249,6 +291,18 @@ def build(hero,weapon):
         sign=-1 if combo==1 else 1
         if combo==2:
             sign=.35
+        if weapon=='Axe':
+            # Load the rear leg, rotate through contact and settle low before
+            # lifting the heavy head back to the ready position.
+            wind=controls(weapon,attack(weapon,combo,0),4,-35*sign,-.078)
+            hit=controls(weapon,attack(weapon,combo,1),19,15*sign,-.117)
+            end=controls(weapon,attack(weapon,combo,2),31,33*sign,-.17)
+            wind[0][0].x=-.068*sign
+            hit[0][0].x=.044*sign
+            end[0][0].x=.102*sign
+            action(weapon+str(combo+1),[(0,rest()),(18,wind),(32,hit),(42,end),(46,end),(64,rest())])
+            key_axe_edge()
+            continue
         wind=controls(weapon,attack(weapon,combo,0),idle_pitch-6,-30*sign,drop-.018)
         hit=controls(weapon,attack(weapon,combo,1),idle_pitch+9,13*sign,drop-.046)
         end=controls(weapon,attack(weapon,combo,2),idle_pitch+14,26*sign,drop-.06)

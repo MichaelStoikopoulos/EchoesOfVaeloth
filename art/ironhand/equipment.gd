@@ -80,7 +80,7 @@ func pose(_armed: bool, guard: bool, data: Pose) -> void:
 	var grip := right
 	if hero == "Durgan":
 		# The axe's upper marker is in the right hand, its lower pivot in the left.
-		axes *= Basis(Vector3.UP,lerpf(.35,PI/2,p.draw) if p.heavy else PI/2)
+		axes *= p.axe_roll if p.heavy else Basis(Vector3.UP,PI/2)
 		if p.heavy:
 			grip = right-axes*marker.position
 		else:

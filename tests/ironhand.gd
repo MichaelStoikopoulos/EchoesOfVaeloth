@@ -81,6 +81,7 @@ func run() -> void:
 		hero.tick(DT,{"move":Vector2.ZERO,"aim":Vector2.RIGHT,"attack":false},[])
 	check(driver.rig.global_basis.z.dot(Vector3.RIGHT)>.99,"rig follows fighter aim")
 	check_carry(model)
+	check_axe(model)
 	quit(1 if failures else 0)
 
 func check_carry(model: Ironhand) -> void:
@@ -113,3 +114,29 @@ func check_carry(model: Ironhand) -> void:
 			check(reach<.002 and max_carry-min_carry>.12,label+" moves with both grips in reach at "+str(speed))
 		model.animate(DT,Vector3.FORWARD*4.6,1,false,false,false,2)
 		check(driver.combat.haft.y.dot(Vector3.BACK)>.999,label+" stays on aim through contact")
+
+# Measure the mounted mesh in skeleton space. A perfect grip-marker match
+# alone cannot detect an open fist or an axe striking with its flat.
+func check_axe(model: Ironhand) -> void:
+	var gear := model.equipment
+	var alignment := 1.0
+	for combo in [1,2,3]:
+		var previous := Vector3.ZERO
+		var leading := 1.0
+		var lowest := INF
+		for i in range(-18,61):
+			model.animate(DT,Vector3.ZERO,i/30.0,false,false,false,combo)
+			var axe := gear.joint("RightHand")*gear.maul.transform
+			var head := axe*Vector3(0,.79,0)
+			if i in range(25,36):
+				var travel := (head-previous).slide(axe.basis.y).normalized()
+				leading = minf(leading,-axe.basis.x.dot(travel))
+			previous = head
+			if i in range(39,46):
+				lowest = minf(lowest,head.y)
+			for side in ["Left","Right"]:
+				var knuckles := gear.joint(side+"HandIndex1").origin-gear.joint(side+"HandPinky1").origin
+				alignment = minf(alignment,knuckles.normalized().dot(axe.basis.y))
+		check(leading>.94,"axe edge leads through contact on cut %d" % combo)
+		check(lowest<.37 and lowest>.05,"axe follows through low on cut %d" % combo)
+	check(alignment>.9,"both fists follow the axe shaft through all three cuts")

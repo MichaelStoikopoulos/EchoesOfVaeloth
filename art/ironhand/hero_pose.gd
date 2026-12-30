@@ -8,6 +8,8 @@ const SETS := {
 }
 var library: AnimationLibrary
 var hero: String
+var axe_stance := Vector3.ZERO
+var axe_roll := Basis.IDENTITY
 var equip_left := 0.0
 var aiming := 0.0
 var draw := 0.0
@@ -62,8 +64,14 @@ func playback(secondary: bool, attack: float, chain: int, guard: float, phase: f
 	torso = controls[0].basis
 	center = controls[1].origin
 	haft = controls[1].basis
-	guard_hand = controls[2].origin
-	shield = controls[2].basis
+	if key == "Axe":
+		# The shared midpoint already positions both hands. The otherwise
+		# unused OffGrip control carries the stance and blade roll.
+		axe_stance = controls[2].origin
+		axe_roll = controls[2].basis
+	else:
+		guard_hand = controls[2].origin
+		shield = controls[2].basis
 	for i in 2:
 		palms[i] = controls[i+3].basis
 		poles[i] = controls[i+3].origin.normalized()

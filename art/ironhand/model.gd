@@ -120,7 +120,8 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	var twist := stride_style.twist*stride*forward
 	var roll := -stride_style.roll*load_side-.1*direction.x*steps.run*carry
 	pose.center += offset-pose.hips
-	pose.guard_hand += offset-pose.hips
+	if not pose.two_hands:
+		pose.guard_hand += offset-pose.hips
 
 	# Blend shared grip targets before IK so both palms stay on the same shaft.
 	if interrupting or (guard and guard_weight < 1):
@@ -157,6 +158,10 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 		var foot_basis := skeleton.get_bone_global_rest(foot).basis
 		var knee := Vector3(.035*s,0,1)
 		target = stride_style.placement(s,target,direction)
+		if hero == "Durgan" and pose.two_hands:
+			var plant := pose.axe_stance*s*(1-steps.weight)
+			target += Vector3(plant.x,0,plant.z)
+			knee.x += plant.y
 		foot_basis = Basis(Vector3.RIGHT,stride_style.foot_pitch(s,forward))*foot_basis
 		target += Vector3(0,.22,-.14)*pose.dodge
 		driver.solve(driver.bone(side+"UpLeg"),driver.bone(side+"Leg"),foot,target,knee)
@@ -177,7 +182,9 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 		driver.solve(upper,lower,hand,pose.wrist(s),pole)
 		# A shared grip can shift after the baked pose is sampled. Constrain
 		# wrist flexion and re-solve around the same point on the handle.
-		if pose.two_hands:
+		if pose.two_hands and hero == "Durgan":
+			fit_axe_hand(upper,lower,hand,s,pole)
+		elif pose.two_hands:
 			for iteration in 3:
 				var forearm := skeleton.get_bone_global_pose(lower).origin.direction_to(skeleton.get_bone_global_pose(hand).origin)
 				var palm := pose.frame(s>0)
@@ -196,6 +203,23 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	driver.props.pose(true,guard,pose)
 	set_flash(hurt)
 
+
+# Constrain the index-to-pinky line to the haft while letting each fist
+# roll around it. Re-solve the elbow after moving the wrist about the grip.
+func fit_axe_hand(upper: int, lower: int, hand: int, s: float, pole: Vector3) -> void:
+	var shaft := stance.haft.y
+	for iteration in 5:
+		var forearm := driver.rig.get_bone_global_pose(lower).origin.direction_to(driver.rig.get_bone_global_pose(hand).origin)
+		var palm := stance.frame(s>0)
+		var aim := palm.z.slerp(forearm,.45)
+		var flat := aim.slide(shaft).normalized()
+		if flat.is_zero_approx():
+			return
+		var tilt := clampf(asin(clampf(aim.dot(shaft),-1,1)),-.36,.40)
+		var across := shaft*cos(tilt)-flat*sin(tilt)
+		var fingers := flat*cos(tilt)+shaft*sin(tilt)
+		stance.palms[int(s>0)] = Basis(across.cross(fingers),across,fingers)
+		driver.solve(upper,lower,hand,stance.wrist(s),pole-fingers*1.16)
 
 # Project the shared grip into both arms' reach before solving either elbow.
 func fit_grips() -> void:
