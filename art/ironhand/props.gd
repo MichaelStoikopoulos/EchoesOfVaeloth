@@ -7,8 +7,8 @@ var rig: Skeleton3D
 var hammer: Node3D
 var shield: Node3D
 var maul: Node3D
-var arc := MeshInstance3D.new()
-var sweep := MeshInstance3D.new()
+var arc: MeshInstance3D
+var sweep: MeshInstance3D
 var palm_gap := 0.0
 
 func socket(label: String) -> BoneAttachment3D:
@@ -35,11 +35,12 @@ func setup(skeleton: Skeleton3D) -> void:
 		for piece in prop.find_children("*","MeshInstance3D",true,false):
 			finish.parts.append(piece)
 	finish.dress_meshes()
+	arc = MeshInstance3D.new()
+	sweep = MeshInstance3D.new()
 	hammer.add_child(arc)
 	maul.add_child(sweep)
 	finish.arc(arc,.71,.91,-.8,.03,Color("ffcd68be"))
 	finish.arc(sweep,.85,1.04,0,.74,Color("ffbb6199"))
-	finish.trail.free()
 	finish.free()
 	# The donor shield has a flat back. Add a grip to the instance.
 	handle = Shape.part(shield,Vector3(0,0,.066),Vector3(.046,.18,.046),"5c3522",12)

@@ -18,8 +18,6 @@ func build() -> void:
 		for i in 2:
 			strings.append(S.part(weapon, Vector3.ZERO, Vector3.ONE, "dccba2"))
 	prepare_alternate([weapon], false, mage)
-	weapon.add_child(trail)
-	trail.hide()
 	animate(0,Vector3.ZERO,-1,false,false,false,0)
 
 func animate(dt: float, motion: Vector3, swing: float, hurt: bool, _guard: bool, _stunned: bool, combo: int) -> void:

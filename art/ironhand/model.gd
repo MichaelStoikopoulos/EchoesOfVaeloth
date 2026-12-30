@@ -56,19 +56,8 @@ func build() -> void:
 	hammer = props.hammer
 	shield = props.shield
 	alternate = props.maul
-	trail.free()
-	sweep.free()
-	trail = props.arc
-	sweep = props.sweep
 	prepare_flash()
-	parts.erase(trail)
-	parts.erase(sweep)
-	parts.erase(equipment.second_arc)
 	animate(0,Vector3.ZERO,-1,false,false,false,0)
-
-func cancel_swing() -> void:
-	super.cancel_swing()
-	equipment.second_arc.hide()
 
 func equip_secondary(enabled: bool) -> void:
 	cancel_swing()

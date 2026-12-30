@@ -13,7 +13,6 @@ var strings: Array[MeshInstance3D] = []
 var arrow: MeshInstance3D
 var crystal: MeshInstance3D
 var marker: Node3D
-var second_arc := MeshInstance3D.new()
 
 func mount(asset: String, bone: String) -> Node3D:
 	var scene: PackedScene = load("res://art/preview/weapons/"+asset+".glb")
@@ -50,24 +49,13 @@ func setup(skeleton: Skeleton3D) -> void:
 		"Nyssara":
 			shield = mount(assets[0],"LeftHand")
 			second_blade = mount(assets[1],"LeftHand")
-	hammer.add_child(arc)
-	maul.add_child(sweep)
-	rig.add_child(second_arc)
-	var builder := preload("../figure.gd").new()
-	var reach := .32 if hero=="Nyssara" else .42
-	var length: float = {"Durgan":.93,"Kael":1.14,"Nyssara":.59,"Elyndra":.86}[hero]
-	builder.arc(arc,reach*.74,reach,0,.92,Color("ffcd68be"))
-	builder.arc(sweep,length*.81,length,0,.81,Color("ffce9399"))
-	builder.arc(second_arc,.26,.33,0,.92,Color("ff997baa"))
-	builder.trail.free()
-	builder.free()
 
 func attach(item: Node3D, axes: Basis, grip: Vector3) -> void:
 	var socket_node := item.get_parent() as BoneAttachment3D
 	var bone := rig.get_bone_global_pose(socket_node.bone_idx)
 	item.transform = bone.affine_inverse()*Transform3D(axes,grip)
 
-func pose(_armed: bool, guard: bool, data: Pose) -> void:
+func pose(_armed: bool, _guard: bool, data: Pose) -> void:
 	var p := data as HeroPose
 	hammer.visible = not p.heavy
 	maul.visible = p.heavy
@@ -97,18 +85,6 @@ func pose(_armed: bool, guard: bool, data: Pose) -> void:
 	attach(item,axes,grip)
 	if p.two_hands:
 		palm_gap = left.distance_to(grip if hero=="Durgan" else grip+axes*marker.position)
-	var trail := sweep if p.heavy else arc
-	arc.hide()
-	sweep.hide()
-	second_arc.hide()
-	if not guard and p.swing >= .78 and p.swing <= 1.39 and (hero in ["Durgan","Nyssara"] or p.heavy):
-		trail.visible = not p.left_attack
-		# Arc meshes face -Z. Express their sweep in the blade frame.
-		trail.basis = axes.inverse()*p.haft*Basis(Vector3.RIGHT,PI/2)*Basis(Vector3.BACK,[0.0,PI,PI/2][p.combo])
-		if hero == "Nyssara" and p.combo != 0:
-			second_arc.visible = true
-			second_arc.transform = Transform3D(p.shield*Basis(Vector3.RIGHT,PI/2)*Basis(Vector3.BACK,PI),left)
-			second_arc.scale = Vector3.ONE*(1.8 if p.heavy else 1.0)
 
 func draw_bow(p: HeroPose, fingers: Vector3) -> void:
 	var pull := smoothstep(.08,.58,p.swing)-smoothstep(.93,1.05,p.swing)

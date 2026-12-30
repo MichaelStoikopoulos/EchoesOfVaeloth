@@ -38,8 +38,8 @@ func run() -> void:
 		windups.append(model.hammer.to_global(Vector3.FORWARD * .82))
 		model.animate(.1, Vector3.ZERO, 1, false, false, false, combo)
 		contact.append(model.hammer.to_global(Vector3.FORWARD * .82))
-		check(model.trail.visible and model.hammer.position.is_equal_approx(grip)
-			and contact.back().z < initial.z - 1.0, "grip, reach and trail on hit %d" % combo)
+		check(model.trail == null and model.hammer.position.is_equal_approx(grip)
+			and contact.back().z < initial.z - 1.0, "grip and reach without a trail on hit %d" % combo)
 	check(windups[0].x < initial.x and windups[1].x > initial.x
 		and windups[2].y > contact[2].y + .5, "alternating swings and overhead finisher")
 	var min_height := INF

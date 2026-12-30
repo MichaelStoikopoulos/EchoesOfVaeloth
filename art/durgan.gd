@@ -9,8 +9,6 @@ func build() -> void:
 	hammer = arm.get_node("Hammer")
 	shield = left_arm.get_node("LeftForearm/Shield")
 	prepare_alternate([hammer, shield], true, false)
-	hammer.add_child(trail)
-	arc(trail, .71, .91, -.8, .03, Color("ffcd68be"))
 	animate(0, Vector3.ZERO, -1, false, false, false, 0)
 
 # Match the weapon's contact pose to the simulation at swing == 1.
@@ -67,6 +65,4 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	if heavy:
 		lift = 1.48*wind - 1.18*connect_weight - .32*follow + .02*recover
 	hammer.rotation.x = -.38 + lift + .035*breath
-	trail.visible = swing >= .78 and swing <= 1.39
-	trail.rotation.z = PI/2 if heavy else (PI if side > 0 else 0.0)
 	set_flash(hurt)

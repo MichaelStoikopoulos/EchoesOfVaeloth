@@ -48,7 +48,6 @@ var alternate: Node3D
 var primary_parts: Array[Node3D]
 var single_hand := false
 var rest_pose := {}
-var sweep := MeshInstance3D.new()
 
 func prepare_alternate(items: Array[Node3D], maul: bool, single: bool) -> void:
 	primary_parts = items
@@ -58,9 +57,6 @@ func prepare_alternate(items: Array[Node3D], maul: bool, single: bool) -> void:
 	alternate = Secondary.new(maul, single)
 	torso.add_child(alternate)
 	alternate.hide()
-	alternate.add_child(sweep)
-	arc(sweep, alternate.length*.82, alternate.length, 0, .74,
-		Color("ffbb6199") if maul else Color("b4edff99"))
 
 func equip_secondary(enabled: bool) -> void:
 	cancel_swing()
@@ -69,10 +65,6 @@ func equip_secondary(enabled: bool) -> void:
 	for joint in rest_pose:
 		joint.basis = rest_pose[joint]
 	alternate.visible = enabled
-
-func cancel_swing() -> void:
-	super.cancel_swing()
-	sweep.hide()
 
 # Place elbows outward and below the grip, solving in torso space.
 func grip(upper: Node3D, lower: Node3D, hand: Vector3, side: float) -> void:
@@ -112,5 +104,3 @@ func swing_alternate(swing: float, combo: int, guard := 0.0) -> void:
 		left_arm.get_node("LeftForearm").rotation = Vector3(-1,0,0)
 	else:
 		grip(left_arm,left_arm.get_node("LeftForearm"),alternate.transform*(Vector3.FORWARD*spacing),1)
-	sweep.visible = swing >= .8 and swing <= 1.36
-	sweep.rotation.z = -PI/2 if heavy else (PI if side < 0 else 0.0)

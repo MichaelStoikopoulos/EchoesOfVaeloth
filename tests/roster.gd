@@ -55,7 +55,7 @@ func run() -> void:
 		if index==3:
 			check(gear.shield.visible and not gear.second_blade.visible,"two daggers equipped")
 			model.animate(DT,Vector3.ZERO,1,false,false,false,2)
-			check(gear.second_arc.visible and not gear.arc.visible,"left blade leads second strike")
+			check(gear.joint("LeftHand").origin.z > gear.joint("RightHand").origin.z,"left blade leads second strike")
 		hero.swap_weapon()
 		check(not gear.hammer.visible and gear.maul.is_visible_in_tree(),id+" alternate visible")
 		var gap := 0.0

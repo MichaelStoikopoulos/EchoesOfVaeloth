@@ -16,7 +16,6 @@ var draw := 0.0
 var grip_distance := 0.0
 var two_hands := false
 var dodge := 0.0
-var left_attack := false
 var palms := [Basis.IDENTITY,Basis.IDENTITY]
 var poles := [Vector3.DOWN,Vector3.DOWN]
 var controls: Array[Transform3D] = []
@@ -42,7 +41,6 @@ func playback(secondary: bool, attack: float, chain: int, guard: float, phase: f
 	spacing = grip_distance*.5 if two_hands else 0
 	swing = maxf(0,attack)
 	combo = maxi(0,chain-1) if attack >= 0 else 0
-	left_attack = hero == "Nyssara" and combo == 1
 	draw = smoothstep(0,.82,swing)-smoothstep(1,1.94,swing)
 	block = guard
 	var key: String = SETS[hero][int(secondary)]

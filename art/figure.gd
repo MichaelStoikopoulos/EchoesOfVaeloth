@@ -7,7 +7,7 @@ var recoil_axis := Vector3.ZERO
 var recoil_left := 0.0
 var recoil_duration := 0.0
 var phase := 0.0
-var trail := MeshInstance3D.new()
+var trail: MeshInstance3D
 var warning: MeshInstance3D
 var flash := StandardMaterial3D.new()
 var parts: Array[MeshInstance3D] = []
@@ -20,6 +20,7 @@ func build() -> void:
 	arm = watcher.get_node("Maul")
 	prepare_flash()
 	dress_meshes()
+	trail = MeshInstance3D.new()
 	arm.add_child(trail)
 	arc(trail, 1.18, 1.38, -.85, .26, Color("ffd575aa"))
 	trail.position.y = .04
@@ -79,7 +80,8 @@ func arc(node: MeshInstance3D, inner: float, outer: float, start: float, end: fl
 	node.hide()
 
 func cancel_swing() -> void:
-	trail.hide()
+	if trail:
+		trail.hide()
 	if warning:
 		warning.hide()
 

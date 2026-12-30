@@ -62,7 +62,7 @@ func run() -> void:
 				before = before and target.hp==200
 				hero.tick(DT,IDLE,[target])
 			var trail := props.sweep if heavy else props.arc
-			check(before and target.hp<200 and driver.combat.combo==combo and trail.is_visible_in_tree() and driver.combat.swing>=1,"damage and trail coincide on hit %d, axe %s" % [combo+1,heavy])
+			check(before and target.hp<200 and driver.combat.combo==combo and trail == null and driver.combat.swing>=1,"damage without a slash trail on hit %d, axe %s" % [combo+1,heavy])
 	check(hero.position==start,"combat animation cannot move the fighter")
 	var gap := 0.0
 	for combo in [1,2,3]:
@@ -72,7 +72,7 @@ func run() -> void:
 	check(gap<.005,"moving axe grip error %.5f m" % gap)
 	model.animate(DT,Vector3.ZERO,1,true,false,false,1)
 	model.cancel_swing()
-	check(not props.sweep.visible and driver.body.material_overlay!=null,"interruption and hit flash")
+	check(driver.body.material_overlay!=null,"hit flash survives interruption")
 	hero.swap_weapon()
 	for i in 28:
 		hero.tick(DT,{"move":Vector2.RIGHT,"aim":Vector2.UP,"attack":false},[])
