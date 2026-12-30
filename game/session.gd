@@ -11,7 +11,7 @@ var scenery := preload("../art/greyhaven.gd").new()
 @export_range(.8, 2.0) var interaction_radius := 1.65
 const PARTY_LIMIT := 3
 const Shot = preload("shot.gd")
-const HEROES = ["Durgan", "Kael", "Elyndra"]
+const HEROES = ["Durgan", "Kael", "Elyndra", "Nyssara"]
 const LOCAL_SLOT := 1
 
 @export var rules: Rules = Rules.new()
@@ -42,6 +42,13 @@ var default_size: float
 @export var staff_damage := 33
 @export var staff_interval := .66
 @export var staff_windup := .26
+@export_group("Nyssara")
+@export var rogue_health := 80
+@export var rogue_speed := 5.6
+@export var dagger_damage := 14
+@export var dagger_reach := 1.35
+@export var dagger_interval := .31
+@export var dagger_windup := .10
 @export_group("Sentinel")
 @export_range(1, 3) var enemy_count := 3
 @export var detection_radius := 6.5
@@ -144,6 +151,8 @@ func add_player(slot: int, source: Node, spawn: Vector3, hero_name: String) -> v
 		return
 	var hero := Fighter.new()
 	match hero_name:
+		"Nyssara":
+			hero.setup(false, rogue_health, rogue_speed, dagger_damage, dagger_reach, dagger_interval, dagger_windup, rules, hero_name)
 		"Kael":
 			hero.setup(false, kael_health, kael_speed, bow_damage, rules.shot_range, bow_interval, bow_draw, rules, hero_name)
 		"Elyndra":
@@ -241,7 +250,7 @@ func simulate(dt: float) -> void:
 			benchmark = true
 	if $LocalInput.choice >= 0:
 		var next: int = $LocalInput.choice
-		if next == HEROES.size():
+		if next == LocalInput.CYCLE:
 			next = (selection + 1) % HEROES.size()
 		get_tree().set_meta("cellar_hero", next)
 		get_tree().reload_current_scene()

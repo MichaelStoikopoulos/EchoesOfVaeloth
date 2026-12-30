@@ -17,6 +17,7 @@ var preview := false
 var compare := false
 var interact := false
 var restart := false
+const CYCLE := 99
 var choice := -1
 var close_view := false
 
@@ -30,10 +31,10 @@ func _input(event: InputEvent) -> void:
 			interact = true
 		if event.physical_keycode == KEY_Q:
 			swap_requested = true
-		if event.physical_keycode in [KEY_1, KEY_2, KEY_3]:
+		if event.physical_keycode in [KEY_1, KEY_2, KEY_3, KEY_4]:
 			choice = event.physical_keycode - KEY_1
 	if event is InputEventJoypadButton and event.device == device and event.pressed and event.button_index == JOY_BUTTON_Y:
-		choice = 3
+		choice = CYCLE
 	if event is InputEventJoypadButton and event.device == device and event.pressed and event.button_index == JOY_BUTTON_A:
 		interact = true
 	if event is InputEventJoypadMotion and event.device == device and event.axis == JOY_AXIS_TRIGGER_LEFT:

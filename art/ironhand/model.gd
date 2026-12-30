@@ -1,6 +1,12 @@
 extends "../articulated.gd"
 
-const MODEL := "res://art/preview/Durgan_BeardFix.glb"
+const MODELS := {"Durgan":"DurganV2","Kael":"Human","Elyndra":"Elf","Nyssara":"DarkElf"}
+const HeroPose = preload("hero_pose.gd")
+const Equipment = preload("equipment.gd")
+var hero := "Durgan"
+var aiming := false
+var stance := HeroPose.new()
+var equipment := Equipment.new()
 const Classic = preload("../durgan.gd")
 const Driver = preload("rig.gd")
 
@@ -10,27 +16,39 @@ var shield: Node3D
 var guard_weight := 0.0
 var carry_weight := 0.0
 var heavy := false
+var equip_left := 0.0
+var flinch := 0.0
 
 # Load on demand so the original character can still launch without the GLB.
-static func create() -> Node3D:
-	if ResourceLoader.exists(MODEL):
-		var scene := load(MODEL) as PackedScene
+static func create(id := "Durgan") -> Node3D:
+	var path := "res://art/preview/characters/%s_Base_2K.glb" % MODELS[id]
+	if ResourceLoader.exists(path):
+		var scene := load(path) as PackedScene
 		if scene:
 			var instance := scene.instantiate() as Node3D
-			var skeleton := instance.get_node_or_null("DurganRig/Skeleton3D") as Skeleton3D
-			if skeleton and skeleton.get_bone_count()==65 and skeleton.has_node("Durgan"):
+			var skeleton := instance.find_child("Skeleton3D",true,false) as Skeleton3D
+			if skeleton and skeleton.get_bone_count()==65:
 				var model := new()
+				model.hero = id
 				model.rig = instance
 				return model
 			instance.free()
-	push_warning("Durgan rig unavailable, loading the classic model.")
-	return Classic.new()
+	push_warning(id+" rig unavailable, loading a classic model.")
+	if id == "Durgan":
+		return Classic.new()
+	return preload("../ranged.gd").new(id=="Elyndra")
 
 func build() -> void:
 	add_child(driver)
 	driver.rotation.y = PI
 	driver.add_child(rig)
-	driver.bind(rig.get_node("DurganRig/Skeleton3D"))
+	stance.hero = hero
+	equipment.hero = hero
+	driver.props = equipment
+	driver.combat = stance
+	driver.bind(rig.find_child("Skeleton3D",true,false))
+	if equipment.marker:
+		stance.grip_distance = absf(equipment.marker.position.y)
 	var props := driver.props
 	hammer = props.hammer
 	shield = props.shield
@@ -42,17 +60,27 @@ func build() -> void:
 	prepare_flash()
 	parts.erase(trail)
 	parts.erase(sweep)
+	parts.erase(equipment.second_arc)
 	animate(0,Vector3.ZERO,-1,false,false,false,0)
+
+func cancel_swing() -> void:
+	super.cancel_swing()
+	equipment.second_arc.hide()
 
 func equip_secondary(enabled: bool) -> void:
 	cancel_swing()
 	heavy = enabled
+	equip_left = .22
+	stance.aiming = 0
 	guard_weight = 0
 	animate(0,Vector3.ZERO,-1,false,false,false,0)
 
 func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, stunned: bool, combo: int) -> void:
 	clock += dt
-	var pose := driver.combat
+	var pose := stance
+	pose.aiming = move_toward(pose.aiming,float(aiming and not heavy),dt*8)
+	pose.dodge = move_toward(pose.dodge,0,dt*8)
+	flinch = move_toward(flinch,float(hurt),dt*12)
 	var skeleton := driver.rig
 	var steps := driver.gait
 	var attacking := swing >= 0 and not stunned and not guard
@@ -69,6 +97,9 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	# Fighter owns the clock, including interrupted attacks and the longer finisher.
 	var progress := 2.0*maxi(0,combo-1)+swing if attacking else 0.0
 	pose.sample(progress,guard_weight>0 and not attacking,heavy,guard_weight)
+	equip_left = 0 if attacking or guard or aiming else maxf(0,equip_left-dt)
+	if equip_left > 0:
+		pose.change_set(equip_left/.22)
 	var speed := Vector2(motion.x,motion.z).length() if not stunned else 0.0
 	if speed > .01:
 		direction = Vector3(-motion.x,0,-motion.z).normalized()
@@ -84,7 +115,7 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	var load_side := cos(beat)*carry
 	var stride := -sin(beat)*carry
 	var forward := direction.z
-	var lean := .2 if stunned else .075*steps.run
+	var lean := .2 if stunned else .075*steps.run-.11*flinch
 	var twist := (.12 if heavy else .17)*stride*forward
 	var roll := -(.09 if heavy else .12)*load_side*(1.0-.25*steps.run)
 	pose.center += offset-pose.hips
@@ -124,6 +155,7 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 		var path := direction*(step.z-.03*steps.weight)
 		path.x = s*maxf(-.055,path.x*s)
 		target += Vector3(step.x,step.y,0)+path
+		target += Vector3(0,.22,-.14)*pose.dodge
 		driver.solve(driver.bone(side+"UpLeg"),driver.bone(side+"Leg"),foot,target,Vector3(.14*s,0,1))
 		driver.orient(foot,skeleton.get_bone_global_rest(foot).basis)
 		# Lift the opposite clavicle as weight settles over the planted boot.
@@ -131,8 +163,47 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 		var lift := -.055*load_side - .025*s*carry
 		var clavicle := skeleton.get_bone_global_pose(shoulder).basis
 		driver.orient(shoulder,Basis(Vector3.BACK,lift)*clavicle)
-		driver.solve(driver.bone(side+"Arm"),driver.bone(side+"ForeArm"),driver.bone(side+"Hand"),pose.wrist(s),Vector3(s*.55,-1,-.65))
+	if pose.two_hands:
+		fit_grips()
+	for side in ["Left","Right"]:
+		var s := 1.0 if side=="Left" else -1.0
+		var pole := Vector3(s*.55,-1,-.65)
+		if hero == "Kael" and not heavy and s < 0:
+			pole = pole.lerp(Vector3(-1,.35,-.65),pose.aiming)
+		driver.solve(driver.bone(side+"Arm"),driver.bone(side+"ForeArm"),driver.bone(side+"Hand"),pose.wrist(s),pole)
 		var axes := pose.frame(s>0)
-		driver.pose_hand(side,s,axes.y,axes.z,1.0,true)
+		var holding := hero in ["Durgan","Nyssara"] or (s<0 if hero=="Elyndra" else heavy or s>0)
+		var tension := .26 if hero=="Elyndra" else .42+.36*pose.draw
+		driver.pose_hand(side,s,axes.y,axes.z,1.0 if holding else tension,holding)
 	driver.props.pose(true,guard,pose)
 	set_flash(hurt)
+
+
+# Project the shared grip into both arms' reach before solving either elbow.
+func fit_grips() -> void:
+	for iteration in 4:
+		var adjusted := false
+		for side in ["Left","Right"]:
+			var sign_x := 1.0 if side == "Left" else -1.0
+			var shoulder := equipment.joint(side+"Arm").origin
+			var reach := driver.rig.get_bone_rest(driver.bone(side+"ForeArm")).origin.length()
+			reach += driver.rig.get_bone_rest(driver.bone(side+"Hand")).origin.length()
+			var delta := stance.wrist(sign_x)-shoulder
+			if delta.length() > reach-.001:
+				stance.center += delta.limit_length(reach-.001)-delta
+				adjusted = true
+		if not adjusted:
+			break
+
+func evade(fraction: float, local_dir: Vector3) -> void:
+	stance.dodge = sin(PI*fraction)
+	aiming = false
+	equip_left = 0
+	animate(0,Vector3.ZERO,-1,false,false,false,0)
+	if hero == "Kael":
+		var pivot := Vector3.UP*.87
+		var axis := Vector3.UP.cross(local_dir).normalized()
+		driver.basis = Basis(axis,TAU*fraction)*Basis(Vector3.UP,PI)
+		driver.position = pivot-driver.basis*pivot-Vector3.UP*.21*sin(PI*fraction)
+	else:
+		driver.visible = fraction > .45

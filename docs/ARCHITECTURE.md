@@ -1,6 +1,6 @@
 # Prototype architecture
 
-`main.tscn` starts Greyhaven. The session owns party slots, enemies, camera and the combat clock. One local hero is playable. The scene tree keeps the selected hero through encounter restarts. The roster accepts three sources. Joining, replication and remote authority remain future work.
+`main.tscn` starts Greyhaven. The session owns party slots, enemies, camera and the combat clock. One local hero is playable. The scene tree keeps the selected hero through encounter restarts. There are four hero choices and three input slots. Joining, replication and remote authority remain future work.
 
 ## Greyhaven route
 
@@ -19,14 +19,16 @@ On a post-shrine death, retry passes the route and weapon selection through Scen
 
 The optional `swap` command is a single press. Each fighter queues its own change through windup or evasion. Switching clears the combo and updates the weapon stats while the original recovery timer keeps ticking. `uses_energy` identifies Kael and Elyndra in either set. `ranged` describes only their current attack. Shots store damage at release so a later swap cannot alter a bolt’s damage or Mana return.
 
-`art/secondary.gd` creates the alternate weapon once per hero. The shared articulated model moves the grip in torso space and solves each participating arm toward it.
+`art/ironhand/model.gd` drives all four playable skeletons. `hero_pose.gd` supplies grip, torso and stance targets from the attack clock. The model adjusts a shared grip to fit the reach of both arms before solving elbows and fingers. `equipment.gd` mounts the selected character’s two sets once, using the supplied off-hand markers. The classic fallback uses `art/secondary.gd`.
+
+Nyssara uses the same contact timing as other melee heroes. Her paired blades count as one attack per swing. The directional Shadow Step shares the blink collision sweep and uses its own recovery timer.
 
 ## Ranged combat
 
-Kael and Elyndra share `art/ranged.gd` for their pose logic and `art/articulated.gd` with Durgan for materials and foot placement. The fighter emits a shot at release. The session advances each shot along a swept line before sentinel AI runs. Layer 1 includes enemies and stone, layer 2 holds the party and layer 3 also marks solid world geometry for blink sweeps. A blink checks for a clear landing after the wall sweep.
+Kael and Elyndra raise their weapons in fire mode. The bowstring tracks the drawing hand until release. The fighter emits a shot at release. The session advances each shot along a swept line before sentinel AI runs. Layer 1 includes enemies and stone, layer 2 holds the party and layer 3 also marks solid world geometry for blink sweeps. A blink checks for a clear landing after the wall sweep.
 
 ## Presentation and tests
 
-`art/cellar.gd` creates the room and static colliders. `art/figure.gd` provides the sentinel model and shared hit, fall and trail effects. Its Durgan subclass in `art/durgan.gd` poses the GLB hierarchy using local movement and normalized attack progress. At progress 1 the hammer reaches the target direction. A two-segment leg solve places each boot, and the arms carry the shield and hammer independently of the collider. `art/impact.gd` creates transient labels and sparks. The HUD displays portraits rendered from the three playable meshes. `art/dungeon_kit.gd` batches repeated geometry and supplies the cutaway perimeter and lighting for `art/hall.gd` and `art/sluice.gd`. The old shell remains available for the F8 Sluice comparison. Concept art and documentation screenshots have separate Godot import exclusions.
+`art/cellar.gd` creates the room and static colliders. `art/figure.gd` provides the sentinel model and shared hit, fall and trail effects. The classic Durgan subclass in `art/durgan.gd` poses the GLB hierarchy using local movement and normalized attack progress. At progress 1 the hammer reaches the target direction. A two-segment leg solve places each boot, and the arms carry the shield and hammer independently of the collider. `art/impact.gd` creates transient labels and sparks. The HUD displays portraits rendered from the four playable meshes. `art/dungeon_kit.gd` batches repeated geometry and supplies the cutaway perimeter and lighting for `art/hall.gd` and `art/sluice.gd`. The old shell remains available for the F8 Sluice comparison. Concept art and documentation screenshots have separate Godot import exclusions.
 
 Run the [README checks](../README.md) after changes. Smoke tests cover integration and party panel order. Combat tests check individual timing rules, then drive a fresh encounter through the same command interface used by local input.

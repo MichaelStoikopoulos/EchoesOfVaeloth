@@ -1,14 +1,15 @@
 extends CanvasLayer
 
 const PORTRAITS = {
-	"Durgan": preload("../art/durgan.png"),
-	"Kael": preload("../art/kael.png"),
-	"Elyndra": preload("../art/elyndra.png")
+	"Durgan": preload("../art/portraits/DurganV2.png"),
+	"Kael": preload("../art/portraits/Human.png"),
+	"Nyssara": preload("../art/portraits/DarkElf.png"),
+	"Elyndra": preload("../art/portraits/Elf.png")
 }
-const RESOURCES = {"Durgan": "RAGE", "Kael": "STAMINA", "Elyndra": "MANA"}
-const WEAPONS = {"Durgan": "HAMMER + SHIELD", "Kael": "LONGBOW", "Elyndra": "STAFF"}
-const SECONDARY = {"Durgan": "WARHAMMER", "Kael": "GREATSWORD", "Elyndra": "SWORD"}
-const TINTS = {"Durgan": "e48a24", "Kael": "88c64c", "Elyndra": "55bdff"}
+const RESOURCES = {"Durgan": "RAGE", "Kael": "STAMINA", "Elyndra": "MANA", "Nyssara": "STEP"}
+const WEAPONS = {"Durgan": "HAMMER + SHIELD", "Kael": "LONGBOW", "Elyndra": "STAFF", "Nyssara": "DAGGERS"}
+const SECONDARY = {"Durgan": "BATTLE AXE", "Kael": "GREATSWORD", "Elyndra": "SWORD", "Nyssara": "SHORT SWORDS"}
+const TINTS = {"Durgan": "e48a24", "Kael": "88c64c", "Elyndra": "55bdff", "Nyssara": "ff7293"}
 
 var guide := preload("aim_guide.gd").new()
 var rows: Array[Panel] = []
@@ -65,7 +66,7 @@ func make_row(primary: bool) -> Panel:
 	if primary:
 		var portrait := TextureRect.new()
 		portrait.name = "Portrait"
-		portrait.texture = preload("../art/durgan.png")
+		portrait.texture = preload("../art/portraits/DurganV2.png")
 		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		portrait.position = Vector2(6, 6)
 		portrait.size = Vector2(82, 82)
@@ -118,10 +119,16 @@ func show_party(party: Dictionary, local_slot: int) -> void:
 				portrait.texture = PORTRAITS[id]
 		rage.max_value = hero.rules.pool_size if hero.uses_energy else hero.rules.rage_limit
 		rage.value = hero.energy if hero.uses_energy else hero.rage
+		if hero.rogue:
+			rage.max_value = hero.rules.shadow_cooldown
+			rage.value = rage.max_value-hero.shadow_recovery
 		if i == 0:
 			var equipment: Label = row.get_node("Equipment")
 			equipment.text = "%s %d    %s" % [RESOURCES[id], int(rage.value), SECONDARY[id] if hero.secondary else WEAPONS[id]]
 			equipment.add_theme_color_override("font_color", Color(TINTS[id]))
+			if hero.rogue:
+				var ready := "READY" if hero.shadow_recovery <= 0 else "%.1fs" % hero.shadow_recovery
+				equipment.text = "STEP %s    %s" % [ready, SECONDARY[id] if hero.secondary else WEAPONS[id]]
 			if hero.ranged:
 				equipment.text += "  ·  %d/shot" % hero.shot_cost()
 				equipment.add_theme_color_override("font_color",
@@ -151,7 +158,7 @@ func _ready() -> void:
 	prompt.offset_top = -76
 	add_child(guide)
 	guide.hide()
-	hint.text = "NEW RUN    1 Durgan    2 Kael    3 Elyndra    /    Y\nSWAP   Q / L2     ·     AIM   RMB / R1     ·     ATTACK   LMB / Square"
+	hint.text = "NEW RUN    1 Durgan    2 Kael    3 Elyndra    4 Nyssara    /    Y\nSWAP   Q / L2     ·     AIM   RMB / R1     ·     ATTACK   LMB / Square"
 	hint.position = Vector2(22, 118)
 	hint.add_theme_font_size_override("font_size", 14)
 	hint.add_theme_constant_override("outline_size", 5)

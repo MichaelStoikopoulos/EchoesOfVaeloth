@@ -28,7 +28,7 @@ func run() -> void:
 	await physics_frame
 	await physics_frame
 	var dwarf = current_scene.party[1].hero
-	check(dwarf.secondary and not dwarf.model.shield.visible, "Q equips the warhammer once")
+	check(dwarf.secondary and not dwarf.model.shield.visible, "Q equips the battle axe once")
 	var pad := InputEventJoypadMotion.new()
 	pad.axis = JOY_AXIS_TRIGGER_LEFT
 	pad.axis_value = .8
@@ -83,7 +83,7 @@ func run() -> void:
 			id+" keeps health and Rage")
 		hud.refresh(room.party,1,room.enemies,room.camera)
 		var row = hud.rows[0]
-		check(row.get_node("Equipment").text.contains(["WARHAMMER","GREATSWORD","SWORD"][slot])
+		check(row.get_node("Equipment").text.contains(["BATTLE AXE","GREATSWORD","SWORD"][slot])
 			and not hud.guide.visible and absf(row.get_node("Rage").value - (hero.energy if slot else hero.rage)) < .01,
 			id+" HUD reflects the active set")
 		if slot:
@@ -122,11 +122,11 @@ func run() -> void:
 			target.stagger = 0
 			hero.tick(DT,DEFEND,[])
 			hero.receive_strike(target)
-			check(hero.hp == 90 and target.stagger > 0,"timed warhammer block parries")
+			check(hero.hp == 90 and target.stagger > 0,"timed battle axe block parries")
 			for i in 15:
 				hero.tick(DT,DEFEND,[])
 			hero.receive_strike(target)
-			check(hero.hp == 84,"sustained warhammer guard halves damage")
+			check(hero.hp == 84,"sustained battle axe guard halves damage")
 			hero.tick(DT,SWAP,[])
 		check(not hero.secondary and hero.power == original and hero.ranged == (slot > 0)
 			and not hero.model.alternate.visible,id+" restores first weapon set")

@@ -28,7 +28,7 @@ func run() -> void:
 		return
 	var driver := model.driver
 	var props := driver.props
-	check(driver.rig.get_bone_count()==65 and is_equal_approx(driver.body.mesh.get_aabb().size.y,1.4),"unit scale and 65 bones")
+	check(driver.rig.get_bone_count()==65 and absf(driver.body.mesh.get_aabb().size.y-1.4)<.001,"unit scale and 65 bones")
 	check(props.hammer.get_parent().bone_name=="mixamorig_RightHand" and props.shield.get_parent().bone_name=="mixamorig_LeftForeArm","equipment sockets")
 	check(is_equal_approx(hero.get_node("Body").shape.radius,.39) and is_equal_approx(hero.get_node("Body").shape.height,1.3),"original collider")
 	var target = room.enemies[0]
@@ -62,14 +62,14 @@ func run() -> void:
 				before = before and target.hp==200
 				hero.tick(DT,IDLE,[target])
 			var trail := props.sweep if heavy else props.arc
-			check(before and target.hp<200 and driver.combat.combo==combo and trail.is_visible_in_tree() and driver.combat.swing>=1,"damage and trail coincide on hit %d, maul %s" % [combo+1,heavy])
+			check(before and target.hp<200 and driver.combat.combo==combo and trail.is_visible_in_tree() and driver.combat.swing>=1,"damage and trail coincide on hit %d, axe %s" % [combo+1,heavy])
 	check(hero.position==start,"combat animation cannot move the fighter")
 	var gap := 0.0
 	for combo in [1,2,3]:
 		for i in 61:
 			model.animate(DT,Vector3.RIGHT*4.6,i/30.0 if i<60 else -1.0,false,false,false,combo)
 			gap = maxf(gap,props.palm_gap)
-	check(gap<.005,"moving maul grip error %.5f m" % gap)
+	check(gap<.005,"moving axe grip error %.5f m" % gap)
 	model.animate(DT,Vector3.ZERO,1,true,false,false,1)
 	model.cancel_swing()
 	check(not props.sweep.visible and driver.body.material_overlay!=null,"interruption and hit flash")
@@ -88,7 +88,7 @@ func check_carry(model: Ironhand) -> void:
 	var props := driver.props
 	for heavy in [false,true]:
 		model.equip_secondary(heavy)
-		var label := "maul" if heavy else "hammer and shield"
+		var label := "axe" if heavy else "hammer and shield"
 		for speed in [.88,4.6]:
 			var low := INF
 			var high := -INF

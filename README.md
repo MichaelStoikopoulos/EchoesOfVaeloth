@@ -1,22 +1,23 @@
 # Echoes of Vaeloth · v0.9.0
 
-Explore five connected areas of Greyhaven as one of three solo heroes. The game opens with Durgan. **Choosing a hero starts a fresh run.** Restart keeps your selection until you quit.
+Explore five connected areas of Greyhaven as one of four solo heroes. The game opens with Durgan. **Choosing a hero starts a fresh run.** Restart keeps your selection until you quit.
 
 ![The Cooper’s Cellar in Forward+](docs/screenshots/v0.9-cellar.png)
 
 | Key | Hero | Starting set | Alternate set | Defence |
 | --- | --- | --- | --- | --- |
-| 1 | Durgan Ironhand | Hammer + shield | Warhammer | Frontal block |
+| 1 | Durgan Ironhand | Hammer + shield | Battle axe | Frontal block |
 | 2 | Kael Thornwood | Longbow · 8 Stamina per arrow | Greatsword | Roll for 20 Stamina |
 | 3 | Elyndra Vael | Crystal staff · 10 Mana per bolt | One-handed sword | Blink for 15 Mana |
+| 4 | Nyssara | Paired daggers | Paired short swords | Shadow Step |
 
-[See the redesigned heroes](docs/screenshots/v0.9-heroes.png) · [Durgan and a sentinel](docs/screenshots/v0.9-sentinel.png)
+[Previous hero designs](docs/screenshots/v0.9-heroes.png) · [Durgan and a sentinel](docs/screenshots/v0.9-sentinel.png)
 
 Both images are staged in Godot. Co-op and AI companions are future work.
 
 ## Combat feedback
 
-Try a three-hit combo against a sentinel. Light hits tilt it away from contact. The third hit adds debris, a deeper impact, stagger on surviving targets and a short camera shake. Tap block just before contact for a sharper clash and a stronger controller pulse. Try blocking immediately after swinging with each hammer. Compare arrow splinters with the staff’s blue ring.
+Try a three-hit combo against a sentinel. Light hits tilt it away from contact. The third hit adds debris, a deeper impact, stagger on surviving targets and a short camera shake. Tap block just before contact for a sharper clash and a stronger controller pulse. Try blocking immediately after swinging with both Durgan sets. Compare arrow splinters with the staff’s blue ring.
 
 Select **Feedback** in `main.tscn` to adjust **Sound Level**, **Vibration** and **Shake Metres** independently. Zero disables each effect. Rumble requires a compatible controller and active gamepad input. [Sound sources and regeneration](art/audio/README.md)
 
@@ -29,12 +30,12 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | Move | WASD | Left stick |
 | Face | Aim at the torso for ranged shots or the floor for melee | Left stick |
 | Rotate camera left or right | Left / right arrows | Right stick left / right |
-| Choose hero and restart | 1 / 2 / 3 | Y / Triangle cycles |
+| Choose hero and restart | 1 / 2 / 3 / 4 | Y / Triangle cycles |
 | Swap weapon | Q | LT / L2 |
 | Attack / fire | Left click | X / Square |
 | Hold fire mode (bow or staff) | Right mouse button | RB / R1 |
 | Spell (reserved) | — | RT / R2 |
-| Block / roll / blink | Space | LB / L1 |
+| Block / roll / blink / Shadow Step | Space | LB / L1 |
 | Toggle close view | Z | Right stick click |
 | Interact at a marker | E | A / Cross |
 | Retry after death or start a fresh run while alive | R | Start |
@@ -72,9 +73,15 @@ Press **Q or LT / L2** to swap without restarting. Watch the upper-left HUD for 
 
 Try holding attack while walking with each melee weapon. All melee combos are free, even at zero Stamina or Mana. The third strike deals 130% damage and staggers surviving enemies.
 
-- Durgan trades his shield for a slower warhammer with more reach and 39 base damage. Holding guard lets half the damage through. A timed block still stops the entire hit and staggers the attacker.
+- Durgan trades his shield for a slower battle axe with more reach and 39 base damage. Holding guard lets half the damage through. A timed block still stops the entire hit and staggers the attacker.
 - Kael can roll with his greatsword drawn. Use its 29 damage swings while Stamina regenerates.
 - Elyndra’s quick sword deals 16 damage and restores 5 Mana per enemy struck. Blink remains available.
+
+## Nyssara
+
+Press **4** or cycle with Triangle / Y. Nyssara alternates hands and strikes with both blades on her finisher. Each swing deals damage once per target. The daggers attack faster and the short swords have more reach.
+
+Space or L1 / LB performs a directional Shadow Step. Move or aim toward a clear landing. Test crossing an enemy and stopping at a wall. The upper-left meter shows the 1.6 second cooldown. Automatic targeting behind an enemy and combo-point abilities are future work.
 
 ## Kael and Elyndra
 
@@ -93,9 +100,9 @@ Perfect-dodge bonuses and learned spells are outside this first pass.
 
 F5 starts with the 1.40 m skinned Durgan. Press **Z** or click the right stick for a closer view. Movement follows the camera. On a controller, turn the camera with the right stick and face with the left. With a keyboard, use WASD and aim with the mouse. Use left click or Square / X to attack, Space or L1 / LB to guard and Q or L2 / LT to switch weapons.
 
-For the original rigid character, enable **Classic Durgan** on Greyhaven in the Inspector or run `godot --path . -- --classic-durgan`. The original also loads if the new model is unavailable. The HUD still uses the original portrait.
+For the original rigid character, enable **Classic Durgan** on Greyhaven in the Inspector or run `godot --path . -- --classic-durgan`. The original also loads if the new model is unavailable. The classic model still carries its original warhammer.
 
-The project owner provided `art/preview/Durgan_BeardFix.glb`, a Tripo-derived model, and confirmed commercial use and redistribution rights. The runtime rig in `art/ironhand/` uses the existing hammer, shield and warhammer. The fighter still controls movement, collision and hit timing.
+Durgan V2 and the three other heroes use the runtime skeleton controller in `art/ironhand/`. The fighter still controls movement, collision and hit timing. See [model sources and animation notes](docs/ART-DIRECTION.md#playable-heroes).
 
 1. Equip the hammer and shield and close to within two metres. Tap to swing once or hold to chain hits for 24, 24 and 31 damage. The third strike pushes survivors away and interrupts their attacks. Move with them to land the next blow.
 2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. Blocking with either weapon set plants your feet immediately. Turn with the left stick or mouse while holding guard. Your back stays vulnerable. A committed swing must reach contact before you can block.
@@ -119,6 +126,7 @@ godot --headless --fixed-fps 60 --script tests/durgan.gd
 godot --headless --fixed-fps 60 --script tests/ironhand.gd
 godot --headless --fixed-fps 60 --script tests/orbit.gd
 godot --headless --fixed-fps 60 --script tests/heroes.gd
+godot --headless --fixed-fps 60 --script tests/roster.gd
 godot --headless --fixed-fps 60 --script tests/ranged.gd
 godot --headless --fixed-fps 60 --script tests/weapons.gd
 godot --headless --fixed-fps 60 --script tests/dungeon.gd
@@ -126,6 +134,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 15 feedback checks, 9 classic model checks, 26 skinned model checks, 33 camera and control checks, 19 hero checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 9 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 15 feedback checks, 9 classic model checks, 26 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 10 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

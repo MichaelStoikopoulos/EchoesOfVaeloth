@@ -1,7 +1,8 @@
 extends Node3D
 
 var gait := preload("gait.gd").new()
-var props := preload("props.gd").new()
+const Props = preload("props.gd")
+var props: Props
 var combat := preload("combat_pose.gd").new()
 var rig: Skeleton3D
 var body: MeshInstance3D
@@ -9,11 +10,13 @@ var matte: StandardMaterial3D
 
 func bind(skeleton: Skeleton3D) -> void:
 	rig = skeleton
-	body = rig.get_node("Durgan")
+	body = rig.find_children("*","MeshInstance3D",false,false)[0]
 	body.layers = 2
 	matte = body.get_active_material(0).duplicate()
 	matte.metallic_specular = .20
 	body.material_override = matte
+	if not props:
+		props = Props.new()
 	props.setup(rig)
 
 func bone(label: String) -> int:

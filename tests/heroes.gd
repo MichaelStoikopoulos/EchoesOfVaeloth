@@ -106,5 +106,8 @@ func run() -> void:
 	pad.button_index = JOY_BUTTON_Y
 	current_scene.get_node("LocalInput")._input(pad)
 	await scene_changed
+	check(current_scene.party[1].hero_name == "Nyssara", "gamepad selects Nyssara")
+	current_scene.get_node("LocalInput")._input(pad)
+	await scene_changed
 	check(current_scene.party[1].hero_name == "Durgan", "gamepad cycles back to Durgan")
 	quit(1 if failures else 0)

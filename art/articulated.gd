@@ -44,7 +44,7 @@ func step_leg(thigh: Node3D, sign_x: float, spread := .168, stride_length := .14
 	boot.basis = (hips.basis * thigh.basis * shin.basis).inverse()
 
 const Secondary = preload("secondary.gd")
-var alternate: Secondary
+var alternate: Node3D
 var primary_parts: Array[Node3D]
 var single_hand := false
 var rest_pose := {}

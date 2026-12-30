@@ -6,7 +6,7 @@ var handle: MeshInstance3D
 var rig: Skeleton3D
 var hammer: Node3D
 var shield: Node3D
-var maul := preload("../secondary.gd").new(true,false)
+var maul: Node3D
 var arc := MeshInstance3D.new()
 var sweep := MeshInstance3D.new()
 var palm_gap := 0.0
@@ -19,6 +19,7 @@ func socket(label: String) -> BoneAttachment3D:
 
 func setup(skeleton: Skeleton3D) -> void:
 	rig = skeleton
+	maul = preload("../secondary.gd").new(true,false)
 	var donor := preload("../durgan.glb").instantiate()
 	hammer = donor.find_child("Hammer",true,false).duplicate()
 	shield = donor.find_child("Shield",true,false).duplicate()

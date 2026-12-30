@@ -8,7 +8,8 @@ const Rules = preload("combat_rules.gd")
 const Figure = preload("../art/figure.gd")
 const Ironhand = preload("../art/ironhand/model.gd")
 const Durgan = preload("../art/durgan.gd")
-const Ranged = preload("../art/ranged.gd")
+var rogue := false
+var shadow_recovery := 0.0
 const Articulated = preload("../art/articulated.gd")
 var classic_durgan := false
 var uses_energy := false
@@ -77,13 +78,14 @@ func setup(foe: bool, health: int, pace: float, damage: int, distance: float, in
 		collision_mask = 3
 	else:
 		collision_mask = 3
+	rogue = hero_name == "Nyssara"
 	mage = hero_name == "Elyndra"
 	uses_energy = not foe and (mage or hero_name == "Kael")
 	ranged = uses_energy
 	primary = {"power": power, "reach": reach, "period": period, "windup": windup}
-	if ranged:
-		energy = rules.pool_size
-		model = Ranged.new(mage)
+	if ranged or rogue:
+		energy = rules.pool_size if ranged else 0.0
+		model = Ironhand.create(hero_name)
 	elif foe:
 		model = Figure.new()
 	elif classic_durgan or "--classic-durgan" in OS.get_cmdline_user_args():
@@ -113,6 +115,11 @@ func swap_weapon() -> void:
 		reach = primary.reach
 		period = primary.period
 		windup = primary.windup
+	elif rogue:
+		power = rules.blades_damage
+		reach = rules.blades_reach
+		period = rules.blades_interval
+		windup = rules.blades_windup
 	elif mage:
 		power = rules.sword_damage
 		reach = rules.sword_reach
@@ -177,15 +184,18 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		rotation.y = rotate_toward(rotation.y, strike_yaw if fire_mode else atan2(-aim.x,-aim.y), step)
 
 	var pressed: bool = command.get("block", false)
-	if uses_energy:
-		recover_energy(dt)
+	if uses_energy or rogue:
+		if rogue:
+			shadow_recovery = maxf(0,shadow_recovery-dt)
+		else:
+			recover_energy(dt)
 		if pressed and not defending and not pending and evade_left <= 0:
 			start_evade(command.move, aim)
 		defending = pressed
 		if evade_left > 0:
 			evade(dt)
 			return
-	var guard: bool = pressed and not uses_energy and not pending and stagger <= 0
+	var guard: bool = pressed and not uses_energy and not rogue and not pending and stagger <= 0
 	guard_time = guard_time + dt if guard and blocking else 0.0
 	blocking = guard
 	var ranged_blocked := ranged and (not can_shoot() or (command.has("fire_mode") and not fire_mode))
@@ -249,6 +259,8 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		else:
 			strike(targets)
 	var progress := elapsed / swing_delay if swing_delay > 0 else -1.0
+	if model is Ironhand:
+		model.aiming = fire_mode or (ranged and pending)
 	model.animate(dt, basis.inverse() * get_real_velocity(), progress if progress < 2 and stagger <= 0 else -1.0,
 		hurt > 0, blocking, stagger > 0, combo)
 
@@ -265,14 +277,18 @@ func recover_energy(dt: float) -> void:
 
 func start_evade(move: Vector2, aim: Vector2) -> void:
 	var cost := rules.blink_cost if mage else rules.roll_cost
+	if rogue:
+		if shadow_recovery > 0:
+			return
+		cost = 0.0
 	if energy < cost:
 		return
 	var heading := move if move else aim
 	evade_direction = Vector3(heading.x,0,heading.y).normalized() if heading else -basis.z
-	if mage:
+	if mage or rogue:
 		# Sweep the cylinder against walls only. Shorten the path until the
 		# destination also clears enemies, without crossing a closed gate.
-		var path := evade_direction * rules.blink_distance
+		var path := evade_direction * (rules.shadow_distance if rogue else rules.blink_distance)
 		var query := PhysicsShapeQueryParameters3D.new()
 		query.shape = $Body.shape
 		query.transform = $Body.global_transform
@@ -294,9 +310,12 @@ func start_evade(move: Vector2, aim: Vector2) -> void:
 			path = path.move_toward(Vector3.ZERO, .15)
 		if path.length() <= .1:
 			return
-		impact.emit(position + Vector3.UP*.5, "", Color("78dcff"), false, &"blink", self)
+		if rogue:
+			shadow_recovery = rules.shadow_cooldown
+		var tint := Color("bd4382") if rogue else Color("78dcff")
+		impact.emit(position + Vector3.UP*.5, "", tint, false, &"shadow" if rogue else &"blink", self)
 		position += path
-		impact.emit(position + Vector3.UP*.5, "", Color("78dcff"), false, &"blink", self)
+		impact.emit(position + Vector3.UP*.5, "", tint, false, &"shadow" if rogue else &"blink", self)
 		evade_left = .16
 	else:
 		evade_left = rules.roll_time
@@ -306,18 +325,18 @@ func start_evade(move: Vector2, aim: Vector2) -> void:
 	swing_delay = 0
 
 func evade(dt: float) -> void:
-	var duration := .16 if mage else rules.roll_time
+	var duration := .16 if mage or rogue else rules.roll_time
 	evade_left = maxf(0, evade_left - dt)
-	velocity = Vector3.ZERO if mage else evade_direction * rules.roll_distance / duration
+	velocity = Vector3.ZERO if mage or rogue else evade_direction * rules.roll_distance / duration
 	move_and_slide()
 	velocity = Vector3.ZERO
 	model.animate(dt,Vector3.ZERO,-1,false,false,false,0)
-	(model as Ranged).evade(1 - evade_left/duration, basis.inverse()*evade_direction)
+	model.evade(1 - evade_left/duration, basis.inverse()*evade_direction)
 
 func reward_strike(heavy: bool, killed: bool, projectile: bool) -> void:
 	if mage:
 		energy = minf(rules.pool_size, energy + (rules.mana_per_hit if projectile or ranged else rules.mana_per_sword_hit))
-	elif not uses_energy:
+	elif not uses_energy and not rogue:
 		earn((rules.heavy_reward if heavy else 0) + (rules.kill_reward if killed else 0))
 
 func earn(amount: float) -> void:
@@ -375,7 +394,7 @@ func take_hit(amount: int) -> void:
 		return
 	hp = maxi(0, hp - amount)
 	hurt = .13
-	if not hostile and not uses_energy:
+	if not hostile and not uses_energy and not rogue:
 		earn(rules.hurt_reward)
 	if hp == 0:
 		pending = false

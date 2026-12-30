@@ -2,6 +2,28 @@
 
 Use the [visual studies](concepts/README.md) for the target look and the [v0.9 frame](screenshots/v0.9-cellar.png) for the current prototype. Keep the 45° diagonal camera and 37° combat pitch in mind when judging silhouettes.
 
+## Playable heroes
+
+The project owner supplied four rigged characters and starter weapons in commits `1f44638` and `0940a6d`. The original files live in `art/preview/characters/` and `art/preview/weapons/`. Godot imports the embedded textures directly. The portraits in `art/portraits/` are Godot renders of those same characters. The new package includes no separate license statement. Confirm commercial and redistribution terms before distributing a build. The earlier Tripo confirmation covers `Durgan_BeardFix.glb`.
+
+| Hero | Mesh | Rest height | Equipment |
+| --- | --- | --- | --- |
+| Durgan | DurganV2 | 1.40 m | Hammer and shield, battle axe |
+| Kael | Human | 1.85 m | Longbow, greatsword |
+| Elyndra | Elf | 1.78 m | Staff, blue longsword |
+| Nyssara | DarkElf | 1.72 m | Two red daggers, two red short swords |
+
+Each character uses a 65-bone skeleton. Keep the Mixamo names and local +Z forward direction. The code poses the bones at runtime. There are no embedded animation clips. Follow the [starter weapon notes](../art/preview/weapons/README.txt) for grip axes and pivots. The playable bow uses the unstrung mesh with a procedural string. The rigid longbow is reserved for display. Check both palms on two-handed weapons and look at the blade tips during finishers.
+
+To regenerate the four 320 × 320 portraits, run the following from the project root with a graphical display after import. This overwrites the PNGs in `art/portraits/`.
+
+```sh
+godot --rendering-method gl_compatibility --fixed-fps 60 --script art/source/portraits.gd
+godot --headless --import
+```
+
+The Blender instructions below cover the earlier rigid models.
+
 ## Greyhaven
 
 Wet slate, tarnished brass, reflected jade water and warm lanterns mark the route through the sluice. Use the broken ring motif on mechanisms and equipment. Leave clear stone around the fighting area. Show corruption sparingly in black crystal deposits.
@@ -12,14 +34,13 @@ Wet slate, tarnished brass, reflected jade water and warm lanterns mark the rout
 
 The combat rooms share a stone arcade and a broken brass inlay. The Cellar uses red standards and cooper’s casks, the Gallery has moving machinery, the Store has stacked cargo, and the Aqueduct has a ring of candles. Keep the floor markings dimmer than a sentinel’s attack warning.
 
-The hero and sentinel close-ups are staged in-engine. The game remains solo. The current character faces, folded cloth and individual locks are generated meshes with rigid joints. Garments can intersect limbs in motion. Rebuild all models and portraits from the project root using Blender 4.3.2 and Godot 4.8. The portrait step requires a graphical display and overwrites the three portrait PNGs.
+The hero and sentinel close-ups are staged in-engine. The game remains solo. The original character faces, folded cloth and individual locks are generated meshes with rigid joints. Garments can intersect limbs in motion. Rebuild the original rigid models from the project root using Blender 4.3.2 and Godot 4.8.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 --python art/source/durgan.py
 blender -b --factory-startup --python-exit-code 1 --python art/source/companions.py
 blender -b --factory-startup --python-exit-code 1 --python art/source/sentinel.py
 godot --headless --import
-godot --fixed-fps 60 --script art/source/portraits.gd
 godot --headless --import
 ```
 

@@ -43,7 +43,7 @@ extends Resource
 @export var mana_rate := 2.0
 @export var mana_per_hit := 1.0
 
-@export_group("Warhammer")
+@export_group("Battle axe")
 @export var maul_damage := 39
 @export var maul_reach := 2.25
 @export var maul_interval := .78
@@ -60,3 +60,11 @@ extends Resource
 @export var sword_interval := .4
 @export var sword_windup := .12
 @export var mana_per_sword_hit := 5.0
+
+@export_group("Nyssara")
+@export var blades_damage := 20
+@export var blades_reach := 1.62
+@export var blades_interval := .42
+@export var blades_windup := .14
+@export var shadow_distance := 2.8
+@export_range(.1,10) var shadow_cooldown := 1.6

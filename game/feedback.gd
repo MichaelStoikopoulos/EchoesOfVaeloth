@@ -42,7 +42,7 @@ func play(cue: StringName, point: Vector3, pitch := 1.0) -> void:
 	voice.play()
 
 func contact(kind: StringName, point: Vector3, source: Node) -> void:
-	if kind == &"blink":
+	if kind in [&"blink",&"shadow"]:
 		return
 	var heavy := kind in [&"heavy", &"parry"]
 	if heavy:

@@ -7,6 +7,8 @@ func play(caption: String, tint: Color, strong: bool, numbers: bool, kind: Strin
 			ripple()
 		&"clash", &"parry":
 			burst(Color("b4efff"), 25 if strong else 14, .28, 6, Vector3(.024,.19,.024), 9)
+		&"shadow":
+			burst(tint,18,.3,4,Vector3(.04,.16,.04),3)
 		&"arrow":
 			burst(Color("dda86b"), 9, .29, 3.6, Vector3(.03,.11,.03), 12)
 		_:
