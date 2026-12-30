@@ -239,7 +239,8 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		velocity = velocity.move_toward(desired, rate * dt)
 	move_and_slide()
 
-	if stagger <= 0 and not get_real_velocity().is_zero_approx():
+	var synced_steps: bool = model is Ironhand and model.stride_style != null
+	if not synced_steps and stagger <= 0 and not get_real_velocity().is_zero_approx():
 		step_distance += get_position_delta().length()
 		var stride := .93 if not hostile else .79
 		if step_distance >= stride:
@@ -263,6 +264,8 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		model.aiming = fire_mode or (ranged and pending)
 	model.animate(dt, basis.inverse() * get_real_velocity(), progress if progress < 2 and stagger <= 0 else -1.0,
 		hurt > 0, blocking, stagger > 0, combo)
+	if synced_steps and model.stride_style.landed:
+		sound.emit(&"step",global_position,1.18 if rogue else 1.12)
 
 func strike(targets: Array) -> void:
 	for target in targets:

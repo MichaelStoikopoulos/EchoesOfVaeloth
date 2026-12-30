@@ -67,6 +67,10 @@ This optional launcher automatically runs code from **anyone who can push to mai
 
 The watcher pauses on a different branch, local commits, tracked changes or untracked files. Resolve these yourself or use a separate clean clone. It never stashes, resets or force-pulls. If fetch fails, make sure Git for Windows can run `git fetch origin` in the checkout. Private repositories may need Git Credential Manager sign-in separately from GitHub Desktop. F5 works independently of the launcher.
 
+## Movement playtest
+
+Compare all four heroes moving forward at full speed, then use a light stick tilt to walk. Durgan keeps his broad, heavy stride. Kael pumps his free arm and carries the bow outside his knee. Elyndra keeps her head high and staff steady. Nyssara takes quick, low steps with her blades near her hips. Rotate the camera to check the silhouette and try strafing and backing up with both weapon sets.
+
 ## Weapon playtest
 
 Press **Q or LT / L2** to swap without restarting. Watch the upper-left HUD for the equipped weapon. Swapping resets the combo and preserves health, resources and remaining cooldown. During a committed attack or evade, the swap waits for contact, release or the end of the evade. Press swap again to cancel a queued change.
@@ -127,6 +131,7 @@ godot --headless --fixed-fps 60 --script tests/ironhand.gd
 godot --headless --fixed-fps 60 --script tests/orbit.gd
 godot --headless --fixed-fps 60 --script tests/heroes.gd
 godot --headless --fixed-fps 60 --script tests/roster.gd
+godot --headless --fixed-fps 60 --script tests/stride.gd
 godot --headless --fixed-fps 60 --script tests/ranged.gd
 godot --headless --fixed-fps 60 --script tests/weapons.gd
 godot --headless --fixed-fps 60 --script tests/dungeon.gd
@@ -134,6 +139,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 15 feedback checks, 9 classic model checks, 26 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 10 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 15 feedback checks, 9 classic model checks, 26 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 22 stride checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 10 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

@@ -20,7 +20,7 @@ func sample(time: float, blocking: bool, secondary: bool, weight := -1.0) -> voi
 	if hero == "Durgan":
 		return
 	var rogue := hero == "Nyssara"
-	hips = Vector3(0,-.074 if rogue else -.034,0)
+	hips = Vector3(0,-.065 if rogue else (-.016 if hero=="Elyndra" else -.027),0)
 	torso = Basis(Vector3.RIGHT,.16 if rogue else .035)
 	if not secondary and not rogue:
 		if hero == "Kael":
@@ -126,9 +126,31 @@ func carry(beat: float, weight: float, forward: float, run: float) -> void:
 	if hero == "Durgan":
 		super.carry(beat,weight,forward,run)
 		return
-	var sway := cos(beat-.31)*weight*(1-aiming)
-	var pump := -sin(beat-.31)*weight*forward*(1-aiming)
-	center += Vector3(.021*sway,.028*sway,.077*pump)
-	guard_hand += Vector3(.021*sway,-.028*sway,-.077*pump)
-	haft = Basis(Vector3.RIGHT,.16*pump)*haft
-	shield = Basis(Vector3.RIGHT,-.16*pump)*shield
+	var amount := weight*(1-aiming)*(1-dodge)
+	var swing_arm := -sin(beat-.24)*amount*forward
+	var rise := cos(beat-.3)*amount
+	match hero:
+		"Kael":
+			if heavy:
+				# Keep both hands on the hilt while the blade follows the chest.
+				center += Vector3(.046*swing_arm,.032*rise,.03*swing_arm)
+				haft = Basis(Vector3.UP,.23*swing_arm)*haft
+			else:
+				# The free hand runs opposite the left leg. The bow stays outside the knee.
+				center += Vector3(.043*swing_arm,.105*run*amount+.14*swing_arm,.25*swing_arm-.09*amount)
+				guard_hand += Vector3(.064*amount,-.055*amount-.06*swing_arm,-.153*swing_arm)
+				haft = Basis(Vector3.RIGHT,-.58*swing_arm)*haft
+				shield = Basis(Vector3.RIGHT,.28*swing_arm+.18*amount)*Basis(Vector3.BACK,.81*amount)*shield
+		"Elyndra":
+			# The staff stays upright while the free wrist floats behind the stride.
+			center += Vector3(-.025*amount,.07*amount+.013*rise,.054*swing_arm)
+			haft = Basis(Vector3.RIGHT,-.085*amount+.058*swing_arm)*haft
+			guard_hand += Vector3(.035*amount,.038*rise,-.151*swing_arm-.1*amount)
+			shield = Basis(Vector3.RIGHT,.23*swing_arm-.28*amount)*shield
+		"Nyssara":
+			# Skim the blades past the hips on alternating sides of the body.
+			center += Vector3(-.04*amount,.089*swing_arm,-.13*amount+.216*swing_arm)
+			guard_hand += Vector3(.055*amount,-.09*swing_arm-.07*amount,-.16*amount-.216*swing_arm)
+			var rake := lerpf(.18,.47,run)*amount
+			haft = Basis(Vector3.RIGHT,rake-.16*swing_arm)*haft
+			shield = Basis(Vector3.RIGHT,rake+.16*swing_arm)*shield
