@@ -23,8 +23,6 @@ window/stretch/mode="canvas_items"
 
 [rendering]
 
-renderer/rendering_method="forward_plus"
-rendering_device/fallback_to_opengl3=true
 renderer/rendering_method.mobile="gl_compatibility"
 anti_aliasing/quality/msaa_3d=2
 environment/defaults/default_clear_color=Color(0.026, 0.033, 0.055, 1)
