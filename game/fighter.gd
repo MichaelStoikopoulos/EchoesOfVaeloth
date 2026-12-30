@@ -265,7 +265,7 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 	model.animate(dt, basis.inverse() * get_real_velocity(), progress if progress < 2 and stagger <= 0 else -1.0,
 		hurt > 0, blocking, stagger > 0, combo)
 	if synced_steps and model.stride_style.landed:
-		sound.emit(&"step",global_position,1.18 if rogue else 1.12)
+		sound.emit(&"step",global_position,1.18 if rogue else (1.12 if uses_energy else .9))
 
 func strike(targets: Array) -> void:
 	for target in targets:

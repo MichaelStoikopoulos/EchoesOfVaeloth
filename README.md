@@ -69,7 +69,7 @@ The watcher pauses on a different branch, local commits, tracked changes or untr
 
 ## Movement playtest
 
-Compare all four heroes moving forward at full speed, then use a light stick tilt to walk. Durgan keeps his broad, heavy stride. Kael pumps his free arm and carries the bow outside his knee. Elyndra keeps her head high and staff steady. Nyssara takes quick, low steps with her blades near her hips. Rotate the camera to check the silhouette and try strafing and backing up with both weapon sets.
+Compare all four heroes moving forward at full speed, then use a light stick tilt to walk. Durgan plants his boots wide and shifts his weight under the hammer and shield. Kael pumps his free arm and carries the bow outside his knee. Elyndra keeps her head high and staff steady. Nyssara takes quick, low steps with her blades near her hips. Rotate the camera to check the silhouette and try strafing and backing up with both weapon sets.
 
 ## Weapon playtest
 
@@ -106,7 +106,7 @@ F5 starts with the 1.40 m skinned Durgan. Press **Z** or click the right stick f
 
 For the original rigid character, enable **Classic Durgan** on Greyhaven in the Inspector or run `godot --path . -- --classic-durgan`. The original also loads if the new model is unavailable. The classic model still carries its original warhammer.
 
-Durgan V2 and the three other heroes use the runtime skeleton controller in `art/ironhand/`. The fighter still controls movement, collision and hit timing. See [model sources and animation notes](docs/ART-DIRECTION.md#playable-heroes).
+Durgan V2 and the three other heroes use Blender actions baked into `art/motion/`. Godot plays the checked-in clips without a Blender installation. The fighter still controls movement, collision and hit timing. See [model sources and animation notes](docs/ART-DIRECTION.md#playable-heroes).
 
 1. Equip the hammer and shield and close to within two metres. Tap to swing once or hold to chain hits for 24, 24 and 31 damage. The third strike pushes survivors away and interrupts their attacks. Move with them to land the next blow.
 2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. Blocking with either weapon set plants your feet immediately. Turn with the left stick or mouse while holding guard. Your back stays vulnerable. A committed swing must reach contact before you can block.
@@ -132,6 +132,7 @@ godot --headless --fixed-fps 60 --script tests/orbit.gd
 godot --headless --fixed-fps 60 --script tests/heroes.gd
 godot --headless --fixed-fps 60 --script tests/roster.gd
 godot --headless --fixed-fps 60 --script tests/stride.gd
+godot --headless --fixed-fps 60 --script tests/wrists.gd
 godot --headless --fixed-fps 60 --script tests/ranged.gd
 godot --headless --fixed-fps 60 --script tests/weapons.gd
 godot --headless --fixed-fps 60 --script tests/dungeon.gd
@@ -139,6 +140,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 15 feedback checks, 9 classic model checks, 26 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 22 stride checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 10 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 15 feedback checks, 9 classic model checks, 26 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 10 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

@@ -13,7 +13,22 @@ The project owner supplied four rigged characters and starter weapons in commits
 | Elyndra | Elf | 1.78 m | Staff, blue longsword |
 | Nyssara | DarkElf | 1.72 m | Two red daggers, two red short swords |
 
-Each character uses a 65-bone skeleton. Keep the Mixamo names and local +Z forward direction. The code poses the bones at runtime. There are no embedded animation clips. Follow the [starter weapon notes](../art/preview/weapons/README.txt) for grip axes and pivots. The playable bow uses the unstrung mesh with a procedural string. The rigid longbow is reserved for display. Check both palms on two-handed weapons and look at the blade tips during finishers.
+Each character uses a 65-bone skeleton. Keep the Mixamo names and local +Z forward direction. The original GLBs stay unchanged. Godot samples separate animation libraries, then applies joint constraints to the live skeletons. Follow the [starter weapon notes](../art/preview/weapons/README.txt) for grip axes and pivots. The playable bow uses the unstrung mesh with a procedural string. The rigid longbow is reserved for display. Check both palms on two-handed weapons and look at the blade tips during finishers.
+
+The 68 actions in `art/source/HeroActions.blend` are original project work generated with Blender 4.3.2 and `art/source/actions.py`. They include static poses and shared foot curves. No third-party clips or motion capture are required. The file contains four control armatures. To inspect a hero, select its armature, hide the others and choose an action in the Action Editor. Check the skinned result in Godot.
+
+- MainGrip and OffGrip drive weapon position and rotation. Two-handed sets use MainGrip as the midpoint and the weapon marker for spacing.
+- RightPalm and LeftPalm store hand orientation and elbow pole direction. Root holds the hip offset and torso turn. The Step actions use WalkBoot and RunBoot for foot recovery.
+- Walk and Run loop from frame 0 to 32. Attack clips span frames 0 to 64 with contact at 32. The fighter sets playback speed and damage timing. Keep keys on even frames for the two-frame bake interval.
+- Godot handles foot planting, weight transfer, joint reach, finger curls and grip corrections. Check both sides in motion and run the stride, wrist, roster and Ironhand tests after editing.
+
+Save the Blender file and rebake the four libraries from the repository root with this command.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 --python art/source/actions.py -- --export
+```
+
+Omitting `-- --export` rebuilds the rigs and actions from the Python keys and character measurements. **This overwrites the Blender file and any manual edits.** Commit the source and matching libraries together.
 
 To regenerate the four 320 × 320 portraits, run the following from the project root with a graphical display after import. This overwrites the PNGs in `art/portraits/`.
 

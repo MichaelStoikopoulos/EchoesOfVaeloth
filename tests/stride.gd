@@ -19,16 +19,12 @@ func run() -> void:
 	var rates := []
 	var heights := []
 	var leans := []
-	for id in ["Durgan","Kael","Elyndra","Nyssara"]:
+	for id in ["Kael","Elyndra","Nyssara","Durgan"]:
 		var hero := Fighter.new()
 		hero.setup(false,80,5,20,1.5,.4,.14,Rules.new(),id)
 		root.add_child(hero)
 		var model = hero.model
-		if id == "Durgan":
-			check(model.stride_style == null,"Durgan keeps the original gait")
-			hero.free()
-			continue
-		var speed: float = {"Kael":5.3,"Elyndra":4.7,"Nyssara":5.6}[id]
+		var speed: float = {"Durgan":4.6,"Kael":5.3,"Elyndra":4.7,"Nyssara":5.6}[id]
 		var steps = model.stride_style
 		var gear = model.equipment
 		var min_height := INF
@@ -67,10 +63,11 @@ func run() -> void:
 		rates.append(steps.cadence)
 		heights.append(max_height-min_height)
 		leans.append(lean)
-		check(spacing < .20 and spacing > .1,id+" runs on narrow tracks")
+		var dwarf: bool = id=="Durgan"
+		check(spacing > .23 and spacing < .31 if dwarf else spacing < .20 and spacing > .1,id+" stance width")
 		check(slip < .006,id+" planted foot drift %.4f m" % slip)
-		check(reach > .34 and absf(contacts-4*steps.cadence)<1,id+" heel lift and landing cadence")
-		check(max_pump-min_pump>.28,id+" alternating arm drive")
+		check(reach > (.26 if dwarf else .34) and absf(contacts-4*steps.cadence)<1,id+" heel lift and landing cadence")
+		check(max_pump-min_pump>(.16 if dwarf else .28),id+" alternating arm drive")
 		hero.swap_weapon()
 		var gap := 0.0
 		var clearance := INF

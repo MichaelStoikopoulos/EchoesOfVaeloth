@@ -19,7 +19,7 @@ On a post-shrine death, retry passes the route and weapon selection through Scen
 
 The optional `swap` command is a single press. Each fighter queues its own change through windup or evasion. Switching clears the combo and updates the weapon stats while the original recovery timer keeps ticking. `uses_energy` identifies Kael and Elyndra in either set. `ranged` describes only their current attack. Shots store damage at release so a later swap cannot alter a bolt’s damage or Mana return.
 
-`art/ironhand/model.gd` drives all four playable skeletons. `hero_pose.gd` supplies grip, torso and stance targets from the attack clock. The model adjusts a shared grip to fit the reach of both arms before solving elbows and fingers. `equipment.gd` mounts the selected character’s two sets once, using the supplied off-hand markers. The classic fallback uses `art/secondary.gd`.
+`art/ironhand/model.gd` drives all four playable skeletons. `hero_pose.gd` blends the Blender control clips in `art/motion/` using the step cycle and attack clock. `stride.gd` samples the boot curves during recovery and holds each planted foot against world movement. The model adjusts a shared grip to fit the reach of both arms before solving elbows and fingers. `equipment.gd` mounts the selected character’s two sets once, using the supplied off-hand markers. The classic fallback uses `art/secondary.gd`.
 
 Nyssara uses the same contact timing as other melee heroes. Her paired blades count as one attack per swing. The directional Shadow Step shares the blink collision sweep and uses its own recovery timer.
 

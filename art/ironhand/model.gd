@@ -18,7 +18,6 @@ var shield: Node3D
 var guard_weight := 0.0
 var carry_weight := 0.0
 var heavy := false
-var equip_left := 0.0
 var flinch := 0.0
 
 # Load on demand so the original character can still launch without the GLB.
@@ -44,10 +43,9 @@ func build() -> void:
 	add_child(driver)
 	driver.rotation.y = PI
 	driver.add_child(rig)
-	if hero != "Durgan":
-		stride_style = Stride.new(hero)
-		driver.gait = stride_style
-	stance.hero = hero
+	stance.bind(hero)
+	stride_style = Stride.new(hero,stance.library.get_animation(HeroPose.SETS[hero][0]+"Step"))
+	driver.gait = stride_style
 	equipment.hero = hero
 	driver.props = equipment
 	driver.combat = stance
@@ -75,7 +73,7 @@ func cancel_swing() -> void:
 func equip_secondary(enabled: bool) -> void:
 	cancel_swing()
 	heavy = enabled
-	equip_left = .22
+	stance.equip_left = .22
 	stance.aiming = 0
 	guard_weight = 0
 	animate(0,Vector3.ZERO,-1,false,false,false,0)
@@ -92,6 +90,7 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	guard_weight = move_toward(guard_weight,float(guard and not attacking),dt*10)
 	if attacking:
 		guard_weight = minf(guard_weight,1.0-smoothstep(0,.55,swing))
+	var previous_palms := pose.palms.duplicate() if guard else []
 	var previous_haft := pose.haft
 	var previous_center := pose.center
 	var previous_shield := pose.shield
@@ -99,19 +98,14 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	var previous_torso := pose.torso
 	var previous_hips := pose.hips
 	var interrupting := guard and pose.swing > 0
-	# Fighter owns the clock, including interrupted attacks and the longer finisher.
-	var progress := 2.0*maxi(0,combo-1)+swing if attacking else 0.0
-	pose.sample(progress,guard_weight>0 and not attacking,heavy,guard_weight)
-	equip_left = 0 if attacking or guard or aiming else maxf(0,equip_left-dt)
-	if equip_left > 0:
-		pose.change_set(equip_left/.22)
 	var speed := Vector2(motion.x,motion.z).length() if not stunned else 0.0
 	if speed > .01:
 		direction = Vector3(-motion.x,0,-motion.z).normalized()
+	stance.equip_left = 0 if attacking or guard or aiming else maxf(0,stance.equip_left-dt)
 	steps.travel(speed,dt)
+	var phase := fposmod(steps.cycle-.5*steps.stance+.25+(.5 if direction.z<0 else 0.0),1.0)
+	pose.playback(heavy,swing if attacking else -1.0,combo,guard_weight,phase,steps.weight*smoothstep(0,.55,absf(direction.z)),steps.run)
 	var bounce := steps.pelvis(clock)
-	if not stride_style:
-		bounce.y *= .65
 	var offset := pose.hips + bounce
 	# Ease the carry out of committed strikes, preserving the contact pose.
 	carry_weight = move_toward(carry_weight, steps.weight, dt*9)
@@ -122,20 +116,17 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	var load_side := cos(beat)*carry
 	var stride := -sin(beat)*carry
 	var forward := direction.z
-	var lean := .2 if stunned else .075*steps.run-.11*flinch
-	var twist := (.12 if heavy else .17)*stride*forward
-	var roll := -(.09 if heavy else .12)*load_side*(1.0-.25*steps.run)
-	if stride_style:
-		var style := stride_style
-		lean = style.pitch*steps.run*forward*carry-.11*flinch
-		twist = style.twist*stride*forward
-		roll = -style.roll*load_side-.1*direction.x*steps.run*carry
+	var lean := stride_style.pitch*steps.run*forward*carry-.11*flinch
+	var twist := stride_style.twist*stride*forward
+	var roll := -stride_style.roll*load_side-.1*direction.x*steps.run*carry
 	pose.center += offset-pose.hips
 	pose.guard_hand += offset-pose.hips
-	pose.carry(beat,carry,forward,steps.run)
+
 	# Blend shared grip targets before IK so both palms stay on the same shaft.
 	if interrupting or (guard and guard_weight < 1):
 		var blend := minf(1, dt*19)
+		for i in 2:
+			pose.palms[i] = previous_palms[i].slerp(pose.palms[i],blend)
 		pose.haft = previous_haft.slerp(pose.haft, blend)
 		pose.center = previous_center.lerp(pose.center, blend)
 		pose.shield = previous_shield.slerp(pose.shield, blend)
@@ -147,9 +138,8 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 	skeleton.reset_bone_poses()
 	var pelvis := driver.bone("Hips")
 	skeleton.set_bone_pose_position(pelvis,skeleton.get_bone_rest(pelvis).origin+offset)
-	if stride_style:
-		# Rotate the pelvis toward the advancing leg, opposite the shoulders.
-		skeleton.set_bone_pose_rotation(pelvis,Quaternion(Vector3.UP,-.55*twist)*skeleton.get_bone_rest(pelvis).basis.get_rotation_quaternion())
+	# Rotate the pelvis toward the advancing leg, opposite the shoulders.
+	skeleton.set_bone_pose_rotation(pelvis,Quaternion(Vector3.UP,-.55*twist)*skeleton.get_bone_rest(pelvis).basis.get_rotation_quaternion())
 	var spine := driver.bone("Spine")
 	driver.orient(spine,turn*skeleton.get_bone_global_rest(spine).basis)
 	# Roll from the upper ribs to avoid swinging the head from the waist.
@@ -165,36 +155,38 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, guard: bool, 
 		var foot := driver.bone(side+"Foot")
 		var target := skeleton.get_bone_global_rest(foot).origin
 		var foot_basis := skeleton.get_bone_global_rest(foot).basis
-		var knee := Vector3(.14*s,0,1)
-		if stride_style:
-			target = stride_style.placement(s,target,direction)
-			foot_basis = Basis(Vector3.RIGHT,stride_style.foot_pitch(s,forward))*foot_basis
-			knee = Vector3(.035*s,0,1)
-		else:
-			var step := steps.ankle(s)
-			target += Vector3(.027*s,0,.088*s)*(1-steps.weight)
-			# Limit inward travel on lateral steps so the boots cannot cross.
-			var path := direction*(step.z-.03*steps.weight)
-			path.x = s*maxf(-.055,path.x*s)
-			target += Vector3(step.x,step.y,0)+path
+		var knee := Vector3(.035*s,0,1)
+		target = stride_style.placement(s,target,direction)
+		foot_basis = Basis(Vector3.RIGHT,stride_style.foot_pitch(s,forward))*foot_basis
 		target += Vector3(0,.22,-.14)*pose.dodge
 		driver.solve(driver.bone(side+"UpLeg"),driver.bone(side+"Leg"),foot,target,knee)
 		driver.orient(foot,foot_basis)
 		# Lift the opposite clavicle as weight settles over the planted boot.
 		var shoulder := driver.bone(side+"Shoulder")
-		var lift := -.055*load_side - .025*s*carry
-		if stride_style:
-			lift = .48*roll
+		var lift := .48*roll
 		var clavicle := skeleton.get_bone_global_pose(shoulder).basis
 		driver.orient(shoulder,Basis(Vector3.BACK,lift)*clavicle)
 	if pose.two_hands:
 		fit_grips()
 	for side in ["Left","Right"]:
 		var s := 1.0 if side=="Left" else -1.0
-		var pole := Vector3(s*.55,-1,-.65)
-		if hero == "Kael" and not heavy and s < 0:
-			pole = pole.lerp(Vector3(-1,.35,-.65),pose.aiming)
-		driver.solve(driver.bone(side+"Arm"),driver.bone(side+"ForeArm"),driver.bone(side+"Hand"),pose.wrist(s),pole)
+		var pole: Vector3 = pose.poles[int(s>0)]
+		var upper := driver.bone(side+"Arm")
+		var lower := driver.bone(side+"ForeArm")
+		var hand := driver.bone(side+"Hand")
+		driver.solve(upper,lower,hand,pose.wrist(s),pole)
+		# A shared grip can shift after the baked pose is sampled. Constrain
+		# wrist flexion and re-solve around the same point on the handle.
+		if pose.two_hands:
+			for iteration in 3:
+				var forearm := skeleton.get_bone_global_pose(lower).origin.direction_to(skeleton.get_bone_global_pose(hand).origin)
+				var palm := pose.frame(s>0)
+				var bend := palm.z.angle_to(forearm)
+				if bend <= deg_to_rad(30):
+					break
+				var correction := Quaternion.IDENTITY.slerp(Quaternion(palm.z,forearm),1-deg_to_rad(29)/bend)
+				pose.palms[int(s>0)] = Basis(correction)*palm
+				driver.solve(upper,lower,hand,pose.wrist(s),pole)
 		var axes := pose.frame(s>0)
 		var holding := hero in ["Durgan","Nyssara"] or (s<0 if hero=="Elyndra" else heavy or s>0)
 		var tension := .26 if hero=="Elyndra" else .42+.36*pose.draw
@@ -224,7 +216,6 @@ func fit_grips() -> void:
 func evade(fraction: float, local_dir: Vector3) -> void:
 	stance.dodge = sin(PI*fraction)
 	aiming = false
-	equip_left = 0
 	animate(0,Vector3.ZERO,-1,false,false,false,0)
 	if hero == "Kael":
 		var pivot := Vector3.UP*.87

@@ -1,0 +1,1625 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[sub_resource type="Animation" id="Staff1"]
+resource_name = "Staff1"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0), Vector3(0, -0.01661225, 0), Vector3(0, -0.01824059, 0), Vector3(0, -0.02057236, 0), Vector3(0, -0.02329493, 1.862645e-09), Vector3(0, -0.02609566, 9.313226e-10), Vector3(0, -0.02866193, 0), Vector3(0, -0.03068106, 9.313226e-10), Vector3(0, -0.03184043, 0), Vector3(0, -0.032, 0), Vector3(0, -0.032, 0), Vector3(0, -0.032, 0), Vector3(0, -0.03248011, 0), Vector3(0, -0.03562963, 0), Vector3(0, -0.04016187, -1.862645e-09), Vector3(0, -0.0442332, 0), Vector3(0, -0.04600001, 0), Vector3(0, -0.04600001, 0), Vector3(0, -0.04600001, 0), Vector3(0, -0.04600001, 0), Vector3(0, -0.04585985, 0), Vector3(0, -0.04480769, 1.862645e-09), Vector3(0, -0.04288001, 1.862645e-09), Vector3(0, -0.04026113, 1.862645e-09), Vector3(0, -0.03713536, 1.862645e-09), Vector3(0, -0.03368705, 1.862645e-09), Vector3(0, -0.03010048, 2.793968e-09), Vector3(0, -0.02656, 4.656613e-09), Vector3(0, -0.02324992, 2.793968e-09), Vector3(0, -0.02035456, 3.72529e-09), Vector3(0, -0.01805824, 4.656613e-09), Vector3(0, -0.01654528, 3.72529e-09), Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.008566231, -0.1908018, 0.001665093, 0.9815899), Quaternion(0.008871585, -0.1963516, 0.001825057, 0.9804918), Quaternion(0.009683311, -0.2111009, 0.002250731, 0.9774138), Quaternion(0.01084396, -0.232177, 0.002860531, 0.972609), Quaternion(0.01219469, -0.2566821, 0.003571853, 0.9664124), Quaternion(0.01357645, -0.2817268, 0.004301414, 0.959389), Quaternion(0.01483324, -0.304486, 0.004966751, 0.9523885), Quaternion(0.01581451, -0.3222404, 0.005487338, 0.94651), Quaternion(0.0163745, -0.3323665, 0.005784884, 0.9429904), Quaternion(0.01645136, -0.3337561, 0.005825743, 0.9424979), Quaternion(0.01645136, -0.3337561, 0.005825743, 0.9424979), Quaternion(0.01645136, -0.3337561, 0.005825743, 0.9424979), Quaternion(0.02010188, -0.3185679, 0.005028561, 0.9476737), Quaternion(0.04448882, -0.214267, -0.0003633872, 0.9757615), Quaternion(0.07952103, -0.05531444, -0.008322664, 0.9952626), Quaternion(0.1088691, 0.08725378, -0.01521077, 0.9901025), Quaternion(0.1205307, 0.1467077, -0.01801345, 0.9816439), Quaternion(0.1205307, 0.1467077, -0.01801345, 0.9816439), Quaternion(0.1205307, 0.1467077, -0.01801345, 0.9816439), Quaternion(0.1205307, 0.1467077, -0.01801345, 0.9816439), Quaternion(0.120043, 0.1451736, -0.01792678, 0.9819334), Quaternion(0.1163628, 0.1336175, -0.01727319, 0.9840264), Quaternion(0.1095356, 0.1122721, -0.01606207, 0.9874913), Quaternion(0.1000993, 0.08296143, -0.01439091, 0.9914085), Quaternion(0.08862442, 0.04761045, -0.01236298, 0.9948498), Quaternion(0.07574841, 0.008311555, -0.01009283, 0.9970412), Quaternion(0.06218153, -0.03268744, -0.007706861, 0.9974997), Quaternion(0.04868719, -0.07306305, -0.005339559, 0.996124), Quaternion(0.0360454, -0.11053, -0.003127053, 0.9932141), Quaternion(0.02501577, -0.1429408, -0.001200773, 0.9894143), Quaternion(0.01631409, -0.1683294, 0.0003162697, 0.9855958), Quaternion(0.01061329, -0.1848765, 0.001308911, 0.9827036), Quaternion(0.008566231, -0.1908018, 0.001665093, 0.9815899)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.26085, 1.157182, 0.3581548), Vector3(-0.2628881, 1.166565, 0.352194), Vector3(-0.2683084, 1.191518, 0.3363412), Vector3(-0.2760704, 1.22725, 0.3136399), Vector3(-0.2851332, 1.268972, 0.2871337), Vector3(-0.2944562, 1.311891, 0.2598666), Vector3(-0.3029987, 1.351218, 0.2348825), Vector3(-0.30972, 1.382159, 0.2152248), Vector3(-0.3135793, 1.399926, 0.2039375), Vector3(-0.3141105, 1.402371, 0.2023839), Vector3(-0.3141105, 1.402371, 0.2023839), Vector3(-0.3141105, 1.402371, 0.2023839), Vector3(-0.3063558, 1.396562, 0.2147703), Vector3(-0.2554855, 1.358451, 0.2960252), Vector3(-0.1822818, 1.303609, 0.4129531), Vector3(-0.1165226, 1.254343, 0.5179899), Vector3(-0.08798558, 1.232964, 0.563572), Vector3(-0.08798558, 1.232964, 0.563572), Vector3(-0.08798558, 1.232964, 0.563572), Vector3(-0.08798558, 1.232964, 0.563572), Vector3(-0.08879319, 1.23261, 0.5626123), Vector3(-0.0948559, 1.229952, 0.555408), Vector3(-0.1059635, 1.225083, 0.5422086), Vector3(-0.1210539, 1.218467, 0.5242765), Vector3(-0.1390649, 1.210572, 0.5028737), Vector3(-0.1589347, 1.201861, 0.4792622), Vector3(-0.179601, 1.192801, 0.4547042), Vector3(-0.2000017, 1.183857, 0.4304617), Vector3(-0.2190749, 1.175496, 0.4077967), Vector3(-0.2357584, 1.168182, 0.3879715), Vector3(-0.2489901, 1.162382, 0.372248), Vector3(-0.257708, 1.15856, 0.3618886), Vector3(-0.26085, 1.157182, 0.3581548)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.08688709, -0.006838165, 0.07816058, 0.9931238), Quaternion(0.07171059, -0.007787269, 0.07954352, 0.9942182), Quaternion(0.03085482, -0.01032802, 0.08316652, 0.9960045), Quaternion(-0.02857825, -0.01398716, 0.08817801, 0.9955965), Quaternion(-0.09860295, -0.01824221, 0.09368838, 0.990539), Quaternion(-0.1703024, -0.02253514, 0.09888253, 0.980159), Quaternion(-0.2347494, -0.0263371, 0.1031533, 0.9662083), Quaternion(-0.2840732, -0.02920918, 0.1061574, 0.9524601), Quaternion(-0.3116941, -0.03080268, 0.1077355, 0.9435524), Quaternion(-0.3154514, -0.03101859, 0.1079443, 0.942272), Quaternion(-0.3154514, -0.03101859, 0.1079443, 0.942272), Quaternion(-0.3154514, -0.03101859, 0.1079443, 0.942272), Quaternion(-0.2899958, -0.03128465, 0.1070605, 0.9505062), Quaternion(-0.1039975, -0.03252111, 0.09860311, 0.9891433), Quaternion(0.1950295, -0.03207392, 0.07812377, 0.9771548), Quaternion(0.4406189, -0.02934869, 0.05463946, 0.8955492), Quaternion(0.529193, -0.02773387, 0.04438346, 0.8468859), Quaternion(0.529193, -0.02773387, 0.04438346, 0.8468859), Quaternion(0.529193, -0.02773387, 0.04438346, 0.8468859), Quaternion(0.529193, -0.02773387, 0.04438346, 0.8468859), Quaternion(0.5273948, -0.0276503, 0.04456392, 0.8480002), Quaternion(0.5137616, -0.02701632, 0.04591785, 0.8562773), Quaternion(0.4881911, -0.02582509, 0.04839169, 0.8710114), Quaternion(0.4522953, -0.02414843, 0.05172706, 0.8900395), Quaternion(0.4078858, -0.02206739, 0.05564504, 0.9110686), Quaternion(0.357233, -0.01968531, 0.05985111, 0.9318879), Quaternion(0.3031472, -0.01713247, 0.06405315, 0.9506343), Quaternion(0.2488624, -0.01456112, 0.06798768, 0.96604), Quaternion(0.1977786, -0.01213342, 0.07144352, 0.9775646), Quaternion(0.1531805, -0.01000788, 0.07427197, 0.9853525), Quaternion(0.1180603, -0.008330163, 0.07637854, 0.9900297), Quaternion(0.0951122, -0.007232081, 0.07769835, 0.9924034), Quaternion(0.08688709, -0.006838165, 0.07816058, 0.9931238)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.07462452, 1.321257, 0.478416), Vector3(0.07179449, 1.319041, 0.4724247), Vector3(0.06426781, 1.313148, 0.4564907), Vector3(0.05348962, 1.304711, 0.4336731), Vector3(0.04090501, 1.294858, 0.4070314), Vector3(0.02795912, 1.284723, 0.3796249), Vector3(0.01609708, 1.275436, 0.3545128), Vector3(0.006763995, 1.26813, 0.3347546), Vector3(0.001404993, 1.263934, 0.3234095), Vector3(0.0006673783, 1.263356, 0.321848), Vector3(0.0006673783, 1.263356, 0.321848), Vector3(0.0006673783, 1.263356, 0.321848), Vector3(0.002522361, 1.263325, 0.3298847), Vector3(0.01469105, 1.263118, 0.3826055), Vector3(0.03220209, 1.26282, 0.458472), Vector3(0.04793233, 1.262552, 0.5266234), Vector3(0.05475867, 1.262436, 0.5561985), Vector3(0.05475867, 1.262436, 0.5561985), Vector3(0.05475867, 1.262436, 0.5561985), Vector3(0.05475867, 1.262436, 0.5561985), Vector3(0.05485148, 1.26271, 0.555835), Vector3(0.05554822, 1.264773, 0.553107), Vector3(0.05682472, 1.268553, 0.5481091), Vector3(0.05855893, 1.273688, 0.541319), Vector3(0.06062879, 1.279816, 0.5332146), Vector3(0.06291226, 1.286578, 0.524274), Vector3(0.06528726, 1.29361, 0.514975), Vector3(0.06763174, 1.300552, 0.5057954), Vector3(0.06982367, 1.307042, 0.4972131), Vector3(0.07174097, 1.312719, 0.4897062), Vector3(0.07326158, 1.317221, 0.4837523), Vector3(0.07426344, 1.320188, 0.4798297), Vector3(0.07462452, 1.321257, 0.478416)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(-0.1030949, -0.1641435, -0.01725218, 0.9808826), Quaternion(-0.1091373, -0.1712649, -0.02039815, 0.9789491), Quaternion(-0.1252218, -0.1902005, -0.02879048, 0.9733009), Quaternion(-0.1482325, -0.217236, -0.04084297, 0.9639335), Quaternion(-0.1749395, -0.2485323, -0.05490146, 0.9511119), Quaternion(-0.2020655, -0.2802259, -0.06926042, 0.9358665), Quaternion(-0.2264626, -0.3086474, -0.08224666, 0.9201561), Quaternion(-0.2452648, -0.3304941, -0.09230335, 0.9066967), Quaternion(-0.2558796, -0.342805, -0.09800031, 0.8985578), Quaternion(-0.2573296, -0.3444853, -0.0987796, 0.8974152), Quaternion(-0.2573296, -0.3444853, -0.0987796, 0.8974152), Quaternion(-0.2573296, -0.3444853, -0.0987796, 0.8974152), Quaternion(-0.2473868, -0.3380454, -0.09541285, 0.9030069), Quaternion(-0.1799698, -0.2935479, -0.07253062, 0.9360448), Quaternion(-0.07861453, -0.2240799, -0.03796082, 0.9706529), Quaternion(0.01298073, -0.1587893, -0.006555431, 0.9872054), Quaternion(0.05188826, -0.1303473, 0.006831225, 0.9900863), Quaternion(0.05188826, -0.1303473, 0.006831225, 0.9900863), Quaternion(0.05188826, -0.1303473, 0.006831225, 0.9900863), Quaternion(0.05188826, -0.1303473, 0.006831225, 0.9900863), Quaternion(0.05116725, -0.130513, 0.006719101, 0.9901026), Quaternion(0.04575115, -0.1317555, 0.005876951, 0.9902086), Quaternion(0.03581312, -0.1340235, 0.004331768, 0.9903214), Quaternion(0.02228516, -0.1370865, 0.002228618, 0.9903059), Quaternion(0.006109029, -0.1407124, -0.0002859011, 0.9900316), Quaternion(-0.01175854, -0.1446711, -0.003062971, 0.9894052), Quaternion(-0.03034806, -0.1487379, -0.00595177, 0.9883929), Quaternion(-0.04868442, -0.1526977, -0.008800782, 0.9870338), Quaternion(-0.06579697, -0.1563466, -0.01145924, 0.9854417), Quaternion(-0.08072823, -0.1594937, -0.01377852, 0.9837961), Quaternion(-0.09253821, -0.1619585, -0.01561276, 0.9823251), Quaternion(-0.1003011, -0.1635669, -0.01681831, 0.9812762), Quaternion(-0.1030949, -0.1641435, -0.01725218, 0.9808826)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.08110806, -0.01848106, 0.00941178, 0.9964896), Quaternion(0.06637335, -0.02053784, 0.00861319, 0.9975463), Quaternion(0.02673459, -0.02603801, 0.006459313, 0.9992826), Quaternion(-0.03087324, -0.03394631, 0.00331471, 0.9989412), Quaternion(-0.09870204, -0.04312818, -0.0004096255, 0.994182), Quaternion(-0.168154, -0.0523826, -0.004247857, 0.9843589), Quaternion(-0.2306288, -0.06057652, -0.007722519, 0.9711238), Quaternion(-0.278502, -0.06676835, -0.01039972, 0.9580556), Quaternion(-0.305341, -0.0702054, -0.0119064, 0.949577), Quaternion(-0.3089939, -0.07067125, -0.0121118, 0.9483573), Quaternion(-0.3089939, -0.07067125, -0.0121118, 0.9483573), Quaternion(-0.3089939, -0.07067125, -0.0121118, 0.9483573), Quaternion(-0.3003443, -0.06689066, -0.0118739, 0.9514085), Quaternion(-0.2423872, -0.04171838, -0.01027087, 0.9692279), Quaternion(-0.1563634, -0.004844414, -0.007864145, 0.9876565), Quaternion(-0.07815304, 0.02820021, -0.005649075, 0.9965265), Quaternion(-0.04439169, 0.04232775, -0.004685203, 0.9981061), Quaternion(-0.04439169, 0.04232775, -0.004685203, 0.9981061), Quaternion(-0.04439169, 0.04232775, -0.004685203, 0.9981061), Quaternion(-0.04439169, 0.04232775, -0.004685203, 0.9981061), Quaternion(-0.04380733, 0.04204557, -0.004619548, 0.9981443), Quaternion(-0.03941861, 0.03992594, -0.004126476, 0.9984162), Quaternion(-0.03136835, 0.03603665, -0.003222065, 0.9988529), Quaternion(-0.02041507, 0.03074202, -0.001991533, 0.9993169), Quaternion(-0.007322997, 0.02440945, -0.000520777, 0.9996752), Quaternion(0.007134467, 0.01741131, 0.001103277, 0.9998224), Quaternion(0.02217549, 0.01012486, 0.002792816, 0.999699), Quaternion(0.0370152, 0.002930216, 0.004459646, 0.9993005), Quaternion(0.05087098, -0.003792598, 0.006015889, 0.99868), Quaternion(0.06296834, -0.009666335, 0.00737457, 0.9979415), Quaternion(0.07254329, -0.01431809, 0.008449919, 0.9972267), Quaternion(0.07884085, -0.01737885, 0.009157162, 0.9966937), Quaternion(0.08110806, -0.01848106, 0.00941178, 0.9964896)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(-0.1487641, -0.1334443, 0.02222466, 0.9795754), Quaternion(-0.1526822, -0.1355641, 0.02197693, 0.9786867), Quaternion(-0.163096, -0.1411932, 0.02131526, 0.9762222), Quaternion(-0.1779846, -0.1492274, 0.02036118, 0.9724393), Quaternion(-0.1953164, -0.1585597, 0.0192384, 0.9676468), Quaternion(-0.2130653, -0.1680937, 0.0180749, 0.9622999), Quaternion(-0.2292374, -0.1767601, 0.01700252, 0.9570355), Quaternion(-0.2418885, -0.1835259, 0.01615534, 0.9526528), Quaternion(-0.2491202, -0.1873878, 0.0156678, 0.9500419), Quaternion(-0.2501136, -0.187918, 0.01560064, 0.9496771), Quaternion(-0.2501136, -0.187918, 0.01560064, 0.9496771), Quaternion(-0.2501136, -0.187918, 0.01560064, 0.9496771), Quaternion(-0.2417635, -0.18541, 0.01546324, 0.9523312), Quaternion(-0.186101, -0.1684557, 0.0145234, 0.9678732), Quaternion(-0.1041896, -0.1427855, 0.01306694, 0.9841678), Quaternion(-0.03015077, -0.1188686, 0.01167779, 0.9923835), Quaternion(0.001754582, -0.1083568, 0.01105827, 0.9940491), Quaternion(0.001754582, -0.1083568, 0.01105827, 0.9940491), Quaternion(0.001754582, -0.1083568, 0.01105827, 0.9940491), Quaternion(0.001754582, -0.1083568, 0.01105827, 0.9940491), Quaternion(0.001051396, -0.10848, 0.01111104, 0.9940361), Quaternion(-0.004229516, -0.1094032, 0.01150724, 0.9939219), Quaternion(-0.0139147, -0.1110882, 0.01223303, 0.9936378), Quaternion(-0.02708855, -0.1133632, 0.01321851, 0.9930963), Quaternion(-0.04282725, -0.1160555, 0.01439323, 0.9922147), Quaternion(-0.06019539, -0.118994, 0.01568619, 0.9909444), Quaternion(-0.07824841, -0.1220122, 0.01702644, 0.9892928), Quaternion(-0.09604058, -0.1249505, 0.01834357, 0.9873334), Quaternion(-0.1126331, -0.1276581, 0.01956856, 0.9852077), Quaternion(-0.1271024, -0.1299934, 0.02063411, 0.9831179), Quaternion(-0.1385419, -0.1318226, 0.02147478, 0.9813093), Quaternion(-0.1460591, -0.1330163, 0.02202634, 0.980045), Quaternion(-0.1487641, -0.1334443, 0.02222466, 0.9795754)]
+}
+
+[sub_resource type="Animation" id="StaffAim"]
+resource_name = "StaffAim"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.008566231, -0.1908018, 0.001665093, 0.9815899)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.26085, 1.157182, 0.3581548)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.08688709, -0.006838165, 0.07816058, 0.9931238)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.07462452, 1.321257, 0.478416)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(-0.1030949, -0.1641435, -0.01725218, 0.9808826)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.08110806, -0.01848106, 0.00941178, 0.9964896)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(-0.1487641, -0.1334443, 0.02222466, 0.9795754)]
+}
+
+[sub_resource type="Animation" id="StaffIdle"]
+resource_name = "StaffIdle"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.08563073, 1.108349, 0.358868)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.06975642, 0, 0, 0.9975641)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.09260776, 0.8663323, 0.185342)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.5000002, 0, 0, 0.8660254)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.069756, 0.0002567698, -0.003671929, 0.9975573)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323)]
+}
+
+[sub_resource type="Animation" id="StaffRun"]
+resource_name = "StaffRun"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.08562964, 1.157795, 0.4074979), Vector3(-0.08562964, 1.157868, 0.4039493), Vector3(-0.08562958, 1.157918, 0.3949915), Vector3(-0.08562958, 1.155081, 0.3829656), Vector3(-0.08562958, 1.148527, 0.3694467), Vector3(-0.08562958, 1.140673, 0.3552461), Vector3(-0.0856296, 1.131849, 0.3388811), Vector3(-0.0856296, 1.122871, 0.3208529), Vector3(-0.08562967, 1.118579, 0.3118909), Vector3(-0.08562967, 1.122281, 0.3136421), Vector3(-0.08562964, 1.125983, 0.3211727), Vector3(-0.08562995, 1.124721, 0.3364595), Vector3(-0.08563028, 1.12346, 0.3557232), Vector3(-0.08563004, 1.134725, 0.3744077), Vector3(-0.08562973, 1.151049, 0.3906043), Vector3(-0.08562973, 1.15694, 0.4026854), Vector3(-0.08562964, 1.157795, 0.4074979)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.01745242, 0, 0, 0.9998478), Quaternion(0.006980866, 0, 0, 0.9999757), Quaternion(0, 0, 0, 1), Quaternion(0, 0, 0, 1), Quaternion(0, 0, 0, 1), Quaternion(0.002727121, 0, 0, 0.9999963), Quaternion(0.008726597, 0, 0, 0.9999619), Quaternion(0.01472569, 0, 0, 0.9998916), Quaternion(0.01745242, 0, 0, 0.9998478), Quaternion(0.01745242, 0, 0, 0.9998478), Quaternion(0.01745242, 0, 0, 0.9998478), Quaternion(0.03489956, 0, 0, 0.9993908), Quaternion(0.05233604, 0, 0, 0.9986296), Quaternion(0.04209211, 0, 0, 0.9991138), Quaternion(0.02617693, 0, 0, 0.9996574), Quaternion(0.02072579, 0, 0, 0.9997853), Quaternion(0.01745242, 0, 0, 0.9998478)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.09272242, 0.8544492, -0.1083582), Vector3(0.09269555, 0.8439323, -0.08812022), Vector3(0.09264899, 0.8367785, -0.03274137), Vector3(0.09262266, 0.8400069, 0.04910606), Vector3(0.09261195, 0.8584449, 0.1460701), Vector3(0.0926041, 0.9006166, 0.2448742), Vector3(0.0925981, 0.9566256, 0.3272226), Vector3(0.09259532, 1.009656, 0.3771904), Vector3(0.09259476, 1.033641, 0.3933564), Vector3(0.09259585, 1.023116, 0.3802435), Vector3(0.09259874, 0.9944042, 0.3425376), Vector3(0.09260391, 0.9532414, 0.2825453), Vector3(0.09261629, 0.9111189, 0.2020049), Vector3(0.09264012, 0.8791754, 0.1051109), Vector3(0.0926726, 0.8613796, 0.006450206), Vector3(0.09270633, 0.8570969, -0.07440791), Vector3(0.09272242, 0.8544492, -0.1083582)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.6691307, 0, 0, 0.7431448), Quaternion(0.6566899, 0, 0, 0.7541608), Quaternion(0.6225148, 0, 0, 0.7826082), Quaternion(0.5701476, 0, 0, 0.8215423), Quaternion(0.5000003, 0, 0, 0.8660253), Quaternion(0.4139494, 0, 0, 0.9102999), Quaternion(0.3255682, 0, 0, 0.9455186), Quaternion(0.2544037, 0, 0, 0.9670981), Quaternion(0.2249511, 0, 0, 0.9743701), Quaternion(0.2376744, 0, 0, 0.9713449), Quaternion(0.2756374, 0, 0, 0.9612618), Quaternion(0.3369615, 0, 0, 0.9415184), Quaternion(0.4146933, 0, 0, 0.9099613), Quaternion(0.5000078, 0, 0, 0.866021), Quaternion(0.580703, 0, 0, 0.8141156), Quaternion(0.6435736, 0, 0, 0.7653843), Quaternion(0.6691307, 0, 0, 0.7431448)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.01745245, 1.595219e-05, -0.0009137742, 0.9998473), Quaternion(0.006980866, 6.480812e-06, -0.0003643255, 0.9999756), Quaternion(0, 0, 0, 1), Quaternion(0, 0, 0, 1), Quaternion(0, 0, 0, 1), Quaternion(0.002727121, 5.418478e-07, -0.0001534193, 0.9999963), Quaternion(0.008726597, 4.334783e-06, -0.0004968725, 0.9999619), Quaternion(0.01472569, 1.264561e-05, -0.0008503856, 0.9998913), Quaternion(0.01745245, 1.771882e-05, -0.001014906, 0.9998473), Quaternion(0.01745245, 1.771882e-05, -0.001015601, 0.9998473), Quaternion(0.01745242, 1.773657e-05, -0.001016296, 0.9998472), Quaternion(0.03489941, 8.43571e-05, -0.00194908, 0.999389), Quaternion(0.05233577, 0.0001509386, -0.002880227, 0.9986255), Quaternion(0.04209197, 0.0001019702, -0.002310105, 0.9991111), Quaternion(0.02617687, 3.711827e-05, -0.001417367, 0.9996564), Quaternion(0.02072579, 2.009294e-05, -0.001096908, 0.9997847), Quaternion(0.01745245, 1.595219e-05, -0.0009137742, 0.9998473)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.6686127, -0.02632758, 0.02923972, 0.7425693), Quaternion(0.6562904, -0.02288551, 0.0262013, 0.7537059), Quaternion(0.6222987, -0.01640297, 0.02062135, 0.7823364), Quaternion(0.5700334, -0.01148472, 0.0166749, 0.8213722), Quaternion(0.4999343, -0.008119822, 0.01406394, 0.8659112), Quaternion(0.4139135, -0.005372953, 0.01166159, 0.9102256), Quaternion(0.3255516, -0.003299915, 0.009583641, 0.9454701), Quaternion(0.2543952, -0.002140828, 0.00824026, 0.9670628), Quaternion(0.224944, -0.00179508, 0.007775371, 0.974339), Quaternion(0.2376651, -0.002064421, 0.008409434, 0.9713086), Quaternion(0.2756222, -0.002890819, 0.01008147, 0.9612089), Quaternion(0.3369334, -0.004428572, 0.01256203, 0.9414343), Quaternion(0.4146281, -0.007349612, 0.01612726, 0.9098184), Quaternion(0.499861, -0.01215007, 0.02083739, 0.8657697), Quaternion(0.5804217, -0.01807556, 0.02534101, 0.8137211), Quaternion(0.6431345, -0.02373829, 0.02825464, 0.7648636), Quaternion(0.6686127, -0.02632758, 0.02923972, 0.7425693)]
+}
+
+[sub_resource type="Animation" id="StaffStep"]
+resource_name = "StaffStep"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:WalkBootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.0095, -0.02178126), Vector3(0, 0.03, -0.05950001), Vector3(0, 0.05125, -0.08021876), Vector3(0, 0.07000001, -0.085), Vector3(0, 0.08425002, -0.07901964), Vector3(0, 0.09000001, -0.0612), Vector3(0, 0.08715312, -0.03287679), Vector3(0, 0.08, 3.72529e-09), Vector3(0, 0.07048445, 0.03117679), Vector3(0, 0.06, 0.0578), Vector3(0, 0.04965909, 0.07731965), Vector3(0, 0.04, 0.08500001), Vector3(0, 0.03087919, 0.07809376), Vector3(0, 0.02, 0.05525001), Vector3(0, 0.006824163, 0.01965625), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:WalkBootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1), Quaternion(0.008116305, 0, 0, 0.9999672), Quaternion(0.02513015, 0, 0, 0.9996842), Quaternion(0.04074141, 0, 0, 0.9991698), Quaternion(0.04745516, 0, 0, 0.9988734), Quaternion(0.04615995, 0, 0, 0.998934), Quaternion(0.04187563, 0, 0, 0.9991229), Quaternion(0.03440127, 0, 0, 0.9994081), Quaternion(0.02513015, 0, 0, 0.9996842), Quaternion(0.0155077, 0, 0, 0.9998798), Quaternion(0.005585015, 0, 0, 0.9999844), Quaternion(-0.00393948, 0, 0, 0.9999923), Quaternion(-0.008377433, 0, 0, 0.999965), Quaternion(-0.008377433, 0, 0, 0.999965), Quaternion(-0.008377433, 0, 0, 0.999965), Quaternion(-0.004188687, 0, 0, 0.9999913), Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:RunBootPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.03050001, -0.04612501), Vector3(0, 0.09000002, -0.126), Vector3(0, 0.14, -0.169875), Vector3(0, 0.18, -0.18), Vector3(0, 0.2145, -0.1673357), Vector3(0, 0.23, -0.1296), Vector3(0, 0.2241807, -0.06962144), Vector3(0, 0.21, 0), Vector3(0, 0.1915969, 0.06602143), Vector3(0, 0.17, 0.1224), Vector3(0, 0.1456818, 0.1637357), Vector3(0, 0.12, 0.18), Vector3(0, 0.09317584, 0.165375), Vector3(0, 0.06, 0.117), Vector3(0, 0.02036483, 0.041625), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:RunBootRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1), Quaternion(0.02537721, 0, 0, 0.999678), Quaternion(0.07845911, 0, 0, 0.9969174), Quaternion(0.1269873, 0, 0, 0.9919044), Quaternion(0.1478094, 0, 0, 0.9890159), Quaternion(0.1437994, 0, 0, 0.9896069), Quaternion(0.1305262, 0, 0, 0.9914449), Quaternion(0.1073209, 0, 0, 0.9942245), Quaternion(0.07845911, 0, 0, 0.9969174), Quaternion(0.04843745, 0, 0, 0.9988263), Quaternion(0.01745242, 0, 0, 0.9998478), Quaternion(-0.01231033, 0, 0, 0.9999243), Quaternion(-0.0261769, 0, 0, 0.9996574), Quaternion(-0.0261769, 0, 0, 0.9996574), Quaternion(-0.0261769, 0, 0, 0.9996574), Quaternion(-0.01308966, 0, 0, 0.9999144), Quaternion(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="StaffSwap"]
+resource_name = "StaffSwap"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1), Quaternion(0.002585292, 0, 0, 0.9999967), Quaternion(0.009049118, 0, 0, 0.9999592), Quaternion(0.01745242, 0, 0, 0.9998478), Quaternion(0.02585459, 0, 0, 0.9996658), Quaternion(0.03231573, 0, 0, 0.9994777), Quaternion(0.03489956, 0, 0, 0.9993908), Quaternion(0.03340077, 0, 0, 0.9994421), Quaternion(0.02944884, 0, 0, 0.9995664), Quaternion(0.02386025, 0, 0, 0.9997153), Quaternion(0.01745242, 0, 0, 0.9998478), Quaternion(0.01104391, 0, 0, 0.9999391), Quaternion(0.005453438, 0, 0, 0.9999851), Quaternion(0.001499653, 0, 0, 0.9999989), Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.08563073, 1.108349, 0.358868), Vector3(-0.08558142, 1.096846, 0.357993), Vector3(-0.08545814, 1.068088, 0.3558054), Vector3(-0.08529788, 1.030703, 0.3529616), Vector3(-0.08513762, 0.9933183, 0.3501178), Vector3(-0.08501434, 0.9645607, 0.3479302), Vector3(-0.08496502, 0.9530576, 0.3470551), Vector3(-0.08499363, 0.9597304, 0.3475627), Vector3(-0.08506905, 0.977322, 0.3489009), Vector3(-0.08517566, 1.002193, 0.3507928), Vector3(-0.08529787, 1.030703, 0.3529616), Vector3(-0.0854201, 1.059214, 0.3551303), Vector3(-0.08552672, 1.084085, 0.3570222), Vector3(-0.08560213, 1.101676, 0.3583604), Vector3(-0.08563073, 1.108349, 0.358868)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.06975642, 0, 0, 0.9975641), Quaternion(0.081321, 0, 0, 0.9966879), Quaternion(0.110253, 0, 0, 0.9939036), Quaternion(0.1478093, 0, 0, 0.9890159), Quaternion(0.1851537, 0, 0, 0.9827096), Quaternion(0.2136356, 0, 0, 0.9769136), Quaternion(0.224951, 0, 0, 0.9743701), Quaternion(0.2183931, 0, 0, 0.975861), Quaternion(0.2010284, 0, 0, 0.9795855), Quaternion(0.1763166, 0, 0, 0.9843335), Quaternion(0.1478093, 0, 0, 0.989016), Quaternion(0.1191787, 0, 0, 0.9928729), Quaternion(0.09415847, 0, 0, 0.9955572), Quaternion(0.07646367, 0, 0, 0.9970724), Quaternion(0.06975642, 0, 0, 0.9975641)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.09260776, 0.8663323, 0.185342), Vector3(0.09260666, 0.8565845, 0.1830459), Vector3(0.09260391, 0.8322153, 0.1773056), Vector3(0.09260032, 0.8005351, 0.1698433), Vector3(0.09259674, 0.7688551, 0.1623809), Vector3(0.09259397, 0.7444858, 0.1566407), Vector3(0.09259288, 0.734738, 0.1543445), Vector3(0.09259351, 0.7403924, 0.1556765), Vector3(0.09259521, 0.7552996, 0.1591879), Vector3(0.09259759, 0.7763753, 0.1641524), Vector3(0.09260032, 0.8005352, 0.1698432), Vector3(0.09260305, 0.824695, 0.1755342), Vector3(0.09260544, 0.8457707, 0.1804987), Vector3(0.09260713, 0.860678, 0.1840101), Vector3(0.09260776, 0.8663323, 0.185342)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.5000002, 0, 0, 0.8660254), Quaternion(0.5100103, 0, 0, 0.8601685), Quaternion(0.5347936, 0, 0, 0.8449828), Quaternion(0.5664064, 0, 0, 0.8241262), Quaternion(0.5972068, 0, 0, 0.8020874), Quaternion(0.6202652, 0, 0, 0.7843922), Quaternion(0.6293205, 0, 0, 0.777146), Quaternion(0.6240798, 0, 0, 0.7813606), Quaternion(0.6101053, 0, 0, 0.7923205), Quaternion(0.5899759, 0, 0, 0.807421), Quaternion(0.5664064, 0, 0, 0.8241262), Quaternion(0.5423642, 0, 0, 0.8401436), Quaternion(0.521053, 0, 0, 0.8535245), Quaternion(0.5058131, 0, 0, 0.8626432), Quaternion(0.5000002, 0, 0, 0.8660254)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.069756, 0.0002567698, -0.003671929, 0.9975573), Quaternion(0.08243579, 0.000570578, -0.003792646, 0.9965891), Quaternion(0.1141671, 0.001356936, -0.004092598, 0.9934523), Quaternion(0.155355, 0.002379894, -0.004477341, 0.9878458), Quaternion(0.1962745, 0.003398737, -0.004854341, 0.9805311), Quaternion(0.2274359, 0.004176363, -0.005137869, 0.9737706), Quaternion(0.2398004, 0.004485343, -0.0052495, 0.9707977), Quaternion(0.2326357, 0.004306273, -0.005184876, 0.9725407), Quaternion(0.2136491, 0.003832126, -0.005012812, 0.9768902), Quaternion(0.1865967, 0.003157537, -0.004765654, 0.98242), Quaternion(0.1553552, 0.002379894, -0.004477341, 0.9878458), Quaternion(0.1239573, 0.001599855, -0.004184523, 0.9922775), Quaternion(0.09651425, 0.0009192827, -0.003926106, 0.9953235), Quaternion(0.07710961, 0.0004387336, -0.003741998, 0.9970156), Quaternion(0.069756, 0.0002567698, -0.003671929, 0.9975573)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323), Quaternion(0.5099608, -0.007095981, 0.01214061, 0.8600827), Quaternion(0.5347537, -0.006501279, 0.01073479, 0.8449148), Quaternion(0.5663776, -0.00571816, 0.008889459, 0.8240782), Quaternion(0.5971869, -0.004926821, 0.007031349, 0.8020563), Quaternion(0.6202505, -0.004314658, 0.005598385, 0.784372), Quaternion(0.6293074, -0.004069354, 0.005025235, 0.7771295), Quaternion(0.6240659, -0.004211668, 0.005357676, 0.7813421), Quaternion(0.6100884, -0.004586552, 0.006234373, 0.7922956), Quaternion(0.5899542, -0.005115232, 0.007473158, 0.807386), Quaternion(0.5663776, -0.005718162, 0.008889459, 0.8240782), Quaternion(0.542327, -0.006316305, 0.01029832, 0.8400807), Quaternion(0.5210077, -0.006833021, 0.01151851, 0.853447), Quaternion(0.5057619, -0.007195098, 0.0123753, 0.8625545), Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323)]
+}
+
+[sub_resource type="Animation" id="StaffTuck"]
+resource_name = "StaffTuck"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.058, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.1478094, 0, 0, 0.9890159)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.05161884, 1.122864, 0.2919224)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.06975642, 0, 0, 0.9975641)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.05586478, 0.8800763, 0.1509146)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.5000002, 0, 0, 0.8660254)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.05271971, 0.0210396, -0.006138503, 0.9983689)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.4756503, -0.05283052, 0.03984663, 0.8771421)]
+}
+
+[sub_resource type="Animation" id="StaffWalk"]
+resource_name = "StaffWalk"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.08562995, 1.134908, 0.3869175), Vector3(-0.08562987, 1.135252, 0.3849354), Vector3(-0.08562979, 1.135488, 0.379898), Vector3(-0.08562979, 1.134111, 0.3730759), Vector3(-0.08562981, 1.130779, 0.3653714), Vector3(-0.08562981, 1.126466, 0.3572716), Vector3(-0.0856299, 1.121248, 0.3479753), Vector3(-0.0856299, 1.115656, 0.337789), Vector3(-0.08563, 1.112922, 0.3327371), Vector3(-0.08563, 1.115182, 0.3337511), Vector3(-0.08563003, 1.117442, 0.337974), Vector3(-0.08563027, 1.117118, 0.3464355), Vector3(-0.08563048, 1.116794, 0.3572007), Vector3(-0.08563031, 1.123121, 0.3678823), Vector3(-0.08563006, 1.131788, 0.3772451), Vector3(-0.08563006, 1.134463, 0.3841782), Vector3(-0.08562995, 1.134908, 0.3869175)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.04048064, 0, 0, 0.9991804), Quaternion(0.0346204, 0, 0, 0.9994006), Quaternion(0.03071299, 0, 0, 0.9995283), Quaternion(0.03071299, 0, 0, 0.9995283), Quaternion(0.0307129, 0, 0, 0.9995283), Quaternion(0.03223938, 0, 0, 0.9994803), Quaternion(0.03559723, 0, 0, 0.9993663), Quaternion(0.03895465, 0, 0, 0.999241), Quaternion(0.04048055, 0, 0, 0.9991804), Quaternion(0.04048055, 0, 0, 0.9991804), Quaternion(0.04048055, 0, 0, 0.9991804), Quaternion(0.05024433, 0, 0, 0.998737), Quaternion(0.06000328, 0, 0, 0.9981983), Quaternion(0.0542703, 0, 0, 0.9985263), Quaternion(0.04536301, 0, 0, 0.9989706), Quaternion(0.042312, 0, 0, 0.9991045), Quaternion(0.04048064, 0, 0, 0.9991804)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.09263997, 0.8398625, 0.02106214), Vector3(0.09263402, 0.8390659, 0.03299701), Vector3(0.09262303, 0.8389521, 0.06460798), Vector3(0.09261517, 0.8451029, 0.1098193), Vector3(0.09260997, 0.8614674, 0.1634149), Vector3(0.09260541, 0.8848139, 0.2195169), Vector3(0.09260193, 0.9115067, 0.2687398), Vector3(0.09260032, 0.9362376, 0.3018589), Vector3(0.09259996, 0.9474081, 0.3137965), Vector3(0.09260088, 0.9429191, 0.3052439), Vector3(0.09260333, 0.9301767, 0.2811693), Vector3(0.09260717, 0.9109208, 0.2439152), Vector3(0.09261353, 0.889505, 0.195697), Vector3(0.09262295, 0.8702741, 0.1398584), Vector3(0.09263225, 0.8549223, 0.08438346), Vector3(0.09263809, 0.8444667, 0.03966153), Vector3(0.09263997, 0.8398625, 0.02106214)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.5979049, 0, 0, 0.8015671), Quaternion(0.5904144, 0, 0, 0.8071005), Quaternion(0.5701401, 0, 0, 0.8215475), Quaternion(0.5397682, 0, 0, 0.8418138), Quaternion(0.5000003, 0, 0, 0.8660253), Quaternion(0.4523377, 0, 0, 0.8918468), Quaternion(0.4041841, 0, 0, 0.9146777), Quaternion(0.3657205, 0, 0, 0.9307247), Quaternion(0.3498805, 0, 0, 0.9367944), Quaternion(0.3567361, 0, 0, 0.9342052), Quaternion(0.3771944, 0, 0, 0.9261341), Quaternion(0.4103332, 0, 0, 0.9119357), Quaternion(0.4527461, 0, 0, 0.8916396), Quaternion(0.5000015, 0, 0, 0.8660246), Quaternion(0.5458097, 0, 0, 0.8379093), Quaternion(0.5826105, 0, 0, 0.8127517), Quaternion(0.5979049, 0, 0, 0.8015671)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.04048055, 8.580287e-05, -0.00211815, 0.9991781), Quaternion(0.0346204, 6.4619e-05, -0.001823817, 0.9993989), Quaternion(0.03071296, 5.012332e-05, -0.00163127, 0.999527), Quaternion(0.03071284, 5.026255e-05, -0.001635831, 0.999527), Quaternion(0.03071281, 5.123735e-05, -0.001667753, 0.9995269), Quaternion(0.03223932, 5.73151e-05, -0.001776736, 0.9994787), Quaternion(0.03559718, 6.984815e-05, -0.001961094, 0.9993644), Quaternion(0.03895453, 8.420763e-05, -0.00215847, 0.9992387), Quaternion(0.04048043, 9.139068e-05, -0.002255924, 0.9991778), Quaternion(0.04048043, 9.14674e-05, -0.002257802, 0.9991778), Quaternion(0.04048046, 9.1544e-05, -0.002259679, 0.9991779), Quaternion(0.05024409, 0.0001431896, -0.00275094, 0.9987333), Quaternion(0.06000304, 0.0001947064, -0.00323912, 0.998193), Quaternion(0.05427006, 0.0001613662, -0.002922332, 0.9985222), Quaternion(0.0453628, 0.0001099266, -0.002420702, 0.9989677), Quaternion(0.04231194, 9.21617e-05, -0.002227946, 0.9991021), Quaternion(0.04048055, 8.580287e-05, -0.00211815, 0.9991781)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.5977287, -0.01451519, 0.01945944, 0.8013308), Quaternion(0.5902616, -0.01343765, 0.01835269, 0.8068916), Quaternion(0.5700284, -0.01129277, 0.0162724, 0.8213863), Quaternion(0.5396866, -0.009389663, 0.01467721, 0.8416858), Quaternion(0.4999402, -0.007755233, 0.01343245, 0.8659211), Quaternion(0.4522953, -0.006192149, 0.01215705, 0.8917639), Quaternion(0.4041544, -0.004903954, 0.01109777, 0.9146103), Quaternion(0.3656971, -0.00414002, 0.01056632, 0.9306647), Quaternion(0.3498588, -0.003899469, 0.0104407, 0.9367362), Quaternion(0.356712, -0.004139676, 0.01083989, 0.9341424), Quaternion(0.3771635, -0.004821517, 0.01183838, 0.9260585), Quaternion(0.4102905, -0.005926769, 0.0132024, 0.9118401), Quaternion(0.4526822, -0.007603476, 0.01497432, 0.8915138), Quaternion(0.4999034, -0.009888465, 0.01708459, 0.8658562), Quaternion(0.5456733, -0.01220136, 0.01873113, 0.8376999), Quaternion(0.5824452, -0.01387966, 0.0193684, 0.8125207), Quaternion(0.5977287, -0.01451519, 0.01945944, 0.8013308)]
+}
+
+[sub_resource type="Animation" id="Sword1"]
+resource_name = "Sword1"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0), Vector3(0, -0.01649978, 0), Vector3(0, -0.01788847, 0), Vector3(0, -0.02000014, 0), Vector3(0, -0.02266883, 9.313226e-10), Vector3(0, -0.02572861, 0), Vector3(0, -0.02901352, 0), Vector3(0, -0.03235762, 0), Vector3(0, -0.0355999, -1.862645e-09), Vector3(0, -0.03869294, -1.862645e-09), Vector3(0, -0.04170292, -1.862645e-09), Vector3(0, -0.04470092, -3.72529e-09), Vector3(0, -0.04775805, -5.587935e-09), Vector3(0, -0.05094543, -5.587935e-09), Vector3(0, -0.05433414, -5.587935e-09), Vector3(0, -0.0579953, -3.72529e-09), Vector3(0, -0.06200001, 0), Vector3(0, -0.06630766, -3.72529e-09), Vector3(0, -0.07043086, 0), Vector3(0, -0.07377045, -3.72529e-09), Vector3(0, -0.07572732, 0), Vector3(0, -0.0756696, -3.72529e-09), Vector3(0, -0.07320392, -3.72529e-09), Vector3(0, -0.06872624, 0), Vector3(0, -0.06270996, 0), Vector3(0, -0.05562851, 0), Vector3(0, -0.04795529, 0), Vector3(0, -0.04016373, 0), Vector3(0, -0.03272721, 0), Vector3(0, -0.02611917, 0), Vector3(0, -0.02081302, 1.862645e-09), Vector3(0, -0.01728216, 2.793968e-09), Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1), Quaternion(-0.002460539, -0.01258007, -0.0006592935, 0.9999177), Quaternion(-0.00891304, -0.0455705, -0.00238825, 0.9989186), Quaternion(-0.01793998, -0.09172307, -0.004807007, 0.9956114), Quaternion(-0.02804706, -0.1433982, -0.007515185, 0.9892391), Quaternion(-0.03770363, -0.19277, -0.01010266, 0.9804674), Quaternion(-0.04544532, -0.2323518, -0.01217705, 0.9714932), Quaternion(-0.04993084, -0.2552851, -0.01337892, 0.9654831), Quaternion(-0.04975495, -0.2561607, -0.01350462, 0.9652585), Quaternion(-0.04375488, -0.2388446, -0.01320527, 0.9699818), Quaternion(-0.03268924, -0.2068952, -0.01267273, 0.9777348), Quaternion(-0.01753968, -0.1630915, -0.01197287, 0.9863824), Quaternion(0.0006054044, -0.1105329, -0.01117815, 0.9938095), Quaternion(0.02051717, -0.0527824, -0.0103729, 0.9983414), Quaternion(0.04088026, 0.006258049, -0.009652959, 0.9990978), Quaternion(0.06040713, 0.06266771, -0.009121139, 0.9961629), Quaternion(0.0779548, 0.1128542, -0.008881826, 0.990509), Quaternion(0.09285289, 0.1544425, -0.01117533, 0.9835654), Quaternion(0.1048546, 0.1869656, -0.01654013, 0.9766146), Quaternion(0.1134833, 0.2097358, -0.02255672, 0.9708881), Quaternion(0.1181309, 0.2217159, -0.02676938, 0.967559), Quaternion(0.1181132, 0.2220849, -0.02726859, 0.9674627), Quaternion(0.113378, 0.2131812, -0.02617536, 0.9700589), Quaternion(0.104718, 0.1968981, -0.02417605, 0.9745158), Quaternion(0.09297243, 0.1748133, -0.02146438, 0.9799673), Quaternion(0.07901374, 0.1485671, -0.01824175, 0.9855719), Quaternion(0.0637669, 0.1198991, -0.01472175, 0.9906268), Quaternion(0.04820532, 0.090639, -0.01112907, 0.9946542), Quaternion(0.03332594, 0.06266176, -0.007693896, 0.9974487), Quaternion(0.02011979, 0.03783074, -0.004645029, 0.9990708), Quaternion(0.009548634, 0.01795402, -0.002204478, 0.9997908), Quaternion(0.002539277, 0.004774489, -0.0005862347, 0.9999853), Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.08564241, 0.9815921, 0.3178388), Vector3(-0.0984226, 0.9972377, 0.3123855), Vector3(-0.1317758, 1.038069, 0.2981535), Vector3(-0.1782208, 1.094927, 0.2783351), Vector3(-0.2302767, 1.158654, 0.2561226), Vector3(-0.2804623, 1.220092, 0.2347081), Vector3(-0.3212966, 1.270081, 0.2172839), Vector3(-0.3452983, 1.299464, 0.2070423), Vector3(-0.3479264, 1.303562, 0.2090896), Vector3(-0.3418761, 1.303439, 0.2343521), Vector3(-0.3290929, 1.302975, 0.2783488), Vector3(-0.3088638, 1.301943, 0.3342672), Vector3(-0.2804763, 1.300115, 0.3952948), Vector3(-0.2432177, 1.297266, 0.4546194), Vector3(-0.1963754, 1.293166, 0.5054284), Vector3(-0.1392368, 1.287589, 0.5409096), Vector3(-0.07108912, 1.280308, 0.5542506), Vector3(0.006576872, 1.246094, 0.532299), Vector3(0.08345714, 1.177601, 0.4807868), Vector3(0.1470443, 1.101423, 0.4212279), Vector3(0.184831, 1.044156, 0.3751365), Vector3(0.188622, 1.024766, 0.358118), Vector3(0.1772888, 1.014029, 0.3481012), Vector3(0.1567076, 1.005239, 0.3399001), Vector3(0.1290545, 0.9981999, 0.3333332), Vector3(0.09650542, 0.992718, 0.3282188), Vector3(0.06123636, 0.9885985, 0.3243755), Vector3(0.02542335, 0.9856468, 0.3216217), Vector3(-0.008757725, 0.9836682, 0.3197757), Vector3(-0.03913082, 0.9824679, 0.3186559), Vector3(-0.06351995, 0.9818516, 0.3180809), Vector3(-0.07974917, 0.9816246, 0.3178691), Vector3(-0.08564241, 0.9815921, 0.3178388)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.3987193, 0.002435652, -0.01197162, 0.9169916), Quaternion(0.3923402, -0.02827722, -0.003872912, 0.9193773), Quaternion(0.3732026, -0.1109337, 0.01797891, 0.9209182), Quaternion(0.3405915, -0.229404, 0.04944619, 0.9104539), Quaternion(0.2968616, -0.3607166, 0.08454031, 0.8801192), Quaternion(0.2498955, -0.4790933, 0.1163919, 0.8333517), Quaternion(0.2104171, -0.5663849, 0.1400173, 0.7844285), Quaternion(0.1878458, -0.615075, 0.1532109, 0.7502822), Quaternion(0.1911443, -0.6235954, 0.1563361, 0.7417222), Quaternion(0.2295668, -0.6057254, 0.1578697, 0.7453007), Quaternion(0.2968203, -0.564431, 0.1573006, 0.7540372), Quaternion(0.3828986, -0.4996309, 0.15197, 0.7620124), Quaternion(0.475463, -0.4137176, 0.1394719, 0.7637541), Quaternion(0.5617764, -0.3129425, 0.1183627, 0.756614), Quaternion(0.632017, -0.2058677, 0.08826968, 0.7418771), Quaternion(0.6810308, -0.1001046, 0.04912868, 0.7237145), Quaternion(0.7071068, 0, 0, 0.7071068), Quaternion(0.7274364, 0.09348596, -0.08957618, 0.6738492), Quaternion(0.7439855, 0.1760122, -0.2221418, 0.6051102), Quaternion(0.7429082, 0.2356912, -0.3496721, 0.5198716), Quaternion(0.7328964, 0.2654067, -0.4280036, 0.4574225), Quaternion(0.730195, 0.2680671, -0.4374899, 0.451174), Quaternion(0.7248426, 0.2600755, -0.4247823, 0.4759456), Quaternion(0.7131299, 0.244506, -0.3999988, 0.5212138), Quaternion(0.6931111, 0.2214865, -0.3633011, 0.5818534), Quaternion(0.6630231, 0.1915472, -0.3154893, 0.6512884), Quaternion(0.6226461, 0.1562659, -0.259046, 0.7216566), Quaternion(0.5743447, 0.1184669, -0.1984723, 0.7853042), Quaternion(0.5229762, 0.08172794, -0.1395071, 0.8368717), Quaternion(0.474579, 0.0494794, -0.08768148, 0.8744361), Quaternion(0.4348334, 0.0243577, -0.04726744, 0.8989397), Quaternion(0.4083178, 0.008184286, -0.02122996, 0.9125563), Quaternion(0.3987193, 0.002435652, -0.01197162, 0.9169916)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.09260776, 0.8663323, 0.185342), Vector3(0.09552625, 0.8722975, 0.1872614), Vector3(0.1031428, 0.8878654, 0.1922717), Vector3(0.113749, 0.9095439, 0.1992513), Vector3(0.1256364, 0.9338412, 0.2070782), Vector3(0.1370968, 0.9572657, 0.2146309), Vector3(0.1464217, 0.9763253, 0.2207877), Vector3(0.1519027, 0.9875284, 0.2244267), Vector3(0.1526679, 0.9889002, 0.2249734), Vector3(0.1526676, 0.9874709, 0.2250095), Vector3(0.152667, 0.9848888, 0.2250367), Vector3(0.1526662, 0.9814429, 0.2250561), Vector3(0.1526654, 0.9774216, 0.2250691), Vector3(0.1526646, 0.9731143, 0.2250771), Vector3(0.1526639, 0.9688092, 0.2250811), Vector3(0.1526635, 0.9647955, 0.2250826), Vector3(0.1526633, 0.9613618, 0.2250828), Vector3(0.1526635, 0.9586481, 0.2250824), Vector3(0.1526638, 0.9561996, 0.2250792), Vector3(0.1526642, 0.953413, 0.2250708), Vector3(0.1526645, 0.9496847, 0.2250545), Vector3(0.1523338, 0.9444323, 0.2248116), Vector3(0.1498658, 0.9375538, 0.2231618), Vector3(0.1453839, 0.9294295, 0.2201884), Vector3(0.1393619, 0.9204597, 0.2162032), Vector3(0.1322737, 0.9110448, 0.2115183), Vector3(0.1245933, 0.9015859, 0.2064457), Vector3(0.1167943, 0.892483, 0.2012975), Vector3(0.1093508, 0.8841369, 0.1963856), Vector3(0.1027365, 0.8769482, 0.1920221), Vector3(0.09742533, 0.8713175, 0.188519), Vector3(0.09389113, 0.8676454, 0.1861883), Vector3(0.09260776, 0.8663323, 0.185342)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.5877222, -0.00596408, 0.01339553, 0.80893), Quaternion(0.5720294, 0.0005202112, 0.0114205, 0.8201535), Quaternion(0.5293651, 0.01767141, 0.006173131, 0.8481877), Quaternion(0.4662708, 0.04187988, -0.001291459, 0.8836493), Quaternion(0.3915479, 0.06898348, -0.009731224, 0.9175167), Quaternion(0.3169786, 0.09453364, -0.01777065, 0.9435424), Quaternion(0.255595, 0.1145455, -0.02412758, 0.9596711), Quaternion(0.2195962, 0.1258784, -0.02775257, 0.9670378), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2167519, 0.1267615, -0.02803582, 0.9675559), Quaternion(0.2329308, 0.1217144, -0.02641848, 0.9644848), Quaternion(0.262408, 0.1123677, -0.0234331, 0.9581057), Quaternion(0.3020694, 0.09947603, -0.01933558, 0.9478844), Quaternion(0.3485445, 0.08389018, -0.01441151, 0.9334193), Quaternion(0.3982247, 0.06662532, -0.00899337, 0.914821), Quaternion(0.447467, 0.048852, -0.003454056, 0.8929586), Quaternion(0.4929031, 0.03181934, 0.001818984, 0.8695004), Quaternion(0.531697, 0.01675112, 0.00645555, 0.8467445), Quaternion(0.5616167, 0.004769062, 0.01012373, 0.8273219), Quaternion(0.5808675, -0.003119533, 0.01252971, 0.8138958), Quaternion(0.5877222, -0.00596408, 0.01339553, 0.80893)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.3006834, 0.003673685, -0.01165145, 0.9536458), Quaternion(0.2838202, -0.008774001, -0.009591215, 0.9587895), Quaternion(0.2383894, -0.04179043, -0.004100384, 0.9702615), Quaternion(0.1723104, -0.0885383, 0.003739554, 0.9810485), Quaternion(0.09576842, -0.1408952, 0.01261482, 0.9853009), Quaternion(0.02132198, -0.1900096, 0.02103921, 0.9813252), Quaternion(-0.03837159, -0.2280268, 0.02763738, 0.9725059), Quaternion(-0.07255197, -0.2490038, 0.03132451, 0.9652731), Quaternion(-0.07704487, -0.2493609, 0.0315612, 0.964825), Quaternion(-0.07691297, -0.235401, 0.03012117, 0.9683819), Quaternion(-0.07675058, -0.2101934, 0.02742027, 0.9742569), Quaternion(-0.07635966, -0.1755234, 0.02351364, 0.9812279), Quaternion(-0.07553887, -0.1332422, 0.01846201, 0.9880282), Quaternion(-0.07410005, -0.08538035, 0.01234638, 0.9935125), Quaternion(-0.07188222, -0.03416994, 0.005273925, 0.9968137), Quaternion(-0.068762, 0.01802529, -0.002626742, 0.9974668), Quaternion(-0.06465444, 0.06884044, -0.01122038, 0.9954673), Quaternion(-0.03377444, 0.1164002, -0.020308, 0.9924203), Quaternion(0.03377464, 0.1578818, -0.02898481, 0.9864545), Quaternion(0.1129376, 0.1886871, -0.035879, 0.9748616), Quaternion(0.1774847, 0.2048019, -0.03970381, 0.9617583), Quaternion(0.2091193, 0.2050546, -0.03992234, 0.9553156), Quaternion(0.2311833, 0.1962547, -0.03865903, 0.952126), Quaternion(0.2494539, 0.1810267, -0.0365103, 0.9506152), Quaternion(0.2643192, 0.1608363, -0.03367706, 0.9503331), Quaternion(0.2761046, 0.1371395, -0.0303586, 0.9508089), Quaternion(0.2851116, 0.1114278, -0.02675968, 0.9516193), Quaternion(0.2916514, 0.08524676, -0.02309382, 0.9524386), Quaternion(0.2960678, 0.06019025, -0.01958281, 0.9530674), Quaternion(0.2987469, 0.03788101, -0.01645403, 0.9534384), Quaternion(0.3001125, 0.01994756, -0.01393693, 0.9535935), Quaternion(0.3006105, 0.008009259, -0.01226039, 0.9536346), Quaternion(0.3006834, 0.003673685, -0.01165145, 0.9536458)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323), Quaternion(0.4876353, -0.001520552, 0.01385136, 0.8729362), Quaternion(0.4547144, 0.01376713, 0.01686636, 0.8903713), Quaternion(0.4071753, 0.03523459, 0.02105811, 0.9124272), Quaternion(0.3520184, 0.05931493, 0.02570022, 0.9337582), Quaternion(0.2975572, 0.08229879, 0.03006772, 0.9506749), Quaternion(0.2527367, 0.1006894, 0.03350951, 0.961698), Quaternion(0.2262813, 0.1114017, 0.03547496, 0.9670203), Quaternion(0.2224669, 0.1131068, 0.03571088, 0.9676984), Quaternion(0.2223531, 0.1133173, 0.03546578, 0.9677089), Quaternion(0.2222694, 0.1134765, 0.03504004, 0.967725), Quaternion(0.2222113, 0.1135915, 0.03449937, 0.9677443), Quaternion(0.222174, 0.1136694, 0.03390955, 0.9677646), Quaternion(0.222153, 0.1137175, 0.03333629, 0.9677836), Quaternion(0.2221436, 0.1137429, 0.0328454, 0.9677997), Quaternion(0.2221413, 0.1137528, 0.0325026, 0.9678105), Quaternion(0.2221415, 0.1137546, 0.03237372, 0.9678146), Quaternion(0.222142, 0.1137515, 0.03250457, 0.9678105), Quaternion(0.2221497, 0.1137324, 0.03280611, 0.9678008), Quaternion(0.2221743, 0.1136823, 0.03314193, 0.9677896), Quaternion(0.2222251, 0.1135862, 0.03337559, 0.9677812), Quaternion(0.2238948, 0.112811, 0.03330711, 0.9674894), Quaternion(0.2358392, 0.1079531, 0.03252114, 0.9652297), Quaternion(0.2574677, 0.09916836, 0.03107144, 0.9606824), Quaternion(0.2864576, 0.08725594, 0.02908243, 0.9536681), Quaternion(0.3203873, 0.07306624, 0.02668787, 0.9440875), Quaternion(0.3567601, 0.05753173, 0.02403888, 0.9321131), Quaternion(0.3930902, 0.04165875, 0.02130456, 0.9183086), Quaternion(0.427026, 0.02648924, 0.01866639, 0.9036586), Quaternion(0.4564499, 0.01305187, 0.0163095, 0.889504), Quaternion(0.4795094, 0.002325587, 0.01441479, 0.8774154), Quaternion(0.4945487, -0.004766907, 0.01315543, 0.8690374), Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323)]
+}
+
+[sub_resource type="Animation" id="Sword2"]
+resource_name = "Sword2"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0), Vector3(0, -0.01649978, 0), Vector3(0, -0.01788847, 0), Vector3(0, -0.02000014, 0), Vector3(0, -0.02266883, 9.313226e-10), Vector3(0, -0.02572861, 0), Vector3(0, -0.02901352, 0), Vector3(0, -0.03235762, 0), Vector3(0, -0.0355999, -1.862645e-09), Vector3(0, -0.03869294, -1.862645e-09), Vector3(0, -0.04170292, -1.862645e-09), Vector3(0, -0.04470092, -3.72529e-09), Vector3(0, -0.04775805, -5.587935e-09), Vector3(0, -0.05094543, -5.587935e-09), Vector3(0, -0.05433414, -5.587935e-09), Vector3(0, -0.0579953, -3.72529e-09), Vector3(0, -0.06200001, 0), Vector3(0, -0.06630766, -3.72529e-09), Vector3(0, -0.07043086, 0), Vector3(0, -0.07377045, -3.72529e-09), Vector3(0, -0.07572732, 0), Vector3(0, -0.0756696, -3.72529e-09), Vector3(0, -0.07320392, -3.72529e-09), Vector3(0, -0.06872624, 0), Vector3(0, -0.06270996, 0), Vector3(0, -0.05562851, 0), Vector3(0, -0.04795529, 0), Vector3(0, -0.04016373, 0), Vector3(0, -0.03272721, 0), Vector3(0, -0.02611917, 0), Vector3(0, -0.02081302, 1.862645e-09), Vector3(0, -0.01728216, 2.793968e-09), Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1), Quaternion(-0.002460539, 0.01258007, 0.0006592935, 0.9999177), Quaternion(-0.00891304, 0.0455705, 0.00238825, 0.9989186), Quaternion(-0.01793998, 0.09172307, 0.004807007, 0.9956114), Quaternion(-0.02804706, 0.1433982, 0.007515185, 0.9892391), Quaternion(-0.03770363, 0.19277, 0.01010266, 0.9804674), Quaternion(-0.04544532, 0.2323518, 0.01217705, 0.9714932), Quaternion(-0.04993084, 0.2552851, 0.01337892, 0.9654831), Quaternion(-0.04975495, 0.2561607, 0.01350462, 0.9652585), Quaternion(-0.04375488, 0.2388446, 0.01320527, 0.9699818), Quaternion(-0.03268924, 0.2068952, 0.01267273, 0.9777348), Quaternion(-0.01753968, 0.1630915, 0.01197287, 0.9863824), Quaternion(0.0006054044, 0.1105329, 0.01117815, 0.9938095), Quaternion(0.02051717, 0.0527824, 0.0103729, 0.9983414), Quaternion(0.04088026, -0.006258049, 0.009652959, 0.9990978), Quaternion(0.06040713, -0.06266771, 0.009121139, 0.9961629), Quaternion(0.0779548, -0.1128542, 0.008881826, 0.990509), Quaternion(0.09285289, -0.1544425, 0.01117533, 0.9835654), Quaternion(0.1048546, -0.1869656, 0.01654013, 0.9766146), Quaternion(0.1134833, -0.2097358, 0.02255672, 0.9708881), Quaternion(0.1181309, -0.2217159, 0.02676938, 0.967559), Quaternion(0.1181132, -0.2220849, 0.02726859, 0.9674627), Quaternion(0.113378, -0.2131812, 0.02617536, 0.9700589), Quaternion(0.104718, -0.1968981, 0.02417605, 0.9745158), Quaternion(0.09297243, -0.1748133, 0.02146438, 0.9799673), Quaternion(0.07901374, -0.1485671, 0.01824175, 0.9855719), Quaternion(0.0637669, -0.1198991, 0.01472175, 0.9906268), Quaternion(0.04820532, -0.090639, 0.01112907, 0.9946542), Quaternion(0.03332594, -0.06266176, 0.007693896, 0.9974487), Quaternion(0.02011979, -0.03783074, 0.004645029, 0.9990708), Quaternion(0.009548634, -0.01795402, 0.002204478, 0.9997908), Quaternion(0.002539277, -0.004774489, 0.0005862347, 0.9999853), Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.08564241, 0.9815921, 0.3178388), Vector3(-0.07139613, 0.9851767, 0.3178741), Vector3(-0.03421678, 0.9952044, 0.318121), Vector3(0.01755633, 1.010586, 0.3187914), Vector3(0.07558389, 1.030232, 0.3200968), Vector3(0.1315267, 1.053052, 0.3222488), Vector3(0.1770453, 1.077959, 0.3254592), Vector3(0.2038005, 1.103862, 0.3299398), Vector3(0.2068592, 1.129682, 0.3375965), Vector3(0.2011032, 1.154593, 0.3572699), Vector3(0.1887138, 1.178018, 0.3869366), Vector3(0.1687754, 1.199391, 0.4227081), Vector3(0.1403724, 1.218147, 0.4606956), Vector3(0.1025891, 1.233719, 0.4970104), Vector3(0.05450998, 1.245543, 0.5277642), Vector3(-0.004780643, 1.253051, 0.5490682), Vector3(-0.07619828, 1.25568, 0.5570337), Vector3(-0.1582595, 1.226495, 0.5391597), Vector3(-0.239884, 1.158605, 0.4965222), Vector3(-0.3075924, 1.081511, 0.4455986), Vector3(-0.3479055, 1.024714, 0.4028657), Vector3(-0.3521011, 1.009205, 0.3807459), Vector3(-0.3410904, 1.002338, 0.3651018), Vector3(-0.321095, 0.9967161, 0.3522936), Vector3(-0.2942289, 0.9922141, 0.3420375), Vector3(-0.2626062, 0.9887081, 0.3340501), Vector3(-0.2283409, 0.9860733, 0.3280477), Vector3(-0.1935472, 0.9841853, 0.3237467), Vector3(-0.1603389, 0.9829199, 0.3208637), Vector3(-0.1308303, 0.9821523, 0.319115), Vector3(-0.1071352, 0.9817581, 0.318217), Vector3(-0.09136796, 0.9816129, 0.3178861), Vector3(-0.08564241, 0.9815921, 0.3178388)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.3987193, 0.002435652, -0.01197162, 0.9169916), Quaternion(0.4008468, 0.02273026, -0.02346483, 0.9155625), Quaternion(0.405977, 0.07648664, -0.05388191, 0.9090815), Quaternion(0.4117339, 0.1523639, -0.09674922, 0.8932526), Quaternion(0.4163272, 0.2369345, -0.1444332, 0.8658365), Quaternion(0.4198977, 0.3159197, -0.1888743, 0.8295826), Quaternion(0.4248959, 0.3772373, -0.2233135, 0.7920142), Quaternion(0.4352999, 0.4122879, -0.2429902, 0.762554), Quaternion(0.45485, 0.4165817, -0.2464186, 0.7475622), Quaternion(0.4817983, 0.4026954, -0.2453507, 0.7385865), Quaternion(0.513974, 0.3748912, -0.2402022, 0.7332056), Quaternion(0.5494659, 0.3349116, -0.2288679, 0.7304388), Quaternion(0.586358, 0.2843292, -0.2091897, 0.7290961), Quaternion(0.6227505, 0.2245053, -0.1789285, 0.7278489), Quaternion(0.6566634, 0.1565616, -0.1357015, 0.7251667), Quaternion(0.6857914, 0.08141963, -0.07693917, 0.7191255), Quaternion(0.7071068, 0, 0, 0.7071068), Quaternion(0.7276146, -0.08581378, 0.1091454, 0.6717889), Quaternion(0.7425508, -0.1677378, 0.2418701, 0.6016488), Quaternion(0.7412701, -0.2309128, 0.3597195, 0.5174937), Quaternion(0.7325805, -0.2646696, 0.4294013, 0.4570453), Quaternion(0.7302424, -0.2680576, 0.4373863, 0.4512033), Quaternion(0.7252339, -0.2599858, 0.4238804, 0.4762025), Quaternion(0.7140899, -0.2442245, 0.3975358, 0.5219153), Quaternion(0.6946881, -0.22085, 0.3585224, 0.5831771), Quaternion(0.6650556, -0.1903548, 0.3077093, 0.653285), Quaternion(0.624802, -0.1543353, 0.2477952, 0.7241552), Quaternion(0.5762549, -0.1157122, 0.1836562, 0.7879159), Quaternion(0.5243909, -0.07819923, 0.1214538, 0.8391354), Quaternion(0.4754383, -0.04533488, 0.06702882, 0.8760196), Quaternion(0.4352304, -0.01979548, 0.02477714, 0.8997604), Quaternion(0.4084201, -0.003388635, -0.002346692, 0.9127849), Quaternion(0.3987193, 0.002435652, -0.01197162, 0.9169916)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.09260776, 0.8663323, 0.185342), Vector3(0.09552643, 0.8723786, 0.1873059), Vector3(0.1031434, 0.8881579, 0.1924309), Vector3(0.1137503, 0.910131, 0.1995677), Vector3(0.1256385, 0.9347587, 0.2075666), Vector3(0.1370996, 0.9585014, 0.2152782), Vector3(0.1464251, 0.9778202, 0.2215528), Vector3(0.1519065, 0.9891753, 0.2252409), Vector3(0.1526717, 0.9905509, 0.2257482), Vector3(0.1526714, 0.9889939, 0.2256919), Vector3(0.1526709, 0.9861882, 0.2255939), Vector3(0.1526701, 0.9824556, 0.2254694), Vector3(0.1526694, 0.9781176, 0.2253334), Vector3(0.1526686, 0.9734963, 0.2252013), Vector3(0.1526678, 0.9689134, 0.2250881), Vector3(0.1526672, 0.9646905, 0.2250091), Vector3(0.1526668, 0.9611495, 0.2249794), Vector3(0.1526665, 0.9584507, 0.2250057), Vector3(0.1526661, 0.9561092, 0.2250661), Vector3(0.152665, 0.9534786, 0.2251334), Vector3(0.1526627, 0.9499125, 0.2251801), Vector3(0.1523286, 0.9447869, 0.2249678), Vector3(0.1498581, 0.9379827, 0.2233304), Vector3(0.145375, 0.9298868, 0.2203568), Vector3(0.1393527, 0.9209079, 0.2163615), Vector3(0.1322651, 0.9114546, 0.2116588), Vector3(0.1245857, 0.9019357, 0.2065631), Vector3(0.1167882, 0.8927599, 0.2013888), Vector3(0.1093464, 0.8843359, 0.1964504), Vector3(0.1027337, 0.8770723, 0.192062), Vector3(0.09742396, 0.8713781, 0.1885383), Vector3(0.09389076, 0.867662, 0.1861935), Vector3(0.09260776, 0.8663323, 0.185342)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.5877222, -0.00596408, 0.01339553, 0.80893), Quaternion(0.5720294, 0.0005202112, 0.0114205, 0.8201535), Quaternion(0.5293651, 0.01767141, 0.006173131, 0.8481877), Quaternion(0.4662708, 0.04187988, -0.001291459, 0.8836493), Quaternion(0.3915479, 0.06898348, -0.009731224, 0.9175167), Quaternion(0.3169786, 0.09453364, -0.01777065, 0.9435424), Quaternion(0.255595, 0.1145455, -0.02412758, 0.9596711), Quaternion(0.2195962, 0.1258784, -0.02775257, 0.9670378), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2167519, 0.1267615, -0.02803582, 0.9675559), Quaternion(0.2329308, 0.1217144, -0.02641848, 0.9644848), Quaternion(0.262408, 0.1123677, -0.0234331, 0.9581057), Quaternion(0.3020694, 0.09947603, -0.01933558, 0.9478844), Quaternion(0.3485445, 0.08389018, -0.01441151, 0.9334193), Quaternion(0.3982247, 0.06662532, -0.00899337, 0.914821), Quaternion(0.447467, 0.048852, -0.003454056, 0.8929586), Quaternion(0.4929031, 0.03181934, 0.001818984, 0.8695004), Quaternion(0.531697, 0.01675112, 0.00645555, 0.8467445), Quaternion(0.5616167, 0.004769062, 0.01012373, 0.8273219), Quaternion(0.5808675, -0.003119533, 0.01252971, 0.8138958), Quaternion(0.5877222, -0.00596408, 0.01339553, 0.80893)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.3006834, 0.003673685, -0.01165145, 0.9536458), Quaternion(0.2976272, 0.01800342, -0.01301738, 0.9544237), Quaternion(0.288746, 0.05557138, -0.01658876, 0.9556476), Quaternion(0.2743867, 0.1080731, -0.02155522, 0.955284), Quaternion(0.2552407, 0.1667309, -0.02707002, 0.9520086), Quaternion(0.2326027, 0.2226366, -0.03229418, 0.9461955), Quaternion(0.2082308, 0.2674814, -0.0364676, 0.9400872), Quaternion(0.1839584, 0.2938804, -0.0389324, 0.9371649), Quaternion(0.1610988, 0.2975166, -0.03938882, 0.9402019), Quaternion(0.1393111, 0.2904329, -0.03927463, 0.9458852), Quaternion(0.1190208, 0.275523, -0.03861691, 0.9531159), Quaternion(0.1007681, 0.2532765, -0.03713184, 0.9614147), Quaternion(0.08501402, 0.2241479, -0.03453443, 0.9702256), Quaternion(0.07216242, 0.1885227, -0.03053562, 0.9789379), Quaternion(0.06258118, 0.14669, -0.02483641, 0.9868885), Quaternion(0.0566242, 0.09882612, -0.01712037, 0.9933449), Quaternion(0.0546515, 0.04498795, -0.007045519, 0.9974667), Quaternion(0.08350098, -0.0135687, 0.00543503, 0.9964006), Quaternion(0.150289, -0.07026377, 0.01853704, 0.985968), Quaternion(0.2244509, -0.1159176, 0.02960072, 0.9671136), Quaternion(0.2761612, -0.141932, 0.03610729, 0.9498877), Quaternion(0.2870225, -0.1445373, 0.03671306, 0.9462448), Quaternion(0.2902967, -0.1383707, 0.03470415, 0.9462436), Quaternion(0.2931368, -0.1272903, 0.03108561, 0.947049), Quaternion(0.2955237, -0.1124163, 0.02622594, 0.9483356), Quaternion(0.2974394, -0.09487949, 0.0204969, 0.9497936), Quaternion(0.2988807, -0.07583408, 0.01427736, 0.9511655), Quaternion(0.2998695, -0.05645852, 0.007953132, 0.952275), Quaternion(0.300457, -0.03794658, 0.001914039, 0.9530383), Quaternion(0.3007239, -0.02149471, -0.003450216, 0.9534628), Quaternion(0.3007737, -0.008291252, -0.007753374, 0.9536279), Quaternion(0.3007225, 0.0004876466, -0.01061359, 0.9536526), Quaternion(0.3006834, 0.003673685, -0.01165145, 0.9536458)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323), Quaternion(0.4875249, -0.001256797, 0.01273474, 0.8730153), Quaternion(0.4542978, 0.01471966, 0.01283782, 0.8906358), Quaternion(0.4062964, 0.03714126, 0.01299526, 0.9128938), Quaternion(0.350591, 0.06226286, 0.01320414, 0.9343635), Quaternion(0.2956011, 0.08618875, 0.01348612, 0.9513201), Quaternion(0.2503854, 0.105253, 0.01389203, 0.9623077), Quaternion(0.2237662, 0.1162298, 0.01449537, 0.9675791), Quaternion(0.2200748, 0.1176999, 0.01548682, 0.9682325), Quaternion(0.22025, 0.1173671, 0.01745075, 0.9681996), Quaternion(0.2205558, 0.1167879, 0.02019252, 0.9681467), Quaternion(0.2209436, 0.1160511, 0.02339158, 0.9680749), Quaternion(0.2213649, 0.1152461, 0.02672738, 0.9679885), Quaternion(0.2217725, 0.1144626, 0.02987942, 0.9678959), Quaternion(0.2221203, 0.1137907, 0.03252729, 0.96781), Quaternion(0.2223621, 0.1133211, 0.03435079, 0.9677466), Quaternion(0.2224529, 0.1131444, 0.03502977, 0.9677222), Quaternion(0.2223714, 0.1132983, 0.0346837, 0.9677353), Quaternion(0.2221847, 0.1136532, 0.03373923, 0.96777), Quaternion(0.221979, 0.1140494, 0.03233691, 0.9678184), Quaternion(0.221841, 0.1143272, 0.03061726, 0.9678732), Quaternion(0.2234244, 0.1137366, 0.02872644, 0.9676365), Quaternion(0.2353376, 0.1089561, 0.02679391, 0.9654155), Quaternion(0.2569723, 0.1001758, 0.02484604, 0.9608917), Quaternion(0.2859987, 0.08820713, 0.02290091, 0.9538867), Quaternion(0.3199883, 0.07391311, 0.02098596, 0.9443009), Quaternion(0.3564353, 0.05824001, 0.01914077, 0.9323068), Quaternion(0.3928455, 0.04220909, 0.01741625, 0.9184702), Quaternion(0.4268587, 0.02687785, 0.0158711, 0.9037796), Quaternion(0.4563503, 0.01329042, 0.01456721, 0.8895817), Quaternion(0.4794627, 0.002440359, 0.01356562, 0.8774542), Quaternion(0.4945363, -0.004736017, 0.0129244, 0.869048), Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323)]
+}
+
+[sub_resource type="Animation" id="Sword3"]
+resource_name = "Sword3"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0), Vector3(0, -0.01626527, 0), Vector3(0, -0.01703955, 0), Vector3(0, -0.01829056, -9.313226e-10), Vector3(0, -0.01998601, 0), Vector3(0, -0.02209362, -9.313226e-10), Vector3(0, -0.02458111, 0), Vector3(0, -0.0274162, 0), Vector3(0, -0.03056659, 0), Vector3(0, -0.03400001, 0), Vector3(0, -0.03768053, -1.862645e-09), Vector3(0, -0.04155771, -1.862645e-09), Vector3(0, -0.04557743, -5.587935e-09), Vector3(0, -0.04968562, -5.587935e-09), Vector3(0, -0.05382817, -3.72529e-09), Vector3(0, -0.057951, -5.587935e-09), Vector3(0, -0.06200001, 0), Vector3(0, -0.06589386, -3.72529e-09), Vector3(0, -0.06944224, 0), Vector3(0, -0.07242759, 0), Vector3(0, -0.07463236, 0), Vector3(0, -0.07583898, 0), Vector3(0, -0.0756048, 0), Vector3(0, -0.07267639, -3.72529e-09), Vector3(0, -0.06741562, 0), Vector3(0, -0.06044445, 3.72529e-09), Vector3(0, -0.05238485, 0), Vector3(0, -0.04385876, -1.862645e-09), Vector3(0, -0.03548818, 0), Vector3(0, -0.02789506, 0), Vector3(0, -0.02170133, 2.793968e-09), Vector3(0, -0.017529, 2.793968e-09), Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1), Quaternion(-0.001787633, -0.003134192, -0.0001642564, 0.9999936), Quaternion(-0.006581128, -0.01153878, -0.0006047222, 0.9999117), Quaternion(-0.01352608, -0.02371547, -0.001242878, 0.9996265), Quaternion(-0.02176249, -0.03815636, -0.001999697, 0.9990329), Quaternion(-0.03042454, -0.0533436, -0.002795627, 0.9981089), Quaternion(-0.03864604, -0.06775844, -0.003551077, 0.9969467), Quaternion(-0.04556721, -0.07989348, -0.004187051, 0.9957527), Quaternion(-0.05033839, -0.08825885, -0.004625458, 0.994814), Quaternion(-0.05211639, -0.09137619, -0.004788835, 0.9944402), Quaternion(-0.04722756, -0.08641826, -0.004698895, 0.9951279), Quaternion(-0.03401765, -0.07304007, -0.004465692, 0.9967388), Quaternion(-0.01467291, -0.05348108, -0.004143732, 0.9984525), Quaternion(0.008562654, -0.03004199, -0.003788806, 0.9995048), Quaternion(0.03337219, -0.005108149, -0.003458994, 0.9994241), Quaternion(0.05741447, 0.01889439, -0.0032141, 0.9981666), Quaternion(0.07839727, 0.03957344, -0.003114499, 0.9961315), Quaternion(0.09464571, 0.05516868, -0.00367981, 0.9939744), Quaternion(0.1064278, 0.06605422, -0.005073687, 0.9921111), Quaternion(0.1143931, 0.07306119, -0.006825726, 0.9907218), Quaternion(0.1191426, 0.07697898, -0.008464582, 0.9898524), Quaternion(0.1212484, 0.07857397, -0.009514071, 0.9894618), Quaternion(0.1206935, 0.07822452, -0.009604771, 0.9895564), Quaternion(0.1148194, 0.07441738, -0.00913731, 0.9905529), Quaternion(0.1042394, 0.06756017, -0.008295348, 0.9922203), Quaternion(0.0901725, 0.05844313, -0.007175917, 0.994184), Quaternion(0.07385713, 0.0478687, -0.005877543, 0.9961021), Quaternion(0.0565562, 0.03665552, -0.004500736, 0.9977162), Quaternion(0.03955069, 0.0256338, -0.003147437, 0.9988838), Quaternion(0.02412522, 0.01563613, -0.001919877, 0.9995849), Quaternion(0.0115543, 0.007488646, -0.0009194894, 0.9999048), Quaternion(0.0030967, 0.002007022, -0.0002464321, 0.9999932), Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.08564241, 0.9815921, 0.3178388), Vector3(-0.09119846, 1.001659, 0.3179411), Vector3(-0.1060887, 1.055438, 0.318657), Vector3(-0.1276461, 1.133296, 0.3206001), Vector3(-0.1532039, 1.225603, 0.324384), Vector3(-0.1800951, 1.322726, 0.3306223), Vector3(-0.2056529, 1.415033, 0.3399284), Vector3(-0.2272103, 1.492892, 0.3529165), Vector3(-0.2421006, 1.546671, 0.3701994), Vector3(-0.2476566, 1.566737, 0.3923914), Vector3(-0.2379382, 1.560632, 0.4196816), Vector3(-0.212875, 1.542407, 0.450076), Vector3(-0.178605, 1.512198, 0.4809129), Vector3(-0.141266, 1.470139, 0.5095306), Vector3(-0.106996, 1.416366, 0.5332673), Vector3(-0.08193277, 1.351014, 0.5494614), Vector3(-0.07221439, 1.274218, 0.5554509), Vector3(-0.07254337, 1.187685, 0.5450976), Vector3(-0.07342283, 1.099408, 0.5186052), Vector3(-0.0746917, 1.018953, 0.4828254), Vector3(-0.07618882, 0.9558839, 0.4446096), Vector3(-0.0777531, 0.9197662, 0.4108091), Vector3(-0.07922691, 0.9152431, 0.3868309), Vector3(-0.08053292, 0.9185029, 0.3681341), Vector3(-0.08167407, 0.9243588, 0.3531627), Vector3(-0.08265682, 0.9321188, 0.3415031), Vector3(-0.0834876, 0.9410905, 0.3327411), Vector3(-0.08417289, 0.9505813, 0.3264628), Vector3(-0.08471911, 0.9598989, 0.3222543), Vector3(-0.08513273, 0.9683512, 0.3197017), Vector3(-0.08542019, 0.9752457, 0.3183908), Vector3(-0.08558793, 0.9798901, 0.3179078), Vector3(-0.08564241, 0.9815921, 0.3178388)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.3987193, 0.002435652, -0.01197162, 0.9169916), Quaternion(0.3784876, -0.002814415, -0.01319144, 0.9255081), Quaternion(0.3217499, -0.01727052, -0.01651706, 0.9465231), Quaternion(0.2338121, -0.03894696, -0.02141158, 0.9712655), Quaternion(0.1229724, -0.0650997, -0.02716413, 0.9899), Quaternion(0.002907366, -0.0920435, -0.03290156, 0.995207), Quaternion(-0.1096694, -0.1160278, -0.03782523, 0.9864479), Quaternion(-0.2002448, -0.1344115, -0.04146117, 0.9695961), Quaternion(-0.259323, -0.1459457, -0.04366992, 0.9537004), Quaternion(-0.2805187, -0.1499924, -0.04442977, 0.9470152), Quaternion(-0.2445738, -0.1439487, -0.04263955, 0.9579376), Quaternion(-0.1418242, -0.1268634, -0.03757864, 0.9810094), Quaternion(0.02049914, -0.09967236, -0.02952429, 0.9943709), Quaternion(0.2214048, -0.06565807, -0.0194488, 0.9727747), Quaternion(0.4220132, -0.03242497, -0.009604716, 0.9059588), Quaternion(0.5875346, -0.008672103, -0.002568793, 0.8091485), Quaternion(0.7071068, 0, 0, 0.7071068), Quaternion(0.7898598, 0, 0, 0.6132876), Quaternion(0.8485439, 0, 0, 0.529125), Quaternion(0.8894208, 0, 0, 0.4570895), Quaternion(0.9156472, 0, 0, 0.4019828), Quaternion(0.9287348, 0, 0, 0.3707451), Quaternion(0.9286973, 1.60739e-05, -7.90058e-05, 0.3708387), Quaternion(0.9151012, 0.0001370364, -0.000673556, 0.4032238), Quaternion(0.8867894, 0.0003617096, -0.001777861, 0.4621702), Quaternion(0.8413128, 0.0006703006, -0.003294635, 0.5405381), Quaternion(0.7775614, 0.001033629, -0.005080454, 0.6287856), Quaternion(0.6984911, 0.001411655, -0.006938506, 0.7155837), Quaternion(0.6120917, 0.001761609, -0.008658591, 0.7907376), Quaternion(0.5293807, 0.002050597, -0.01007901, 0.848322), Quaternion(0.4610058, 0.002261928, -0.01111774, 0.8873246), Quaternion(0.4153012, 0.002391042, -0.01175236, 0.9096048), Quaternion(0.3987193, 0.002435652, -0.01197162, 0.9169916)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.09260776, 0.8663323, 0.185342), Vector3(0.09466705, 0.8705571, 0.1867076), Vector3(0.100186, 0.8818792, 0.1903673), Vector3(0.1081761, 0.898271, 0.1956656), Vector3(0.1176491, 0.9177045, 0.2019472), Vector3(0.1276164, 0.938152, 0.2085565), Vector3(0.1370897, 0.9575855, 0.2148381), Vector3(0.1450806, 0.9739773, 0.2201364), Vector3(0.1506007, 0.9852995, 0.2237961), Vector3(0.1526615, 0.9895242, 0.2251617), Vector3(0.1526628, 0.9883637, 0.2251553), Vector3(0.1526637, 0.985271, 0.2251383), Vector3(0.1526642, 0.9808289, 0.2251143), Vector3(0.1526644, 0.9756203, 0.2250865), Vector3(0.1526646, 0.970228, 0.2250584), Vector3(0.1526649, 0.9652346, 0.2250336), Vector3(0.1526654, 0.9612232, 0.2250154), Vector3(0.1526664, 0.9585616, 0.2250054), Vector3(0.1526675, 0.9567575, 0.2249985), Vector3(0.1526687, 0.9551037, 0.2249879), Vector3(0.1526697, 0.9528927, 0.2249663), Vector3(0.1526703, 0.9494171, 0.2249272), Vector3(0.1522748, 0.943996, 0.2246093), Vector3(0.1493433, 0.9365461, 0.2226374), Vector3(0.144077, 0.9275827, 0.2191469), Vector3(0.1370986, 0.917647, 0.2145444), Vector3(0.1290306, 0.9072802, 0.2092363), Vector3(0.1204956, 0.8970233, 0.2036293), Vector3(0.1121163, 0.8874178, 0.1981301), Vector3(0.1045152, 0.8790047, 0.1931453), Vector3(0.09831505, 0.8723252, 0.1890812), Vector3(0.09413835, 0.8679208, 0.1863446), Vector3(0.09260776, 0.8663323, 0.185342)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.5877222, -0.00596408, 0.01339553, 0.80893), Quaternion(0.5766861, -0.001393699, 0.01200396, 0.8168764), Quaternion(0.5462037, 0.01098259, 0.008223599, 0.8375401), Quaternion(0.4998974, 0.02913973, 0.00264544, 0.8655903), Quaternion(0.4421259, 0.05081322, -0.004063437, 0.8955034), Quaternion(0.3787589, 0.07346704, -0.011136, 0.9225076), Quaternion(0.3169786, 0.09453364, -0.01777065, 0.9435424), Quaternion(0.2643741, 0.1117372, -0.02323218, 0.9576437), Quaternion(0.2280801, 0.1232337, -0.02690495, 0.9654373), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2145879, 0.1274322, -0.02825103, 0.9679437), Quaternion(0.2171765, 0.1266298, -0.02799358, 0.967479), Quaternion(0.2363981, 0.1206251, -0.02606991, 0.9637873), Quaternion(0.2710489, 0.1095902, -0.02254838, 0.9560409), Quaternion(0.3169786, 0.09453362, -0.01777065, 0.9435424), Quaternion(0.3696584, 0.07663126, -0.01212891, 0.925923), Quaternion(0.4242963, 0.05730037, -0.006082339, 0.9036883), Quaternion(0.4762369, 0.03814108, -0.0001341254, 0.8784895), Quaternion(0.5214314, 0.02078815, 0.00521592, 0.853024), Quaternion(0.556689, 0.006765261, 0.009513766, 0.830639), Quaternion(0.5795395, -0.002570581, 0.01236252, 0.8148465), Quaternion(0.5877222, -0.00596408, 0.01339553, 0.80893)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.3006834, 0.003673685, -0.01165145, 0.9536458), Quaternion(0.2819835, 0.0006598732, -0.009743983, 0.9593695), Quaternion(0.2302573, -0.007586232, -0.004506124, 0.9730898), Quaternion(0.1518, -0.01984988, 0.003334986, 0.9882064), Quaternion(0.05498821, -0.0345947, 0.01284577, 0.9978049), Quaternion(-0.04850128, -0.04989612, 0.02281703, 0.9973152), Quaternion(-0.1453784, -0.06378915, 0.03196829, 0.9868001), Quaternion(-0.2239363, -0.07474098, 0.03925569, 0.9709406), Quaternion(-0.2757535, -0.08180429, 0.04399431, 0.9567301), Quaternion(-0.2944912, -0.08432581, 0.04569398, 0.9508293), Quaternion(-0.2903522, -0.07609599, 0.04257685, 0.9529388), Quaternion(-0.2772202, -0.05492268, 0.03456071, 0.9586126), Quaternion(-0.2539425, -0.02604633, 0.02363148, 0.9665798), Quaternion(-0.2193455, 0.005343104, 0.01175564, 0.9755619), Quaternion(-0.1722314, 0.03412586, 0.0008754265, 0.9844649), Quaternion(-0.1112614, 0.05524042, -0.007088667, 0.9922295), Quaternion(-0.03484869, 0.06357291, -0.01020295, 0.9973165), Quaternion(0.05662587, 0.06253223, -0.009679953, 0.9963883), Quaternion(0.153897, 0.05915063, -0.008312378, 0.9862798), Quaternion(0.2441028, 0.05385651, -0.006547201, 0.9682306), Quaternion(0.3146257, 0.04739598, -0.004885048, 0.9480194), Quaternion(0.3546667, 0.0406334, -0.003826136, 0.9341017), Quaternion(0.3598392, 0.03428788, -0.003725147, 0.9323767), Quaternion(0.3570205, 0.02853534, -0.004115628, 0.9336516), Quaternion(0.3518774, 0.023368, -0.004816546, 0.935742), Quaternion(0.3450141, 0.01879022, -0.005745068, 0.9383918), Quaternion(0.3370384, 0.01480689, -0.006818157, 0.9413499), Quaternion(0.3285649, 0.01142326, -0.007952671, 0.9443789), Quaternion(0.3202157, 0.00864463, -0.00906555, 0.9472619), Quaternion(0.3126198, 0.006475972, -0.01007404, 0.9498029), Quaternion(0.3064098, 0.004921844, -0.0108958, 0.9518247), Quaternion(0.30222, 0.00398641, -0.01144888, 0.9531611), Quaternion(0.3006834, 0.003673685, -0.01165145, 0.9536458)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.03125, 0.0625, 0.09375, 0.125, 0.15625, 0.1875, 0.21875, 0.25, 0.28125, 0.3125, 0.34375, 0.375, 0.40625, 0.4375, 0.46875, 0.5, 0.53125, 0.5625, 0.59375, 0.625, 0.65625, 0.6875, 0.71875, 0.75, 0.78125, 0.8125, 0.84375, 0.875, 0.90625, 0.9375, 0.96875, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323), Quaternion(0.4912492, -0.003168552, 0.01316701, 0.8709139), Quaternion(0.4675182, 0.0080542, 0.01445026, 0.8838288), Quaternion(0.4321553, 0.02442475, 0.01636067, 0.9013199), Quaternion(0.3889013, 0.04391048, 0.01869945, 0.9200424), Quaternion(0.3421668, 0.06434432, 0.02126228, 0.9371925), Quaternion(0.2969491, 0.08354053, 0.02385569, 0.9509329), Quaternion(0.2584743, 0.09945156, 0.02631508, 0.9605249), Quaternion(0.2318407, 0.1102445, 0.02851159, 0.9660658), Quaternion(0.2219021, 0.114221, 0.03034032, 0.9678805), Quaternion(0.2219135, 0.114179, 0.03167577, 0.9678401), Quaternion(0.2219618, 0.1140772, 0.032543, 0.9678122), Quaternion(0.2220353, 0.1139354, 0.03306349, 0.9677943), Quaternion(0.2221223, 0.1137729, 0.03335869, 0.9677835), Quaternion(0.2222107, 0.1136092, 0.03354999, 0.9677757), Quaternion(0.2222889, 0.113464, 0.0337588, 0.9677675), Quaternion(0.2223449, 0.1133566, 0.03410647, 0.9677551), Quaternion(0.2223724, 0.1132967, 0.03467337, 0.9677356), Quaternion(0.2223889, 0.1132542, 0.03537573, 0.9677113), Quaternion(0.2224174, 0.1131893, 0.03608879, 0.9676862), Quaternion(0.2224813, 0.1130623, 0.03668782, 0.9676638), Quaternion(0.2226038, 0.1128334, 0.03704818, 0.9676485), Quaternion(0.2246881, 0.1117479, 0.03695247, 0.9672964), Quaternion(0.238916, 0.105897, 0.03584627, 0.9645829), Quaternion(0.2643163, 0.09556133, 0.03382345, 0.9590939), Quaternion(0.297823, 0.08178379, 0.03108172, 0.9506034), Quaternion(0.336232, 0.06569426, 0.02783828, 0.9390726), Quaternion(0.3762672, 0.04853872, 0.02433993, 0.9249187), Quaternion(0.4147438, 0.03164688, 0.02085916, 0.9091486), Quaternion(0.4487507, 0.01636178, 0.0176802, 0.8933322), Quaternion(0.4757502, 0.003972704, 0.01508364, 0.8794422), Quaternion(0.4935225, -0.004311448, 0.01333743, 0.8696203), Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323)]
+}
+
+[sub_resource type="Animation" id="SwordIdle"]
+resource_name = "SwordIdle"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.08564241, 0.9815921, 0.3178388)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.3987193, 0.002435652, -0.01197162, 0.9169916)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.09260776, 0.8663323, 0.185342)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.5877222, -0.00596408, 0.01339553, 0.80893)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.3006834, 0.003673685, -0.01165145, 0.9536458)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323)]
+}
+
+[sub_resource type="Animation" id="SwordRun"]
+resource_name = "SwordRun"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.08563203, 1.128796, 0.4251648), Vector3(-0.08563254, 1.121823, 0.4163663), Vector3(-0.08563361, 1.105123, 0.394446), Vector3(-0.0856348, 1.084638, 0.3649581), Vector3(-0.08563673, 1.064775, 0.3288241), Vector3(-0.08563969, 1.049629, 0.2878442), Vector3(-0.08564132, 1.043589, 0.2519662), Vector3(-0.08564126, 1.049938, 0.2307739), Vector3(-0.08564088, 1.056287, 0.2242477), Vector3(-0.08563983, 1.055445, 0.2365183), Vector3(-0.08563837, 1.054603, 0.2646932), Vector3(-0.08563684, 1.057428, 0.2980096), Vector3(-0.08563527, 1.068603, 0.3344718), Vector3(-0.0856337, 1.089575, 0.3725517), Vector3(-0.08563254, 1.111397, 0.4038239), Vector3(-0.08563209, 1.124696, 0.4206155), Vector3(-0.08563203, 1.128796, 0.4251648)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.2164366, 4.658173e-05, -0.005337129, 0.9762821), Quaternion(0.2247347, 0.0001058201, -0.005834134, 0.9744025), Quaternion(0.2419164, 0.0002390391, -0.006845359, 0.970273), Quaternion(0.2588113, 0.00040156, -0.007848909, 0.965896), Quaternion(0.2756259, 0.0006369562, -0.009108819, 0.9612216), Quaternion(0.2925632, 0.0009523025, -0.01075965, 0.9561853), Quaternion(0.3006853, 0.001120758, -0.01163947, 0.9536518), Quaternion(0.2944771, 0.001042681, -0.01161302, 0.9555874), Quaternion(0.2839968, 0.0008992036, -0.01142531, 0.9587569), Quaternion(0.2785652, 0.0007947353, -0.01089418, 0.9603553), Quaternion(0.2756234, 0.000705699, -0.01009219, 0.9612126), Quaternion(0.2700918, 0.0005857344, -0.009185666, 0.9627906), Quaternion(0.2588105, 0.0004255639, -0.008120513, 0.965894), Quaternion(0.2411554, 0.0002398218, -0.006884941, 0.9704621), Quaternion(0.2249472, 0.0001023766, -0.005865263, 0.9743533), Quaternion(0.2176556, 5.355454e-05, -0.005413972, 0.9760106), Quaternion(0.2164366, 4.658173e-05, -0.005337129, 0.9762821)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.09272242, 0.8544492, -0.1083582), Vector3(0.09269555, 0.8439323, -0.08812022), Vector3(0.09264899, 0.8367785, -0.03274137), Vector3(0.09262266, 0.8400069, 0.04910606), Vector3(0.09261195, 0.8584449, 0.1460701), Vector3(0.0926041, 0.9006166, 0.2448742), Vector3(0.0925981, 0.9566256, 0.3272226), Vector3(0.09259532, 1.009656, 0.3771904), Vector3(0.09259476, 1.033641, 0.3933564), Vector3(0.09259585, 1.023116, 0.3802435), Vector3(0.09259874, 0.9944042, 0.3425376), Vector3(0.09260391, 0.9532414, 0.2825453), Vector3(0.09261629, 0.9111189, 0.2020049), Vector3(0.09264012, 0.8791754, 0.1051109), Vector3(0.0926726, 0.8613796, 0.006450206), Vector3(0.09270633, 0.8570969, -0.07440791), Vector3(0.09272242, 0.8544492, -0.1083582)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.7425694, -0.02312697, 0.03183153, 0.6686124), Quaternion(0.731479, -0.02002136, 0.02844996, 0.680976), Quaternion(0.700666, -0.01415759, 0.02222296, 0.7130027), Quaternion(0.6527674, -0.009678801, 0.01778403, 0.7572877), Quaternion(0.5877079, -0.006605257, 0.01483565, 0.8089103), Quaternion(0.5067905, -0.00412455, 0.01215934, 0.8619736), Quaternion(0.4225966, -0.002280075, 0.009876076, 0.9062612), Quaternion(0.3540873, -0.001267759, 0.008418896, 0.9351737), Quaternion(0.3255579, -0.0009724982, 0.007920413, 0.9454885), Quaternion(0.3378927, -0.001174085, 0.008579156, 0.9411448), Quaternion(0.374586, -0.001821182, 0.01032842, 0.9271328), Quaternion(0.4334945, -0.003091224, 0.01295613, 0.9010578), Quaternion(0.5074587, -0.005623592, 0.01680716, 0.8614938), Quaternion(0.5876204, -0.009905407, 0.02199327, 0.8087773), Quaternion(0.6622989, -0.01532769, 0.0270916, 0.748593), Quaternion(0.7195612, -0.02065483, 0.03058119, 0.6934478), Quaternion(0.7425694, -0.02312697, 0.03183153, 0.6686124)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.1132016, 0.0006042086, -0.005303022, 0.9935577), Quaternion(0.1216508, 0.0007150732, -0.005791112, 0.9925558), Quaternion(0.1391699, 0.0009532641, -0.006782873, 0.9902448), Quaternion(0.1564298, 0.001219794, -0.007763936, 0.9876579), Quaternion(0.173641, 0.001585596, -0.008992337, 0.9847667), Quaternion(0.191012, 0.002071775, -0.01060116, 0.9815284), Quaternion(0.1993544, 0.002331273, -0.01145856, 0.9798578), Quaternion(0.192978, 0.002252049, -0.01143515, 0.9811339), Quaternion(0.1822236, 0.002088549, -0.01126873, 0.9831904), Quaternion(0.1766545, 0.001927705, -0.01075807, 0.9842123), Quaternion(0.1736394, 0.001756755, -0.009963138, 0.9847574), Quaternion(0.1679739, 0.00154271, -0.009072506, 0.9857486), Quaternion(0.1564293, 0.001272058, -0.008031547, 0.9876558), Quaternion(0.138391, 0.0009595368, -0.006822008, 0.9903537), Quaternion(0.1218673, 0.0007149025, -0.005822433, 0.9925292), Quaternion(0.1144438, 0.0006180366, -0.005379086, 0.993415), Quaternion(0.1132016, 0.0006042086, -0.005303022, 0.9935577)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.6686127, -0.02632758, 0.02923972, 0.7425693), Quaternion(0.6562904, -0.02288551, 0.0262013, 0.7537059), Quaternion(0.6222987, -0.01640297, 0.02062135, 0.7823364), Quaternion(0.5700334, -0.01148472, 0.0166749, 0.8213722), Quaternion(0.4999343, -0.008119822, 0.01406394, 0.8659112), Quaternion(0.4139135, -0.005372953, 0.01166159, 0.9102256), Quaternion(0.3255516, -0.003299915, 0.009583641, 0.9454701), Quaternion(0.2543952, -0.002140828, 0.00824026, 0.9670628), Quaternion(0.224944, -0.00179508, 0.007775371, 0.974339), Quaternion(0.2376651, -0.002064421, 0.008409434, 0.9713086), Quaternion(0.2756222, -0.002890819, 0.01008147, 0.9612089), Quaternion(0.3369334, -0.004428572, 0.01256203, 0.9414343), Quaternion(0.4146281, -0.007349612, 0.01612726, 0.9098184), Quaternion(0.499861, -0.01215007, 0.02083739, 0.8657697), Quaternion(0.5804217, -0.01807556, 0.02534101, 0.8137211), Quaternion(0.6431345, -0.02373829, 0.02825464, 0.7648636), Quaternion(0.6686127, -0.02632758, 0.02923972, 0.7425693)]
+}
+
+[sub_resource type="Animation" id="SwordSwap"]
+resource_name = "SwordSwap"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1), Quaternion(0.002585292, 0, 0, 0.9999967), Quaternion(0.009049118, 0, 0, 0.9999592), Quaternion(0.01745242, 0, 0, 0.9998478), Quaternion(0.02585459, 0, 0, 0.9996658), Quaternion(0.03231573, 0, 0, 0.9994777), Quaternion(0.03489956, 0, 0, 0.9993908), Quaternion(0.03340077, 0, 0, 0.9994421), Quaternion(0.02944884, 0, 0, 0.9995664), Quaternion(0.02386025, 0, 0, 0.9997153), Quaternion(0.01745242, 0, 0, 0.9998478), Quaternion(0.01104391, 0, 0, 0.9999391), Quaternion(0.005453438, 0, 0, 0.9999851), Quaternion(0.001499653, 0, 0, 0.9999989), Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.08564241, 0.9815921, 0.3178388), Vector3(-0.08564156, 0.9709513, 0.3161245), Vector3(-0.08563943, 0.9443492, 0.3118388), Vector3(-0.08563668, 0.9097663, 0.3062674), Vector3(-0.0856339, 0.8751836, 0.3006959), Vector3(-0.08563179, 0.8485814, 0.2964102), Vector3(-0.08563092, 0.8379405, 0.2946959), Vector3(-0.08563142, 0.844113, 0.2956904), Vector3(-0.08563273, 0.860386, 0.298312), Vector3(-0.08563456, 0.8833929, 0.3020185), Vector3(-0.08563666, 0.9097663, 0.3062674), Vector3(-0.08563878, 0.9361399, 0.3105163), Vector3(-0.08564062, 0.9591465, 0.3142228), Vector3(-0.08564192, 0.9754196, 0.3168444), Vector3(-0.08564241, 0.9815921, 0.3178388)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.3987193, 0.002435652, -0.01197162, 0.9169916), Quaternion(0.409331, 0.002360383, -0.01137035, 0.9123122), Quaternion(0.4356806, 0.002170361, -0.009856864, 0.9000449), Quaternion(0.4694586, 0.001920021, -0.007872378, 0.8829173), Quaternion(0.5025612, 0.001666918, -0.005876565, 0.8645201), Quaternion(0.5274774, 0.001471035, -0.004339041, 0.8495568), Quaternion(0.5372955, 0.00139252, -0.003724466, 0.8433848), Quaternion(0.5316108, 0.001438072, -0.004080907, 0.8469777), Quaternion(0.5164843, 0.001558048, -0.005021263, 0.8562806), Quaternion(0.494772, 0.001727191, -0.006350898, 0.8689981), Quaternion(0.4694586, 0.001920021, -0.007872378, 0.8829173), Quaternion(0.4437522, 0.002111243, -0.00938727, 0.896098), Quaternion(0.4210577, 0.00227637, -0.01070043, 0.9069679), Quaternion(0.4048794, 0.002392044, -0.01162315, 0.9142932), Quaternion(0.3987193, 0.002435652, -0.01197162, 0.9169916)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.09260776, 0.8663323, 0.185342), Vector3(0.09260666, 0.8565845, 0.1830459), Vector3(0.09260391, 0.8322153, 0.1773056), Vector3(0.09260032, 0.8005351, 0.1698433), Vector3(0.09259674, 0.7688551, 0.1623809), Vector3(0.09259397, 0.7444858, 0.1566407), Vector3(0.09259288, 0.734738, 0.1543445), Vector3(0.09259351, 0.7403924, 0.1556765), Vector3(0.09259521, 0.7552996, 0.1591879), Vector3(0.09259759, 0.7763753, 0.1641524), Vector3(0.09260032, 0.8005352, 0.1698432), Vector3(0.09260305, 0.824695, 0.1755342), Vector3(0.09260544, 0.8457707, 0.1804987), Vector3(0.09260713, 0.860678, 0.1840101), Vector3(0.09260776, 0.8663323, 0.185342)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.5877222, -0.00596408, 0.01339553, 0.80893), Quaternion(0.5970702, -0.005788067, 0.01281583, 0.8020658), Quaternion(0.6201419, -0.005343572, 0.01135555, 0.7843894), Quaternion(0.6494145, -0.004757634, 0.009438474, 0.7603613), Quaternion(0.6777531, -0.004164855, 0.007507823, 0.7352396), Quaternion(0.6988419, -0.003705832, 0.006018721, 0.7152414), Quaternion(0.7070922, -0.003521782, 0.005423069, 0.707092), Quaternion(0.7023195, -0.003628566, 0.005768565, 0.7118292), Quaternion(0.6895638, -0.003909757, 0.006679646, 0.7241837), Quaternion(0.6711171, -0.004306053, 0.007966907, 0.7412962), Quaternion(0.6494145, -0.004757634, 0.009438474, 0.7603613), Quaternion(0.6271684, -0.005205236, 0.01090214, 0.7787901), Quaternion(0.607363, -0.005591574, 0.01216965, 0.7943117), Quaternion(0.5931526, -0.00586211, 0.01305959, 0.8049629), Quaternion(0.5877222, -0.00596408, 0.01339553, 0.80893)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.3006834, 0.003673685, -0.01165145, 0.9536458), Quaternion(0.311726, 0.003535978, -0.01106134, 0.9501011), Quaternion(0.3392136, 0.003188795, -0.009576003, 0.9406554), Quaternion(0.3745968, 0.002732391, -0.007628555, 0.9271524), Quaternion(0.4094412, 0.002272055, -0.005670131, 0.9123161), Quaternion(0.435785, 0.00191653, -0.004161507, 0.9000393), Quaternion(0.4461944, 0.001774205, -0.003558505, 0.8949273), Quaternion(0.4401655, 0.001856766, -0.003908232, 0.8979063), Quaternion(0.4241492, 0.002074377, -0.004830895, 0.9055772), Quaternion(0.4012266, 0.00238158, -0.006135568, 0.9159552), Quaternion(0.3745968, 0.002732391, -0.007628554, 0.9271524), Quaternion(0.3476535, 0.003080916, -0.009115163, 0.9375737), Quaternion(0.3239472, 0.0033824, -0.01040387, 0.946012), Quaternion(0.3070918, 0.003593892, -0.01130945, 0.951606), Quaternion(0.3006834, 0.003673685, -0.01165145, 0.9536458)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.07142857142857142, 0.14285714285714285, 0.21428571428571427, 0.2857142857142857, 0.35714285714285715, 0.42857142857142855, 0.5, 0.5714285714285714, 0.6428571428571429, 0.7142857142857143, 0.7857142857142857, 0.8571428571428571, 0.9285714285714286, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323), Quaternion(0.5099608, -0.007095981, 0.01214061, 0.8600827), Quaternion(0.5347537, -0.006501279, 0.01073479, 0.8449148), Quaternion(0.5663776, -0.00571816, 0.008889459, 0.8240782), Quaternion(0.5971869, -0.004926821, 0.007031349, 0.8020563), Quaternion(0.6202505, -0.004314658, 0.005598385, 0.784372), Quaternion(0.6293074, -0.004069354, 0.005025235, 0.7771295), Quaternion(0.6240659, -0.004211668, 0.005357676, 0.7813421), Quaternion(0.6100884, -0.004586552, 0.006234373, 0.7922956), Quaternion(0.5899542, -0.005115232, 0.007473158, 0.807386), Quaternion(0.5663776, -0.005718162, 0.008889459, 0.8240782), Quaternion(0.542327, -0.006316305, 0.01029832, 0.8400807), Quaternion(0.5210077, -0.006833021, 0.01151851, 0.853447), Quaternion(0.5057619, -0.007195098, 0.0123753, 0.8625545), Quaternion(0.4999464, -0.00733162, 0.01269873, 0.8659323)]
+}
+
+[sub_resource type="Animation" id="SwordTuck"]
+resource_name = "SwordTuck"
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.058, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.1478094, 0, 0, 0.9890159)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.05370709, 0.9940348, 0.2578838)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.3007059, 0, 0, 0.953717)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.0617234, 0.8753461, 0.147469)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.5000002, 0, 0, 0.8660254)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.2870148, 0.02056296, -0.0291129, 0.9572629)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0.4990703, -0.03048271, 0.05279763, 0.8644144)]
+}
+
+[sub_resource type="Animation" id="SwordWalk"]
+resource_name = "SwordWalk"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:RootPosition")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.016, 0)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:RootRotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Quaternion(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:MainGripPosition")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.08563583, 1.059743, 0.3851368), Vector3(-0.0856363, 1.056409, 0.3796677), Vector3(-0.08563731, 1.04833, 0.3661915), Vector3(-0.08563837, 1.038056, 0.3483639), Vector3(-0.0856398, 1.026819, 0.3268773), Vector3(-0.08564176, 1.016334, 0.302835), Vector3(-0.08564296, 1.011557, 0.281947), Vector3(-0.08564311, 1.012999, 0.2696809), Vector3(-0.08564314, 1.015414, 0.2659266), Vector3(-0.08564258, 1.016749, 0.273251), Vector3(-0.08564135, 1.018204, 0.2898451), Vector3(-0.08564012, 1.021718, 0.3091041), Vector3(-0.08563884, 1.028941, 0.3302812), Vector3(-0.08563747, 1.040268, 0.3529182), Vector3(-0.08563638, 1.051368, 0.3718563), Vector3(-0.08563592, 1.057843, 0.3822408), Vector3(-0.08563583, 1.059743, 0.3851368)]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:MainGripRotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.2980306, 0.000793749, -0.008491882, 0.9545182), Quaternion(0.3025744, 0.0008662152, -0.008792931, 0.9530849), Quaternion(0.3119894, 0.001019803, -0.00941803, 0.9500384), Quaternion(0.3212578, 0.001183666, -0.01005653, 0.9469378), Quaternion(0.3304947, 0.001386176, -0.01082078, 0.9437449), Quaternion(0.3398139, 0.001636326, -0.01177255, 0.9404176), Quaternion(0.3442885, 0.001766683, -0.0123515, 0.9387811), Quaternion(0.340867, 0.001731853, -0.01244159, 0.9400276), Quaternion(0.3350963, 0.001657334, -0.01245434, 0.9421002), Quaternion(0.3321082, 0.001578012, -0.01218929, 0.9431613), Quaternion(0.3304917, 0.001488007, -0.01161567, 0.9437363), Quaternion(0.3274525, 0.001371993, -0.01099456, 0.9448028), Quaternion(0.3212569, 0.001217873, -0.01030521, 0.9469353), Quaternion(0.3115725, 0.00102958, -0.009519519, 0.9501742), Quaternion(0.3026905, 0.0008723349, -0.008864824, 0.9530473), Quaternion(0.2986971, 0.0008043337, -0.008555409, 0.9543093), Quaternion(0.2980306, 0.000793749, -0.008491882, 0.9545182)]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:OffGripPosition")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.09263997, 0.8398625, 0.02106214), Vector3(0.09263402, 0.8390659, 0.03299701), Vector3(0.09262303, 0.8389521, 0.06460798), Vector3(0.09261517, 0.8451029, 0.1098193), Vector3(0.09260997, 0.8614674, 0.1634149), Vector3(0.09260541, 0.8848139, 0.2195169), Vector3(0.09260193, 0.9115067, 0.2687398), Vector3(0.09260032, 0.9362376, 0.3018589), Vector3(0.09259996, 0.9474081, 0.3137965), Vector3(0.09260088, 0.9429191, 0.3052439), Vector3(0.09260333, 0.9301767, 0.2811693), Vector3(0.09260717, 0.9109208, 0.2439152), Vector3(0.09261353, 0.889505, 0.195697), Vector3(0.09262295, 0.8702741, 0.1398584), Vector3(0.09263225, 0.8549223, 0.08438346), Vector3(0.09263809, 0.8444667, 0.03966153), Vector3(0.09263997, 0.8398625, 0.02106214)]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:OffGripRotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.6782162, -0.01240161, 0.02087009, 0.7344614), Quaternion(0.6713713, -0.01144566, 0.01965677, 0.7407721), Quaternion(0.6527639, -0.009529978, 0.01736367, 0.7573025), Quaternion(0.6247103, -0.007804042, 0.0155783, 0.7806624), Quaternion(0.5877147, -0.006308676, 0.01416951, 0.8089195), Quaternion(0.5430322, -0.004887471, 0.0127377, 0.839601), Quaternion(0.4975431, -0.003717056, 0.01154957, 0.8673544), Quaternion(0.4609749, -0.003012861, 0.01094119, 0.8873407), Quaternion(0.4458578, -0.002786757, 0.01079111, 0.8950346), Quaternion(0.4524024, -0.002984081, 0.01121169, 0.8917385), Quaternion(0.4718969, -0.003557656, 0.01227752, 0.8815612), Quaternion(0.5033562, -0.00451347, 0.01375726, 0.8639578), Quaternion(0.543391, -0.005996581, 0.01568707, 0.8393118), Quaternion(0.5876717, -0.008051535, 0.01799549, 0.8088592), Quaternion(0.6302475, -0.01017658, 0.01990391, 0.7760726), Quaternion(0.6641859, -0.01177665, 0.02073611, 0.7471872), Quaternion(0.6782162, -0.01240161, 0.02087009, 0.7344614)]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:RightPalmPosition")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.156994, -0.5606928, -0.8130046)]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath(".:RightPalmRotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.1966235, 0.001677044, -0.008362392, 0.980442), Quaternion(0.2012924, 0.00178085, -0.008653931, 0.9794914), Quaternion(0.2109742, 0.001998669, -0.009259837, 0.9774457), Quaternion(0.2205159, 0.002227031, -0.009879141, 0.9753309), Quaternion(0.230036, 0.002509661, -0.0106166, 0.9731211), Quaternion(0.2396519, 0.002863035, -0.01153159, 0.9707862), Quaternion(0.2442731, 0.003048088, -0.01209917, 0.9696263), Quaternion(0.24074, 0.003022241, -0.01219877, 0.9705083), Quaternion(0.2347843, 0.002950087, -0.01221288, 0.9719663), Quaternion(0.2317016, 0.002839176, -0.01195494, 0.9727094), Quaternion(0.2300339, 0.002694023, -0.0113965, 0.9731122), Quaternion(0.2268998, 0.002514876, -0.01079162, 0.9738551), Quaternion(0.2205153, 0.002288389, -0.01012145, 0.9753283), Quaternion(0.2105454, 0.002018697, -0.009359566, 0.9775372), Quaternion(0.2014119, 0.001794183, -0.008725075, 0.9794663), Quaternion(0.1973084, 0.001694273, -0.008424502, 0.9803038), Quaternion(0.1966235, 0.001677044, -0.008362392, 0.980442)]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath(".:LeftPalmPosition")
+tracks/8/interp = 1
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0.0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.156994, -0.5606928, -0.8130046)]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath(".:LeftPalmRotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = false
+tracks/9/keys = {
+"times": PackedFloat32Array(0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Quaternion(0.5977287, -0.01451519, 0.01945944, 0.8013308), Quaternion(0.5902616, -0.01343765, 0.01835269, 0.8068916), Quaternion(0.5700284, -0.01129277, 0.0162724, 0.8213863), Quaternion(0.5396866, -0.009389663, 0.01467721, 0.8416858), Quaternion(0.4999402, -0.007755233, 0.01343245, 0.8659211), Quaternion(0.4522953, -0.006192149, 0.01215705, 0.8917639), Quaternion(0.4041544, -0.004903954, 0.01109777, 0.9146103), Quaternion(0.3656971, -0.00414002, 0.01056632, 0.9306647), Quaternion(0.3498588, -0.003899469, 0.0104407, 0.9367362), Quaternion(0.356712, -0.004139676, 0.01083989, 0.9341424), Quaternion(0.3771635, -0.004821517, 0.01183838, 0.9260585), Quaternion(0.4102905, -0.005926769, 0.0132024, 0.9118401), Quaternion(0.4526822, -0.007603476, 0.01497432, 0.8915138), Quaternion(0.4999034, -0.009888465, 0.01708459, 0.8658562), Quaternion(0.5456733, -0.01220136, 0.01873113, 0.8376999), Quaternion(0.5824452, -0.01387966, 0.0193684, 0.8125207), Quaternion(0.5977287, -0.01451519, 0.01945944, 0.8013308)]
+}
+
+[resource]
+_data = {
+&"Staff1": SubResource("Staff1"),
+&"StaffAim": SubResource("StaffAim"),
+&"StaffIdle": SubResource("StaffIdle"),
+&"StaffRun": SubResource("StaffRun"),
+&"StaffStep": SubResource("StaffStep"),
+&"StaffSwap": SubResource("StaffSwap"),
+&"StaffTuck": SubResource("StaffTuck"),
+&"StaffWalk": SubResource("StaffWalk"),
+&"Sword1": SubResource("Sword1"),
+&"Sword2": SubResource("Sword2"),
+&"Sword3": SubResource("Sword3"),
+&"SwordIdle": SubResource("SwordIdle"),
+&"SwordRun": SubResource("SwordRun"),
+&"SwordSwap": SubResource("SwordSwap"),
+&"SwordTuck": SubResource("SwordTuck"),
+&"SwordWalk": SubResource("SwordWalk")
+}

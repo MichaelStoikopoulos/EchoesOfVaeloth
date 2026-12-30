@@ -4,7 +4,7 @@ extends "gait.gd"
 # limits how far a boot travels under the hip while it's on the floor.
 var frequency: float
 var support: float
-var heel_lift: float
+var boot: Animation
 var track: float
 var compression: float
 var sway: float
@@ -13,12 +13,21 @@ var twist: float
 var roll: float
 var landed := false
 
-func _init(hero: String) -> void:
+func _init(hero: String, step: Animation) -> void:
+	boot = step
 	match hero:
+		"Durgan":
+			frequency = 1.91
+			support = .40
+			track = .132
+			compression = .058
+			sway = .022
+			pitch = .09
+			twist = .18
+			roll = .102
 		"Kael":
 			frequency = 1.68
 			support = .58
-			heel_lift = .34
 			track = .073
 			compression = .058
 			sway = .024
@@ -28,7 +37,6 @@ func _init(hero: String) -> void:
 		"Elyndra":
 			frequency = 1.52
 			support = .48
-			heel_lift = .215
 			track = .061
 			compression = .027
 			sway = .014
@@ -38,7 +46,6 @@ func _init(hero: String) -> void:
 		"Nyssara":
 			frequency = 1.97
 			support = .61
-			heel_lift = .285
 			track = .09
 			compression = .04
 			sway = .017
@@ -68,18 +75,20 @@ func recovery(side: float) -> float:
 
 func foot_pitch(side: float, forward: float) -> float:
 	var u := recovery(side)
-	return sin(TAU*u)*lerpf(.16,.535,run)*weight*forward*(1-u)
+	var walk: Quaternion = boot.value_track_interpolate(1,u)
+	var sprint: Quaternion = boot.value_track_interpolate(3,u)
+	return walk.slerp(sprint,run).get_euler().x*weight*forward
 
 func placement(side: float, rest: Vector3, heading: Vector3) -> Vector3:
 	var phase := foot_phase(side)
 	var u := recovery(side)
 	var distance := (.5*stance-minf(phase,stance))*speed/cadence
 	# Swing past the standing leg with a bent knee and a trailing heel.
-	var drive := sin(TAU*u)
-	distance += speed/cadence*stance*smoothstep(0,1,u)
-	distance -= drive*lerpf(.085,.18,run)*weight
-	var lift := sin(PI*u)*lerpf(.085,heel_lift,run)*weight*(1+.32*drive)
+	var walk: Vector3 = boot.value_track_interpolate(0,u)
+	var sprint: Vector3 = boot.value_track_interpolate(2,u)
+	var arc := walk.lerp(sprint,run)*weight
+	distance += speed/cadence*stance*smoothstep(0,1,u)+arc.z
 	var lane := lerpf(.115,track,weight)+.047*absf(heading.x)*weight
 	var path := heading*distance
 	var x := side*maxf(.062,lane+side*path.x)
-	return Vector3(x,rest.y+lift,rest.z+path.z+.06*side*(1-weight))
+	return Vector3(x,rest.y+arc.y,rest.z+path.z+.06*side*(1-weight))
