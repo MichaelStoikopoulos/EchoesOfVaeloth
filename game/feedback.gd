@@ -1,10 +1,15 @@
 extends Node
 
 const CUES := {
-	&"step": [
-		preload("../art/audio/step.wav"),
-		preload("../art/audio/step_2.wav"),
-		preload("../art/audio/step_3.wav")
+	&"step_left": [
+		preload("../art/audio/stone_L1.wav"),
+		preload("../art/audio/stone_L2.wav"),
+		preload("../art/audio/stone_L3.wav")
+	],
+	&"step_right": [
+		preload("../art/audio/stone_R1.wav"),
+		preload("../art/audio/stone_R2.wav"),
+		preload("../art/audio/stone_R3.wav")
 	],
 	&"swing": [
 		preload("../art/audio/swing.wav"),
@@ -83,7 +88,10 @@ func play(cue: StringName, point: Vector3, pitch := 1.0) -> void:
 		voices.append(voice)
 	voice.global_position = point
 	voice.stream = next_take(cue)
-	voice.pitch_scale = lerpf(1.0, pitch, .55) * random.randf_range(.983, 1.017)
+	if cue in [&"step_left", &"step_right"]:
+		voice.pitch_scale = 1.0
+	else:
+		voice.pitch_scale = lerpf(1.0, pitch, .55) * random.randf_range(.983, 1.017)
 	voice.volume_db = linear_to_db(sound_level)
 	voice.play()
 

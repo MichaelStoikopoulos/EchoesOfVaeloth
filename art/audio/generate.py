@@ -41,13 +41,6 @@ def scuff(at, duration, count):
                for _ in range(count))
 
 
-def step():
-    toe = RNG.uniform(.037, .072)
-    return (layer(69, 168, .036) + .58*layer(170, 425, .023) +
-            .45*layer(94, 285, .033, .006, toe) + .31*scuff(.004, toe, 7) +
-            .23*layer(340, 1250, .057, .013, toe))
-
-
 def swing():
     # The leading edge moves air first, then the cloth and weapon tail pass.
     peak = RNG.uniform(.059, .081)
@@ -112,8 +105,13 @@ def save(name, samples, length, level_db):
 
 
 if __name__ == "__main__":
+    # Resume the original PCG64 sequence after the retired synthesized steps.
+    # This keeps the other eight cues byte-identical to their shipped takes.
+    state = RNG.bit_generator.state
+    state["state"]["state"] = 194091538342670477974704501104506734736
+    RNG.bit_generator.state = state
     for cue, build, duration, level in [
-        ("step", step, .34, -36), ("swing", swing, .39, -30),
+        ("swing", swing, .39, -30),
         ("hit", lambda: impact(False), .46, -26),
         ("heavy", lambda: impact(True), .66, -23), ("clash", clash, .68, -27),
         ("bow", bow, .39, -30), ("arrow", arrow, .42, -28),
