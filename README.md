@@ -19,7 +19,7 @@ Both images are staged in Godot. Co-op and AI companions are future work.
 
 Try a three-hit combo against a sentinel. Light hits tilt it away from contact. The third hit adds debris, a deeper impact, stagger on surviving targets and a short camera shake. Tap block just before contact for a sharper clash and a stronger controller pulse. Try blocking immediately after swinging with both Durgan sets. Compare arrow splinters with the staff’s blue ring.
 
-Select **Feedback** in `main.tscn` to adjust **Sound Level**, **Vibration** and **Shake Metres** independently. Zero disables each effect. Rumble requires a compatible controller and active gamepad input. [Sound sources and regeneration](art/audio/README.md)
+Select **Feedback** in `main.tscn` to adjust **Sound Level**, **Footstep Level**, **Vibration** and **Shake Metres** independently. Zero disables each effect. Rumble requires a compatible controller and active gamepad input. [Sound sources and regeneration](art/audio/README.md)
 
 ## Launch
 
@@ -49,6 +49,8 @@ Press **F7** in the running game to start a **fresh preview** with both clues un
 **F8** in the Sluice compares the updated room and the original blockout at the same position. Watch FPS and draw calls for several seconds at each setting, then repeat with **Z** for a closer view. Keep the resolution and camera fixed between samples. **R** starts a fresh Cellar run.
 
 ## Greyhaven playtest
+
+The [Blender sewer kit](art/sewer/README.md) supplies four room variations around the central Sluice. Footstep Level defaults to 35% of the previous gain and affects only footsteps.
 
 1. Defeat the Cellar sentinels. Approach the glowing shrine and press **E / A** to activate the Sluice checkpoint.
 2. Follow the gold markers to the Pump Gallery and Smugglers’ Store in either order. Clear each encounter, then interact with its marker to collect the mural clue or brass crank and return. The Sluice restores health on arrival.
@@ -140,6 +142,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 16 feedback checks, 9 classic model checks, 33 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 10 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
+With default tuning expect 10 smoke checks, 16 combat checks, 16 feedback checks, 9 classic model checks, 33 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 14 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

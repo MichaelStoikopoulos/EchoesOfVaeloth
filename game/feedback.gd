@@ -53,6 +53,7 @@ const CUES := {
 	]
 }
 @export_range(0, 1) var sound_level := .8
+@export_range(0, 1) var footstep_level := .35
 @export_range(0, 1) var vibration := .75
 @export_range(0, .15, .005) var shake_metres := .055
 const DURATION := .19
@@ -71,7 +72,9 @@ func next_take(cue: StringName) -> AudioStream:
 	return takes[index]
 
 func play(cue: StringName, point: Vector3, pitch := 1.0) -> void:
-	if sound_level <= 0 or DisplayServer.get_name() == "headless":
+	var step := cue in [&"step_left", &"step_right"]
+	var level := sound_level * footstep_level if step else sound_level
+	if level <= 0 or DisplayServer.get_name() == "headless":
 		return
 	var voice: AudioStreamPlayer3D
 	for candidate in voices:
@@ -88,11 +91,11 @@ func play(cue: StringName, point: Vector3, pitch := 1.0) -> void:
 		voices.append(voice)
 	voice.global_position = point
 	voice.stream = next_take(cue)
-	if cue in [&"step_left", &"step_right"]:
+	if step:
 		voice.pitch_scale = 1.0
 	else:
 		voice.pitch_scale = lerpf(1.0, pitch, .55) * random.randf_range(.983, 1.017)
-	voice.volume_db = linear_to_db(sound_level)
+	voice.volume_db = linear_to_db(level)
 	voice.play()
 
 func contact(kind: StringName, point: Vector3, source: Node) -> void:
