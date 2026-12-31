@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://c6ycax8mnb675"
-path="res://.godot/imported/step.wav-f245759284fbddd2972c3b22f7d2e563.sample"
+uid="uid://dhk5bn4bgidry"
+path="res://.godot/imported/arcane_3.wav-44121848639e0495affc5bf2667c8ddd.sample"
 
 [deps]
 
-source_file="res://art/audio/step.wav"
-dest_files=["res://.godot/imported/step.wav-f245759284fbddd2972c3b22f7d2e563.sample"]
+source_file="res://art/audio/arcane_3.wav"
+dest_files=["res://.godot/imported/arcane_3.wav-44121848639e0495affc5bf2667c8ddd.sample"]
 
 [params]
 

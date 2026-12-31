@@ -50,6 +50,7 @@ var windup: float
 var recovery := 0.0
 var pending := false
 var step_distance := 0.0
+var next_step_left := true
 var swing_sounded := false
 var hurt := 0.0
 
@@ -245,7 +246,8 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		var stride := .93 if not hostile else .79
 		if step_distance >= stride:
 			step_distance = fmod(step_distance, stride)
-			sound.emit(&"step", global_position, 1.12 if uses_energy else .9)
+			sound.emit(&"step_left" if next_step_left else &"step_right", global_position, 1.0)
+			next_step_left = not next_step_left
 	if pending and not ranged and not swing_sounded and elapsed >= swing_delay * .52:
 		swing_sounded = true
 		sound.emit(&"swing", global_position + Vector3.UP, .78 if combo == 3 or hostile else 1.0)
@@ -265,7 +267,8 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 	model.animate(dt, basis.inverse() * get_real_velocity(), progress if progress < 2 and stagger <= 0 else -1.0,
 		hurt > 0, blocking, stagger > 0, combo)
 	if synced_steps and model.stride_style.landed:
-		sound.emit(&"step",global_position,1.18 if rogue else (1.12 if uses_energy else .9))
+		var left_landed: bool = model.stride_style.cycle < .5
+		sound.emit(&"step_left" if left_landed else &"step_right", global_position, 1.0)
 
 func strike(targets: Array) -> void:
 	for target in targets:

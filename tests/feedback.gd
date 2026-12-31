@@ -61,16 +61,28 @@ func run() -> void:
 	feedback.contact(&"heavy", Vector3.ZERO, pad)
 	check(pad.pulse == Vector3.ZERO, "vibration can be disabled")
 	var valid := true
-	for stream in feedback.CUES.values():
-		if stream.get_length() <= 0:
-			valid = false
-	check(feedback.CUES.size() == 9 and valid, "nine playable audio samples")
+	var varied := true
+	for cue in feedback.CUES:
+		var takes: Array = feedback.CUES[cue]
+		valid = valid and takes.size() == 3
+		for stream in takes:
+			valid = valid and stream.get_length() > 0
+		var previous: AudioStream
+		for i in 16:
+			var current: AudioStream = feedback.next_take(cue)
+			varied = varied and current in takes and current != previous
+			previous = current
+	check(feedback.CUES.size() == 10 and valid, "ten audio cues with three playable takes each")
+	check(varied, "successive sounds use different takes")
 	hero.sound.connect(func(cue, _point, _pitch): cues.append(cue))
 	var walk := still.duplicate()
 	walk.move = Vector2.LEFT
-	for i in 24:
+	for i in 72:
 		hero.tick(DT, walk, [])
-	check(&"step" in cues, "movement produces footsteps")
+	var alternating := cues.size() >= 3
+	for i in cues.size():
+		alternating = alternating and cues[i] in [&"step_left", &"step_right"] and (i == 0 or cues[i] != cues[i-1])
+	check(alternating, "movement alternates left and right foot recordings")
 	var hit := still.duplicate()
 	hit.attack = true
 	hero.tick(DT, hit, [])
