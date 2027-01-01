@@ -16,7 +16,7 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
-	change_scene_to_file("res://main.tscn")
+	change_scene_to_file("res://tests/fixtures/encounter.tscn")
 	await scene_changed
 	var room := current_scene
 	room.set_physics_process(false)
@@ -62,7 +62,7 @@ func run() -> void:
 				before = before and target.hp==200
 				hero.tick(DT,IDLE,[target])
 			var trail := props.sweep if heavy else props.arc
-			check(before and target.hp<200 and driver.combat.combo==combo and trail == null and driver.combat.swing>=1,"damage without a slash trail on hit %d, axe %s" % [combo+1,heavy])
+			check(before and target.hp<200 and driver.combat.combo==combo%2 and trail == null and driver.combat.swing>=1,"damage without a slash trail on hit %d, axe %s" % [combo+1,heavy])
 	check(hero.position==start,"combat animation cannot move the fighter")
 	var gap := 0.0
 	for combo in [1,2,3]:

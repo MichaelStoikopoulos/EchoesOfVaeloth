@@ -20,9 +20,12 @@ var restart := false
 const CYCLE := 99
 var choice := -1
 var close_view := false
+var map_open := false
 
 func _input(event: InputEvent) -> void:
 	if keyboard and event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode == KEY_TAB:
+			map_open = not map_open
 		if event.physical_keycode == KEY_F7:
 			preview = true
 		if event.physical_keycode == KEY_F8:
@@ -33,6 +36,8 @@ func _input(event: InputEvent) -> void:
 			swap_requested = true
 		if event.physical_keycode in [KEY_1, KEY_2, KEY_3, KEY_4]:
 			choice = event.physical_keycode - KEY_1
+	if event is InputEventJoypadButton and event.device == device and event.pressed and event.button_index == JOY_BUTTON_BACK:
+		map_open = not map_open
 	if event is InputEventJoypadButton and event.device == device and event.pressed and event.button_index == JOY_BUTTON_Y:
 		choice = CYCLE
 	if event is InputEventJoypadButton and event.device == device and event.pressed and event.button_index == JOY_BUTTON_A:

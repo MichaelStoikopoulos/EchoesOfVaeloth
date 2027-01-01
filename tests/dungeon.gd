@@ -86,7 +86,7 @@ func retry() -> void:
 	check(current_scene.dungeon.room == D.Room.SLUICE and hero.hp == hero.maximum,"retry at Sluice with full health")
 
 func run() -> void:
-	change_scene_to_file("res://main.tscn")
+	change_scene_to_file("res://tests/fixtures/encounter.tscn")
 	await scene_changed
 	attach()
 	var route = current_scene.dungeon

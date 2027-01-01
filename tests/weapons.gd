@@ -18,7 +18,7 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
-	change_scene_to_file("res://main.tscn")
+	change_scene_to_file("res://tests/fixtures/encounter.tscn")
 	await scene_changed
 	var source = current_scene.get_node("LocalInput")
 	var key := InputEventKey.new()
@@ -77,7 +77,7 @@ func run() -> void:
 			hero.tick(DT,IDLE,[target])
 		var remaining: float = hero.recovery
 		hero.tick(DT,HIT,[target])
-		check(hero.secondary and not hero.ranged and not hero.pending and hero.combo == 0
+		check(hero.secondary and not hero.ranged and not hero.pending and hero.swing_clip == 0
 			and is_equal_approx(hero.recovery,remaining-DT),id+" queued swap preserves cooldown")
 		check(hero.hp == hero.maximum-10 and hero.rage == 18 and hero.model.alternate.visible,
 			id+" keeps health and Rage")
@@ -87,10 +87,10 @@ func run() -> void:
 			and not hud.guide.visible and absf(row.get_node("Rage").value - (hero.energy if slot else hero.rage)) < .01,
 			id+" HUD reflects the active set")
 		if slot:
-			hero.combo = 3
+			hero.swing_clip = 2
 			room.shots.get_child(0).advance(.5)
 			check(is_equal_approx(hero.energy,92 if slot == 1 else 91+DT*2),id+" pays for original shot and receives correct refund")
-			hero.combo = 0
+			hero.swing_clip = 0
 		check(target.hp == target.maximum-original and target.stagger == 0,id+" original damage survives swap")
 		target.position = Vector3.FORWARD*1.4
 		target.hp = 300
@@ -108,9 +108,9 @@ func run() -> void:
 		check(target.hp == 300-base,id+" can swing at zero energy")
 		for i in 120:
 			hero.tick(DT,HIT,[target])
-			if target.stagger > 0:
+			if target.hp <= 300-3*base:
 				break
-		check(target.hp == 300-2*base-roundi(1.3*base) and target.stagger > 0,id+" third hit staggers")
+		check(target.hp == 300-3*base and target.stagger == 0 and hero.swing_clip == 1,id+" third swing returns left at base damage")
 		if slot:
 			hero.energy = 60
 			hero.tick(DT,DEFEND,[])

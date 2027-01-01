@@ -17,7 +17,7 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
-	change_scene_to_file("res://main.tscn")
+	change_scene_to_file("res://tests/fixtures/encounter.tscn")
 	await scene_changed
 	check(not current_scene.get_node("HUD").guide.visible, "no ranged guide on Durgan")
 	for slot in [1, 2]:

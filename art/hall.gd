@@ -11,33 +11,50 @@ var time := 0.0
 func build(route: D) -> void:
 	rng.seed = 919 + route.room
 	add_to_group("vaults")
-	var pavement := MeshInstance3D.new()
-	pavement.mesh = PlaneMesh.new()
-	pavement.mesh.size = Vector2(16,16)
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("flagstone.gdshader")
-	mat.set_shader_parameter("flags",preload("flags.png"))
-	mat.set_shader_parameter("grain",MINERAL)
-	mat.set_shader_parameter("layers",preload("masonry/rock_albedo.jpg"))
-	mat.set_shader_parameter("detail",preload("masonry/texture_bricks_normal.jpg"))
-	mat.set_shader_parameter("seal_radius",3.15 if route.room == D.Room.CELLAR else 4.12)
-	pavement.material_override = mat
-	add_child(pavement)
-	perimeter()
+	# Reuse the embedded stone maps
+	# without carrying a second texture atlas in the Blender export.
+	var source := preload("preview/environment/sewers/Sewer_Room_01.glb").instantiate()
+	var stone := (source.find_children("*","MeshInstance3D",true,false)[0] as MeshInstance3D).get_active_material(0).duplicate() as StandardMaterial3D
+	stone.albedo_color = Color("c2c6c5")
+	stone.roughness = .92
+	source.free()
+	var kit := preload("sewer/Greyhaven.glb").instantiate()
+	for piece in kit.get_children():
+		piece.owner = null
+	var turns := 1 if route.room == D.Room.STORE else (2 if route.room == D.Room.GALLERY else 0)
+	var floor_mesh := kit.get_node("Floor") as MeshInstance3D
+	kit.remove_child(floor_mesh)
+	floor_mesh.material_override = stone
+	floor_mesh.rotation.y = turns*PI/2
+	add_child(floor_mesh)
+	# Keep the cut edges low and solid when the near walls are hidden.
+	surface(Vector3(0,-1.34,0),58,58,true)
+	part(Vector3(0,-.8,0),Vector3(17.65,1.22,17.65),DARK)
+	for side in 4:
+		var angle := side*PI/2
+		for i in 16:
+			var curb := Vector3(i-7.5,-.05,-8.32).rotated(Vector3.UP,angle)
+			part(curb,Vector3(.986,.43,.84),MORTAR,0,Vector3(0,angle,0))
 	character_light()
 	finish()
-	for rotation_index in 4:
+	for i in 4:
 		var wall := Node3D.new()
+		wall.rotation.y = (i+turns)*PI/2
 		add_child(wall)
-		wall.rotation.y = rotation_index*PI/2
-		arcade(wall,route.room)
+		var panel := kit.get_node(["North","West","South","East"][i]) as MeshInstance3D
+		kit.remove_child(panel)
+		panel.material_override = stone
+		panel.rotation.y = -i*PI/2
+		wall.add_child(panel)
+		dress_wall(wall,route.room,i==0)
 		finish_wall(wall)
+	kit.free()
 	# Cool ceiling light opposed by amber fire in the lower recesses.
 	var shaft := SpotLight3D.new()
 	shaft.position = Vector3(3.2,8.5,-4)
 	shaft.look_at_from_position(shaft.position,Vector3(-1,0,1))
 	shaft.light_color = Color("99cff8") if route.room != D.Room.AQUEDUCT else Color("b295ff")
-	shaft.light_energy = 8.2
+	shaft.light_energy = 6.1
 	shaft.spot_range = 15
 	shaft.spot_angle = 20
 	shaft.spot_angle_attenuation = 1.65
@@ -62,64 +79,28 @@ func build(route: D) -> void:
 			candles(Vector3(cos(a)*4.48,0,sin(a)*4.48),4)
 	finish()
 
-func arcade(wall: Node3D, room: int) -> void:
-	var basis_y := wall.rotation.y
-	var panel := MeshInstance3D.new()
-	var shape := BoxMesh.new()
-	shape.size = Vector3(16.6,7,.6)
-	panel.mesh = shape
-	panel.position = Vector3(0,3.5,-8.34)
-	panel.material_override = Bulkhead.masonry(true)
-	wall.add_child(panel)
-	for x in [-5.4,0,5.4]:
-		var radius := 1.77 if x == 0 else 1.55
-		var h := 2.5
-		var center := Vector3(x,h,-7.987)
-		var axis := Vector3(0,basis_y,0)
-		var dark := "111313"
-		part(wall.transform*Vector3(x,h*.5,-7.99),Vector3(radius*2,h,.086),dark,0,axis)
-		part(wall.transform*center,Vector3(radius*2,.09,radius*2),dark,48,Vector3(PI/2,basis_y,0))
-		for i in range(-6,7):
-			var dx := i*radius/6.4
-			var height := h+sqrt(radius*radius-dx*dx)
-			part(wall.transform*Vector3(x+dx,height*.5,-7.88),Vector3(.065,height,.086),IRON,0,axis)
-		for y in [.34,1.93,2.6]:
-			part(wall.transform*Vector3(x,y,-7.82),Vector3(radius*2,.11,.08),IRON,0,axis)
-		for i in 21:
-			var a := (i+.5)*PI/21
-			var ray := Vector3(cos(a),sin(a),0)
-			var pos := center+ray*(radius+.25)+Vector3.BACK*.14
-			var rot := Vector3(0,basis_y,a)
-			part(wall.transform*pos,Vector3(.56 if i!=10 else .78,(radius+.25)*.151,.52),
-				STONE if i%4 else MORTAR,0,rot)
-			part(wall.transform*(pos+ray*.345),Vector3(.134,(radius+.6)*.15,.66),MORTAR,0,rot)
-		for s in [-1,1]:
-			for i in 6:
-				var pos := Vector3(x+s*(radius+.25),h*(i+.5)/6,-7.86)
-				part(wall.transform*pos,Vector3(.52,h/6-.016,.5),STONE,0,axis)
-			var base := wall.transform*Vector3(x+s*(radius+.18),0,-7.38)
-			if room != D.Room.STORE:
-				candles(base,7)
-		if x != 0 and room != D.Room.GALLERY:
-			banner(wall,x, "662530" if room == D.Room.CELLAR else "214344")
-	for x in [-7.82,-2.68,2.68,7.82]:
-		for i in 12:
-			var width := .93 if i in [0,1,6,9,10] else .71
-			var pos := wall.transform*Vector3(x,.26+i*.53,-7.81)
-			part(pos,Vector3(width,.51,width),MORTAR,8)
-			if i in [1,6,10]:
-				part(pos+Vector3.UP*.23,Vector3(width+.075,.084,width+.075),BAND,8)
-		if absf(x)<4:
-			var foot := wall.transform*Vector3(x,1.06,-7.16)
-			lamps.append(lantern(foot))
-			var brace := Vector3(0,basis_y,0)
-			part(foot+wall.basis.z*-.28,Vector3(.12,.13,.67),IRON,0,brace)
-	for y in [4.94,5.24,5.48]:
-		part(wall.transform*Vector3(0,y,-7.93),Vector3(16.3,.22,.59),STONE,0,Vector3(0,basis_y,0))
-	for i in 78:
-		var x := i*.2-7.7
-		var y := 4.7-.64*absf(sin(x*.59))
-		part(wall.transform*Vector3(x,y,-7.38),Vector3(.23,.059,.059),IRON,0,Vector3(0,basis_y,-.33*sin(x*1.18)))
+func dress_wall(wall: Node3D, room: int, portal: bool) -> void:
+	var yaw := Vector3(0,wall.rotation.y,0)
+	if portal:
+		# Recess the bars behind the existing arch. Collision stays at the
+		# threshold while the route handles travel at the interaction marker.
+		part(wall.transform*Vector3(0,2.4,-9.41),Vector3(3.8,5,.12),"101619",0,yaw)
+		for j in range(-5,6):
+			part(wall.transform*Vector3(j*.28,2.3,-8.85),Vector3(.06,4.6,.08),IRON,0,yaw)
+		for h in [.48,2.42,3.54]:
+			part(wall.transform*Vector3(0,h,-8.85),Vector3(3.16,.11,.09),BRASS,0,yaw)
+	for sign_x in [-1,1]:
+		# Close the diagonal seam where only one of two walls is visible.
+		var cap := wall.transform*Vector3(sign_x*8.33,2.52,-8.37)
+		part(cap,Vector3(.93,5.04,.93),MORTAR,0,yaw)
+		for height in [-2.27,-1.95,1.88,2.29]:
+			part(cap+Vector3.UP*height,Vector3(1.02,.16,1.02),STONE,0,yaw)
+		var foot := wall.transform*Vector3(sign_x*2.52,1.04,-7.46)
+		lamps.append(lantern(foot))
+		part(foot+Vector3(0,.1,0)-wall.basis.z*.27,Vector3(.17,.17,.76),IRON,0,yaw)
+		if room == D.Room.CELLAR or room == D.Room.AQUEDUCT:
+			banner(wall,sign_x*5.24,"662530" if room == D.Room.CELLAR else "214344")
+			candles(wall.transform*Vector3(sign_x*3.22,0,-7.23),6)
 
 func banner(wall: Node3D, x: float, color: String) -> void:
 	var yaw := wall.rotation.y

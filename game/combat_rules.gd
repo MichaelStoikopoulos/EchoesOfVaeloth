@@ -5,11 +5,9 @@ extends Resource
 @export var braking := 39.0
 @export var turn_speed := 20.0
 @export_range(0, 1) var swing_speed_factor := 0.35
-@export_group("Hammer")
+@export_group("Melee")
 @export var combo_timeout := 1.05
 @export var tap_buffer := 0.18
-@export var heavy_multiplier := 1.3
-@export var heavy_stagger := 0.62
 @export var knockback := 5.5
 @export_group("Shield")
 @export var perfect_window := 0.18
@@ -19,7 +17,6 @@ extends Resource
 @export var rage_limit := 100.0
 @export var kill_reward := 10.0
 @export var block_reward := 3.0
-@export var heavy_reward := 3.0
 @export var hurt_reward := 2.0
 @export var decay_delay := 10.0
 @export var decay_rate := 5.0

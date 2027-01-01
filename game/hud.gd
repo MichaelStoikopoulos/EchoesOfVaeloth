@@ -20,7 +20,7 @@ const Dungeon = preload("dungeon.gd")
 var zone := Label.new()
 var prompt := Label.new()
 var markers: Array[Label] = []
-var current_room := Dungeon.Room.CELLAR
+var current_room: int = -1
 var complete := false
 
 func bar(parent: Node, widget: ProgressBar, width: int, height: int, tint: String) -> void:
