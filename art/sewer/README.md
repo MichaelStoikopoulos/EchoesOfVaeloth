@@ -8,9 +8,9 @@ Press F5 to [explore Greyhaven](../../README.md#greyhaven-playtest). Edit the ro
 
 ## Edit
 
-Open [Greyhaven.blend](../source/Greyhaven.blend) in Blender 4.3.2. Floor and the four wall panels form the original shell. North supplies the walkable arch. Passage and Paving are cropped wall and tile sections for the connecting halls. Each wall has a matching Base object for camera cutaways. These extra parts are hidden in the Blender viewport. Preserve object names, origins and UV layers. The exporter makes the second UV layer primary for Godot and omits the duplicate textures.
+Open [Greyhaven.blend](../source/Greyhaven.blend) in Blender 4.3.2. Floor and the four wall panels form the original shell. North supplies the walkable arch. Passage and Paving are cropped wall and tile sections for the connecting halls. The archived Base objects are hidden in Blender and unused during play. Preserve object names, origins and UV layers. The exporter makes the second UV layer primary for Godot and omits the duplicate textures.
 
-`art/sewers.gd` reuses the supplied stone material and builds invisible physics shapes separately. Update those shapes and the Base pieces if you change the panel dimensions.
+`art/sewers.gd` reuses the supplied stone material and builds invisible physics shapes separately. The cutaway roof in `art/sewer_roof.gd` uses the very same material, with mirrored UVs from the outside wall of Passage. Its lighting layer receives ambient light to keep the roof in shadow. Update the roof cuts and collision shapes together when changing wall dimensions. If the source is unwrapped again, update the BRICK rectangle in the original 2048 × 2048 atlas coordinates.
 
 After saving changes in Blender, export from the repository root with the following commands.
 

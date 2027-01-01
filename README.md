@@ -47,7 +47,7 @@ The [Blender sewer kit](art/sewer/README.md) uses the supplied room for every wa
 1. Toggle **Tab / Back**. The map stays north up as you rotate the camera. The cyan dot follows your hero. The 15 numbered rooms connect through unnumbered junctions.
 2. Walk north from 1 through 2 to 4, then turn west. Try both routes to 5, including the loop through 6. Follow 7 north and turn east towards 8.
 3. Explore the loop by 9. Return to 8 and head north through 10 to 11. Check the three branches towards 13, 14 and 15.
-4. Rotate the camera under an arch. Nearby walls should drop to their stone bases and rise after you pass. Check backtracking with each weapon equipped.
+4. Rotate the camera under an arch. The perspective view keeps a 53° downward angle as you turn. Walls stay at full height. Turn the camera to see around them. A faint silhouette tracks your hero behind masonry. Check backtracking with each weapon equipped.
 
 ## Windows • Watch and Play
 
@@ -108,7 +108,7 @@ Durgan V2 and the three other heroes use Blender actions baked into `art/motion/
 
 ## Tuning and checks
 
-Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, horizontal rotation speed, impact pause and damage numbers. Expand Rules for alternate weapon stats, guard, combo, stagger, Rage, shot cost, shot speed, evasion and resource tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
+Adjust View Height on Greyhaven to change the normal vertical span at the hero. Lower values zoom in. Select Greyhaven to adjust movement, damage, HP, reach, windup, attack intervals, camera tracking, horizontal rotation speed, impact pause and damage numbers. Expand Rules for alternate weapon stats, guard, combo, stagger, Rage, shot cost, shot speed, evasion and resource tuning. Keep windups positive and shorter than half the attack interval. Units are metres and seconds. Select LocalInput for stick dead zones, movement response and controller turning sensitivity.
 
 Run from the checkout with Godot on PATH.
 
@@ -133,6 +133,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 31 sewer checks, 10 smoke checks, 16 combat checks, 16 feedback checks, 9 classic model checks, 33 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 14 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
+With default tuning expect 34 sewer checks, 10 smoke checks, 16 combat checks, 16 feedback checks, 9 classic model checks, 33 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 14 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check roof coverage, controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

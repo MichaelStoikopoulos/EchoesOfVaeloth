@@ -21,17 +21,48 @@ func run() -> void:
 	await physics_frame
 	await physics_frame
 	var hero: CharacterBody3D = room.party[1].hero
+	var camera: Camera3D = room.camera
+	var screen := root.get_visible_rect().size
+	var feet := camera.unproject_position(hero.position)
+	var head := camera.unproject_position(hero.position+Vector3.UP*1.4)
+	var height := (feet.y-head.y)/screen.y
+	check(camera.projection == Camera3D.PROJECTION_PERSPECTIVE and height > .09 and height < .15
+		and ((feet+head)/2).distance_to(screen/2) < screen.y*.05,"centered perspective framing at gameplay scale")
 	var world := room.get_node("Sewers")
-	var sides: Array = world.walls
-	world.cutaway(Vector3(0,0,-6),Vector3.FORWARD)
-	check(sides.any(func(w): return w.panel.mesh == w.low),"arch cuts down to original stone base")
-	world.cutaway(Vector3(0,0,50),Vector3.BACK)
-	check(sides.all(func(w): return w.panel.mesh == w.full),"walls restore behind the camera")
+	var roof := world.get_node("Roof")
+	var paths_open := true
+	for link in Layout.LINKS:
+		var a: Vector2 = Layout.ROOMS[link[0]]
+		var b: Vector2 = Layout.ROOMS[link[1]]
+		for patch in roof.patches:
+			paths_open = paths_open and not patch.intersects(Rect2(a,b-a).abs().grow(1.65))
+	check(paths_open,"roof leaves every passage open")
+	var surrounded := true
+	for id in Layout.ROOMS:
+		var center: Vector2 = Layout.ROOMS[id]
+		var corner := Vector2.ONE*(Layout.radius(id)+1.5)
+		surrounded = surrounded and roof.patches.any(func(r): return r.has_point(center+corner))
+	check(surrounded and roof.material_override == world.stone,"roof uses the same material as the walls and surrounds the rooms")
 	check(room.enemies.is_empty() and not room.has_node("Cellar") and get_nodes_in_group("vaults").is_empty(),"empty sewer scene")
 	var original := true
 	for mesh in world.find_children("*","MeshInstance3D",true,false):
+		if mesh == roof:
+			continue
 		original = original and world.meshes.values().has(mesh.mesh) and mesh.material_override == world.stone
-	check(original and world.stone.albedo_texture != null and world.stone.normal_enabled,"only source sewer geometry and textures")
+	check(original and world.stone.albedo_texture != null and world.stone.normal_enabled,"source sewer geometry and textures inside the border")
+	hero.position = Vector3(0,0,-11)
+	room.focus = hero.position
+	var fixed := true
+	for i in 8:
+		room.rotate_camera(1.0,45.0/room.yaw_degrees_per_second)
+		room.simulate(1./60)
+		fixed = fixed and is_equal_approx(camera.rotation_degrees.x,-53.0)
+		for panel in world.find_children("*","MeshInstance3D",true,false):
+			fixed = fixed and panel.visible and (panel == roof or panel.get_aabb().size.y < .2 or panel.get_aabb().size.y > 4)
+	check(fixed,"camera rotation keeps all sewer walls at full height")
+	hero.model.set_flash(true)
+	hero.model.set_flash(false)
+	check(hero.model.resting_overlay != null and hero.model.parts[0].material_overlay == hero.model.resting_overlay,"hero silhouette survives hit feedback")
 	var visited := {1:true}
 	var todo := [1]
 	while not todo.is_empty():

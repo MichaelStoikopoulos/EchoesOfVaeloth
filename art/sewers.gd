@@ -5,13 +5,6 @@ const Shapes = preload("shapes.gd")
 const WIDTH := 1.65 # Half width of the passage and the arch in metres.
 var stone: StandardMaterial3D
 var meshes := {}
-class Wall:
-	var panel: MeshInstance3D
-	var bounds: AABB
-	var full: Mesh
-	var low: Mesh
-
-var walls: Array[Wall] = []
 
 func _ready() -> void:
 	var source := preload("preview/environment/sewers/Sewer_Room_01.glb").instantiate()
@@ -24,6 +17,9 @@ func _ready() -> void:
 	for piece in kit.get_children():
 		meshes[piece.name] = piece.mesh
 	kit.free()
+	var roof := preload("sewer_roof.gd").new()
+	roof.build(stone)
+	add_child(roof)
 	lighting()
 	var exits := {}
 	for id in Layout.ROOMS:
@@ -38,19 +34,12 @@ func _ready() -> void:
 	for id in Layout.ROOMS:
 		chamber(Layout.center(id),Layout.radius(id),exits[id])
 
-func place(piece: String, point: Vector3, axes: Basis, wall := false) -> void:
+func place(piece: String, point: Vector3, axes: Basis) -> void:
 	var panel := MeshInstance3D.new()
 	panel.mesh = meshes[piece]
 	panel.material_override = stone
 	panel.transform = Transform3D(axes,point)
 	add_child(panel)
-	if wall:
-		var section := Wall.new()
-		section.panel = panel
-		section.full = panel.mesh
-		section.low = meshes[piece+"Base"]
-		section.bounds = (panel.transform * panel.get_aabb()).grow(.65)
-		walls.append(section)
 
 func chamber(center: Vector3, radius: float, exits: Array) -> void:
 	Shapes.solid(self,center-Vector3.UP*.2,Vector3(radius*2,.4,radius*2))
@@ -64,7 +53,7 @@ func chamber(center: Vector3, radius: float, exits: Array) -> void:
 		var panel: String = "North" if open else ["South","West","South","East"][i]
 		var turns := i if open else (2 if i == 0 else 0)
 		var axes := Basis(Vector3.UP,turns*PI/2).scaled(scale_xz)
-		place(panel,center,axes,true)
+		place(panel,center,axes)
 		var gap := WIDTH * scale_factor if open else 0.0
 		var middle := center + dir*(radius+.5)
 		for side in [-1,1]:
@@ -90,21 +79,13 @@ func passage(start: Vector3, end: Vector3) -> void:
 		place("Paving",pos-Vector3.UP*.02,axes.scaled_local(Vector3(1.48,1,(step+.08)/6)))
 		for side in [-1,1]:
 			var wall_axes := axes*Basis(Vector3.UP,side*PI/2)
-			place("Passage",pos+tangent*side*1.94,wall_axes.scaled_local(Vector3((step+.05)/5.7,1,1)),true)
+			place("Passage",pos+tangent*side*1.94,wall_axes.scaled_local(Vector3((step+.05)/5.7,1,1)))
 	glow(center+Vector3.UP*2.8,Color("87c2d4"),7,3.2)
 
-func cutaway(point: Vector3, view: Vector3) -> void:
-	# Hide only panels between the party and the camera, including both
-	# sides of a threshold while walking directly under its arch.
-	var eye := point+Vector3.UP*.6
-	var end := eye+view*10
-	for wall in walls:
-		var mesh := wall.low if wall.bounds.intersects_segment(eye,end) else wall.full
-		if wall.panel.mesh != mesh:
-			wall.panel.mesh = mesh
 
 func glow(pos: Vector3, color: Color, distance: float, energy: float) -> void:
 	var light := OmniLight3D.new()
+	light.light_cull_mask = 3
 	light.position = pos
 	light.light_color = color
 	light.omni_range = distance
@@ -124,6 +105,7 @@ func lighting() -> void:
 	world.environment = env
 	add_child(world)
 	var sun := DirectionalLight3D.new()
+	sun.light_cull_mask = 3
 	sun.rotation_degrees = Vector3(-58,-36,0)
 	sun.light_energy = .48
 	sun.light_color = Color("ebf6ff")

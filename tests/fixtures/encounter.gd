@@ -124,5 +124,6 @@ func simulate(dt: float) -> void:
 	super.simulate(dt)
 	if not is_inside_tree():
 		return
+	update_cutaway()
 	if benchmark and dungeon.room == Dungeon.Room.SLUICE:
 		$HUD.show_benchmark(scenery.detailed)

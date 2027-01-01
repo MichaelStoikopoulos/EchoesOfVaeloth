@@ -9,6 +9,7 @@ var recoil_duration := 0.0
 var phase := 0.0
 var trail: MeshInstance3D
 var warning: MeshInstance3D
+var resting_overlay: ShaderMaterial
 var flash := StandardMaterial3D.new()
 var parts: Array[MeshInstance3D] = []
 
@@ -121,10 +122,17 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, _guard: bool,
 	position.y = absf(sin(phase)) * minf(.04,speed*.02)
 	set_flash(hurt)
 
+func enable_silhouette() -> void:
+	resting_overlay = ShaderMaterial.new()
+	resting_overlay.shader = preload("occluded.gdshader")
+	for part in parts:
+		part.material_overlay = resting_overlay
+
+
 func set_flash(hurt: bool) -> void:
-	if hurt != (parts[0].material_overlay != null):
+	if hurt != (parts[0].material_overlay == flash):
 		for part in parts:
-			part.material_overlay = flash if hurt else null
+			part.material_overlay = flash if hurt else resting_overlay
 
 func fall() -> void:
 	cancel_swing()

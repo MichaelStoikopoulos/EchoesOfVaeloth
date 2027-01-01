@@ -4,7 +4,7 @@
 
 ## Greyhaven route
 
-`game/sewer_layout.gd` defines the graph used by both `game/sewer_map.gd` and `art/sewers.gd`. Rooms, connecting passages and their colliders are built together at startup. Camera cutaways switch the visible mesh while keeping the collision boundary intact. Walking through an arch never changes scenes.
+`game/sewer_layout.gd` defines the graph used by both `game/sewer_map.gd` and `art/sewers.gd`. Rooms, connecting passages and their colliders are built together at startup. The roof in `art/sewer_roof.gd` follows the same footprints. Walls stay visible through rotation. The hero overlay in `art/occluded.gdshader` uses reconstructed view-space depth to show only obscured fragments. Walking through an arch never changes scenes.
 
 `tests/fixtures/encounter.tscn` hosts the previous encounter route, checkpoint logic and `game/dungeon.gd` puzzles for regression tests. It inherits the playable session’s hero simulation and camera controls.
 

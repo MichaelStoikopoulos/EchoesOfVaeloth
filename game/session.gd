@@ -15,6 +15,7 @@ const LOCAL_SLOT := 1
 @export_range(30,240) var yaw_degrees_per_second := 125.0
 var focus := Vector3.ZERO
 @export var camera_follow := 6.0
+@export_range(6.0,14.0) var view_height := 7.8
 @export_range(3.0, 10.0) var close_size := 5.5
 var default_size: float
 @export_group("Durgan")
@@ -65,11 +66,12 @@ func _ready() -> void:
 	selection = get_tree().get_meta("cellar_hero", 0)
 	add_child(shots)
 	add_player(LOCAL_SLOT, $LocalInput, Vector3.ZERO, HEROES[selection])
-	default_size = camera.size
-	camera.rotation_degrees = Vector3(-37,30,0)
+	party[LOCAL_SLOT].hero.model.enable_silhouette()
+	default_size = view_height
+	camera.size = view_height
+	camera.rotation_degrees = Vector3(-53,57,0)
 	focus = party_center()
 	camera.position = framing()
-	update_cutaway()
 	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)
 
 func navigate(_dt: float) -> void:
@@ -111,10 +113,9 @@ func rotate_camera(input: float, dt: float) -> void:
 # Smooth only the focal point. Interpolating the camera position itself would
 # drag the party off screen during an orbit.
 func framing() -> Vector3:
-	return focus + camera.basis.z*20 + Vector3.UP*1.65
-
-func update_cutaway() -> void:
-	$Sewers.cutaway(party_center(), camera.basis.z)
+	# Use the vertical span at the hero to drive the perspective dolly.
+	var distance := camera.size * .5 / tan(deg_to_rad(camera.fov) * .5)
+	return focus + camera.basis.z*distance + Vector3.UP*.85
 
 func on_shot(source: CharacterBody3D, mage: bool) -> void:
 	var shot := Shot.new()
@@ -196,5 +197,4 @@ func simulate(dt: float) -> void:
 	camera.size = lerpf(camera.size, close_size if $LocalInput.close_view else default_size, 1 - exp(-camera_follow * dt))
 	camera.position = framing()
 	navigate(dt)
-	update_cutaway()
 	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)

@@ -15,8 +15,8 @@ script = ExtResource("1")
 script = ExtResource("2")
 
 [node name="Camera" type="Camera3D" parent="."]
-projection = 1
-size = 11.0
+fov = 40.0
+far = 65.0
 current = true
 
 [node name="LocalInput" type="Node" parent="."]
