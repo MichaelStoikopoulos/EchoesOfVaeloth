@@ -38,9 +38,11 @@ func run() -> void:
 	for i in 18:
 		enemy.tick(DT, still, [])
 	check(is_zero_approx(enemy.model.rotation.z), "recoil settles")
-	hero.combo = 3
-	enemy.receive_strike(hero)
-	check(enemy.stagger > 0 and feedback.shake_left > 0, "finisher triggers stagger and shake")
+	hero.rotation.y = 0
+	hero.blocking = true
+	hero.receive_strike(enemy)
+	hero.blocking = false
+	check(enemy.stagger > 0 and feedback.shake_left > 0, "perfect block triggers stagger and shake")
 	feedback.shake(camera, DT)
 	check(camera.h_offset != 0 and camera.transform == original, "shake preserves camera orientation and framing")
 	feedback.shake(camera, .3)

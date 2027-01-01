@@ -17,7 +17,9 @@
 
 ## Weapon sets
 
-The optional `swap` command is a single press. Each fighter queues its own change through windup or evasion. Switching clears the combo and updates the weapon stats while the original recovery timer keeps ticking. `uses_energy` identifies Kael and Elyndra in either set. `ranged` describes only their current attack. Shots store damage at release so a later swap cannot alter a bolt’s damage or Mana return.
+A melee attack consumes its follow-up window at windup. At contact, one or more successful strikes reopen that window for the next input. The first two Blender actions alternate on hits. A miss leaves the current animation intact and resets the next swing to the left. The draft third-hit finisher is unused.
+
+The optional `swap` command is a single press. Each fighter queues its own change through windup or evasion. Switching clears the melee follow-up window and updates the weapon stats while the original recovery timer keeps ticking. `uses_energy` identifies Kael and Elyndra in either set. `ranged` describes only their current attack. Shots store damage at release so a later swap cannot alter a bolt’s damage or Mana return.
 
 `art/ironhand/model.gd` drives all four playable skeletons. `hero_pose.gd` blends the Blender control clips in `art/motion/` using the step cycle and attack clock. `stride.gd` samples the boot curves during recovery and holds each planted foot against world movement. The model adjusts a shared grip to fit the reach of both arms before solving elbows and fingers. `equipment.gd` mounts the selected character’s two sets once, using the supplied off-hand markers. The classic fallback uses `art/secondary.gd`.
 

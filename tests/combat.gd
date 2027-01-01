@@ -54,25 +54,47 @@ func run() -> void:
 	check(hero.hp == 88 and hero.rage == 8, "rear hit bypasses shield and grants hurt Rage")
 	enemy.position.z = -1.3
 	var hits := []
+	var clips := []
 	for i in 85:
 		var before: int = enemy.hp
 		hero.tick(DT, SWING, [enemy])
 		if before != enemy.hp:
 			hits.append(before - enemy.hp)
-	check(hits == [24,24,31], "three strikes deal 100%, 100%, 130% rounded")
-	check(hero.rage == 11 and enemy.stagger > 0, "finisher grants Rage and staggers")
+			clips.append(hero.swing_clip)
+	check(hits == [24,24,24] and clips == [1,2,1], "held attacks alternate at base damage")
+	check(hero.rage == 8 and enemy.stagger == 0, "third strike has no extra Rage or stagger")
 	for i in 70:
 		hero.tick(DT, IDLE, [])
 	hero.tick(DT, SWING, [enemy])
 	for i in 20:
 		hero.tick(DT, IDLE, [enemy])
-	check(hero.combo == 1 and enemy.hp == 0 and hero.rage == 21, "combo resets and normal kill grants ten Rage")
+	check(hero.swing_clip == 1 and enemy.hp == 0 and hero.rage == 18, "pause resets swing and normal kill grants ten Rage")
 	hud.refresh(room.party, 1, room.enemies, room.camera)
-	check(hud.result.text.is_empty() and hud.rows[0].get_node("Rage").value == 21, "HUD tracks Rage and waits for all kills")
+	check(hud.result.text.is_empty() and hud.rows[0].get_node("Rage").value == 18, "HUD tracks Rage and waits for all kills")
 	hero.tick(9.0, IDLE, [])
-	check(hero.rage == 21, "Rage persists during grace period")
+	check(hero.rage == 18, "Rage persists during grace period")
 	hero.tick(1.0, IDLE, [])
-	check(hero.rage < 21, "Rage decays after ten seconds")
+	check(hero.rage < 18, "Rage decays after ten seconds")
+	enemy = room.enemies[1]
+	enemy.maximum = 1000
+	enemy.hp = enemy.maximum
+	enemy.position = Vector3.FORWARD*1.3
+	var sequence := []
+	for connect in [false,false,false,true,true,true,true,false,true,false,false]:
+		while hero.recovery > 0:
+			hero.tick(DT, IDLE, [])
+		hero.tick(DT, SWING, [enemy])
+		sequence.append(hero.model.driver.combat.combo + 1)
+		# A target can leave reach between windup and contact.
+		enemy.position.z = -1.3 if connect else -5.0
+		while hero.pending:
+			hero.tick(DT, IDLE, [enemy])
+		enemy.position.z = -1.3
+	check(sequence == [1,1,1,1,2,1,2,1,1,2,1], "miss resets either swing and contact keeps alternating")
+	enemy.evade_left = 1.0
+	for i in 45:
+		hero.tick(DT, SWING, [enemy])
+	check(hero.swing_clip == 1 and hero.chain_time == 0,"evaded attacks never unlock a return slash")
 	for foe in room.enemies:
 		foe.take_hit(foe.maximum)
 	hud.refresh(room.party, 1, room.enemies, room.camera)

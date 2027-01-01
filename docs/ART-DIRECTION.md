@@ -13,7 +13,7 @@ The project owner supplied four rigged characters and starter weapons in commits
 | Elyndra | Elf | 1.78 m | Staff, blue longsword |
 | Nyssara | DarkElf | 1.72 m | Two red daggers, two red short swords |
 
-Each character uses a 65-bone skeleton. Keep the Mixamo names and local +Z forward direction. The original GLBs stay unchanged. Godot samples separate animation libraries, then applies joint constraints to the live skeletons. Follow the [starter weapon notes](../art/preview/weapons/README.txt) for grip axes and pivots. The playable bow uses the unstrung mesh with a procedural string. The rigid longbow is reserved for display. Check both palms on two-handed weapons and look at the blade tips during finishers.
+Each character uses a 65-bone skeleton. Keep the Mixamo names and local +Z forward direction. The original GLBs stay unchanged. Godot samples separate animation libraries, then applies joint constraints to the live skeletons. Follow the [starter weapon notes](../art/preview/weapons/README.txt) for grip axes and pivots. The playable bow uses the unstrung mesh with a procedural string. The rigid longbow is reserved for display. Check both palms on two-handed weapons and check blade alignment on both lateral swings.
 
 The 68 actions in `art/source/HeroActions.blend` are original project work generated with Blender 4.3.2 and `art/source/actions.py`. They include static poses and shared foot curves. No third-party clips or motion capture are required. The file contains four control armatures. To inspect a hero, select its armature, hide the others and choose an action in the Action Editor. Check the skinned result in Godot.
 

@@ -33,7 +33,9 @@ var stagger := 0.0
 var shove := Vector3.ZERO
 var rage := 0.0
 var quiet := 0.0
-var combo := 0
+# Blender clip 1 cuts left, clip 2 cuts right. Keep the current clip
+# through recovery even when the contact check resets the next strike.
+var swing_clip := 0
 var chain_time := 0.0
 var buffered := 0.0
 var held := false
@@ -107,7 +109,7 @@ func swap_weapon() -> void:
 	secondary = not secondary
 	ranged = uses_energy and not secondary
 	# Keep the remaining cooldown in seconds, independent of the new cadence.
-	combo = 0
+	swing_clip = 0
 	chain_time = 0
 	buffered = 0
 	swing_delay = 0
@@ -206,14 +208,14 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		buffered = rules.tap_buffer
 	held = command.attack
 	if (held or buffered > 0) and not ranged_blocked and not blocking and stagger <= 0 and recovery <= 0 and not pending:
-		combo = 1 if ranged or hostile or chain_time <= 0 else combo % 3 + 1
-		chain_time = rules.combo_timeout
+		swing_clip = 2 if chain_time > 0 and swing_clip == 1 and not ranged and not hostile else 1
+		chain_time = 0
 		buffered = 0
 		pending = true
 		swing_sounded = false
 		if not fire_mode:
 			strike_yaw = atan2(-aim.x, -aim.y) if aim else rotation.y
-		swing_delay = clampf(windup * (1.4 if combo == 3 else 1.0), .01, period)
+		swing_delay = clampf(windup, .01, period)
 		if hostile:
 			rotation.y = strike_yaw
 			velocity = Vector3.ZERO
@@ -250,7 +252,7 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 			next_step_left = not next_step_left
 	if pending and not ranged and not swing_sounded and elapsed >= swing_delay * .52:
 		swing_sounded = true
-		sound.emit(&"swing", global_position + Vector3.UP, .78 if combo == 3 or hostile else 1.0)
+		sound.emit(&"swing", global_position + Vector3.UP, .78 if hostile else 1.0)
 	if pending and elapsed >= swing_delay:
 		pending = false
 		if ranged:
@@ -265,16 +267,20 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 	if model is Ironhand:
 		model.aiming = fire_mode or (ranged and pending)
 	model.animate(dt, basis.inverse() * get_real_velocity(), progress if progress < 2 and stagger <= 0 else -1.0,
-		hurt > 0, blocking, stagger > 0, combo)
+		hurt > 0, blocking, stagger > 0, swing_clip)
 	if synced_steps and model.stride_style.landed:
 		var left_landed: bool = model.stride_style.cycle < .5
 		sound.emit(&"step_left" if left_landed else &"step_right", global_position, 1.0)
 
 func strike(targets: Array) -> void:
+	var landed := false
 	for target in targets:
 		var offset: Vector3 = target.position - position
 		if target.hp > 0 and offset.length() <= reach and -basis.z.dot(offset.normalized()) >= .5:
-			target.receive_strike(self)
+			if target.receive_strike(self):
+				landed = true
+	if landed and not hostile and stagger <= 0:
+		chain_time = rules.combo_timeout
 
 func recover_energy(dt: float) -> void:
 	if mage or quiet >= rules.stamina_delay:
@@ -339,11 +345,11 @@ func evade(dt: float) -> void:
 	model.animate(dt,Vector3.ZERO,-1,false,false,false,0)
 	model.evade(1 - evade_left/duration, basis.inverse()*evade_direction)
 
-func reward_strike(heavy: bool, killed: bool, projectile: bool) -> void:
+func reward_strike(killed: bool, projectile: bool) -> void:
 	if mage:
 		energy = minf(rules.pool_size, energy + (rules.mana_per_hit if projectile or ranged else rules.mana_per_sword_hit))
 	elif not uses_energy and not rogue:
-		earn((rules.heavy_reward if heavy else 0) + (rules.kill_reward if killed else 0))
+		earn(rules.kill_reward if killed else 0)
 
 func earn(amount: float) -> void:
 	quiet = 0
@@ -352,15 +358,16 @@ func earn(amount: float) -> void:
 func interrupt(duration: float, direction: Vector3) -> void:
 	fire_mode = false
 	pending = false
+	chain_time = 0
 	stagger = duration
 	shove = direction * rules.knockback
 	recovery = duration
 	swing_delay = 0
 	model.cancel_swing()
 
-func receive_strike(attacker: CharacterBody3D, shot_power := -1, flight := Vector3.ZERO) -> void:
-	if evade_left > 0:
-		return
+func receive_strike(attacker: CharacterBody3D, shot_power := -1, flight := Vector3.ZERO) -> bool:
+	if hp <= 0 or evade_left > 0:
+		return false
 	var toward := -flight if flight else position.direction_to(attacker.position)
 	var front := -basis.z.dot(toward) >= cos(deg_to_rad(rules.guard_arc * .5))
 	var point := position + Vector3.UP + toward * .38
@@ -375,25 +382,22 @@ func receive_strike(attacker: CharacterBody3D, shot_power := -1, flight := Vecto
 			if loss > 0:
 				take_hit(loss)
 				impact.emit(point, "BLOCK -%d" % loss, Color("ffcd60"), false, &"clash", attacker)
-				return
+				return false
 		impact.emit(point, "PERFECT" if perfect else "BLOCK", Color("86e6ff"), perfect, &"parry" if perfect else &"clash", attacker)
-		return
+		return false
 
 	var projectile := shot_power >= 0
-	var heavy: bool = not projectile and attacker.combo == 3
-	var damage := shot_power if projectile else roundi(attacker.power * (rules.heavy_multiplier if heavy else 1.0))
+	var damage: int = shot_power if projectile else attacker.power
 	take_hit(damage)
 	if hostile:
-		attacker.reward_strike(heavy, hp == 0, projectile)
+		attacker.reward_strike(hp == 0, projectile)
 		if hp > 0:
-			model.recoil(basis.inverse() * -toward, heavy)
-		if heavy and hp > 0:
-			interrupt(rules.heavy_stagger, -toward)
-	var kind := &"heavy" if heavy else &"hit"
+			model.recoil(basis.inverse() * -toward, false)
+	var kind := &"hit"
 	if projectile:
 		kind = &"arcane" if attacker.mage else &"arrow"
-	var tint := Color("ffcd60") if heavy else Color("fff3dc")
-	impact.emit(point, str(damage), tint if hostile else Color("ff735b"), heavy or hp == 0, kind, attacker)
+	impact.emit(point, str(damage), Color("fff3dc") if hostile else Color("ff735b"), hp == 0, kind, attacker)
+	return damage > 0
 
 func take_hit(amount: int) -> void:
 	if hp <= 0:

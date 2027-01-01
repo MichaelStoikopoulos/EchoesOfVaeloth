@@ -17,7 +17,7 @@ Both images are staged in Godot. Co-op and AI companions are future work.
 
 The sewer is empty for layout testing. For all playtests involving enemies, open `tests/fixtures/encounter.tscn` and press F6.
 
-Try a three-hit combo against a sentinel. Light hits tilt it away from contact. The third hit adds debris, a deeper impact, stagger on surviving targets and a short camera shake. Tap block just before contact for a sharper clash and a stronger controller pulse. Try blocking immediately after swinging with both Durgan sets. Compare arrow splinters with the staff’s blue ring.
+Hold attack in empty space to repeat the left slash. Against a sentinel, consecutive hits alternate left, right, left, right. Turn away for one swing and the next attack starts left again. Tap block just before contact for a sharper clash and a stronger controller pulse. Try blocking immediately after swinging with both Durgan sets. Compare arrow splinters with the staff’s blue ring.
 
 Select **Feedback** in `main.tscn` to adjust **Sound Level**, **Footstep Level**, **Vibration** and **Shake Metres** independently. Zero disables each effect. Rumble requires a compatible controller and active gamepad input. [Sound sources and regeneration](art/audio/README.md)
 
@@ -65,9 +65,9 @@ Compare all four heroes moving forward at full speed, then use a light stick til
 
 ## Weapon playtest
 
-Press **Q or LT / L2** to swap without restarting. Watch the upper-left HUD for the equipped weapon. Swapping resets the combo and preserves health, resources and remaining cooldown. During a committed attack or evade, the swap waits for contact, release or the end of the evade. Press swap again to cancel a queued change.
+Press **Q or LT / L2** to swap without restarting. Watch the upper-left HUD for the equipped weapon. Swapping resets the next swing to the left and preserves health, resources and remaining cooldown. During a committed attack or evade, the swap waits for contact, release or the end of the evade. Press swap again to cancel a queued change.
 
-Try holding attack while walking with each melee weapon. All melee combos are free, even at zero Stamina or Mana. The third strike deals 130% damage and staggers surviving enemies.
+Try holding attack while walking with each melee weapon. Basic melee swings are free, even at zero Stamina or Mana. Every swing uses the weapon’s base damage and windup. A miss, block, evade or pause beyond the 1.05-second follow-up window resets the next attack to the left.
 
 - Durgan trades his shield for a slower battle axe with more reach and 39 base damage. Holding guard lets half the damage through. A timed block still stops the entire hit and staggers the attacker.
 - Kael can roll with his greatsword drawn. Use its 29 damage swings while Stamina regenerates.
@@ -75,7 +75,7 @@ Try holding attack while walking with each melee weapon. All melee combos are fr
 
 ## Nyssara
 
-Press **4** or cycle with Triangle / Y. Nyssara alternates hands and strikes with both blades on her finisher. Each swing deals damage once per target. The daggers attack faster and the short swords have more reach.
+Press **4** or cycle with Triangle / Y. Nyssara alternates hands on successful hits. Each swing deals damage once per target. The daggers attack faster and the short swords have more reach.
 
 Space or L1 / LB performs a directional Shadow Step. Move or aim toward a clear landing. Test crossing an enemy and stopping at a wall. The upper-left meter shows the 1.6 second cooldown. Automatic targeting behind an enemy and combo-point abilities are future work.
 
@@ -100,10 +100,10 @@ For the original rigid character, enable **Classic Durgan** on Greyhaven in the 
 
 Durgan V2 and the three other heroes use Blender actions baked into `art/motion/`. Godot plays the checked-in clips without a Blender installation. The fighter still controls movement, collision and hit timing. See [model sources and animation notes](docs/ART-DIRECTION.md#playable-heroes).
 
-1. Equip the hammer and shield and close to within two metres. Tap to swing once or hold to chain hits for 24, 24 and 31 damage. The third strike pushes survivors away and interrupts their attacks. Move with them to land the next blow.
+1. Equip the hammer and shield and close to within two metres. Tap to swing once or hold to alternate on contact for 24 damage each. The third swing repeats the first slash.
 2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. Blocking with either weapon set plants your feet immediately. Turn with the left stick or mouse while holding guard. Your back stays vulnerable. A committed swing must reach contact before you can block.
 3. Raise your shield in the final 0.18 seconds before impact to stagger the attacker. Look for the blue PERFECT message. Holding early gives a normal BLOCK.
-4. Watch the amber meter. Gain 3 Rage per block or heavy hit, 2 when hurt and 10 per kill. Rage decays after ten seconds without combat contact. Spending Rage and learning spells come later.
+4. Watch the amber meter. Gain 3 Rage per block, 2 when hurt and 10 per kill. Rage decays after ten seconds without combat contact. Spending Rage and learning spells come later.
 5. Defeat all three sentinels and use the shrine to continue. For timing practice, select Greyhaven in `tests/fixtures/encounter.tscn`, change Enemy Count to 1 and run again.
 
 ## Tuning and checks
@@ -133,6 +133,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 34 sewer checks, 10 smoke checks, 16 combat checks, 16 feedback checks, 9 classic model checks, 33 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 14 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check roof coverage, controller drift and trigger response.
+With default tuning expect 34 sewer checks, 10 smoke checks, 18 combat checks, 16 feedback checks, 9 classic model checks, 33 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 14 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check roof coverage, controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)
