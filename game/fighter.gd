@@ -90,7 +90,7 @@ func setup(foe: bool, health: int, pace: float, damage: int, distance: float, in
 		energy = rules.pool_size if ranged else 0.0
 		model = Ironhand.create(hero_name)
 	elif foe:
-		model = Figure.new()
+		model = preload("../art/goblin.gd").new() if hero_name == "Goblin" else Figure.new()
 	elif classic_durgan or "--classic-durgan" in OS.get_cmdline_user_args():
 		model = Durgan.new()
 	else:

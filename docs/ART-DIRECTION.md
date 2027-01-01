@@ -107,3 +107,9 @@ godot --headless --import
 ```
 
 Keep mesh node names, parent relationships and joint pivots in sync with `art/durgan.gd`. Run the model and combat checks before committing a rebuilt GLB.
+
+## Entrance goblin
+
+The owner supplied `art/preview/mobs/Goblin_Base.glb` in commit `bb8c865`. The rig and embedded textures are unchanged. The source has no separate license notice. Keep the generation and redistribution terms on file before distributing a build.
+
+Run `blender -b --factory-startup --python-exit-code 1 --python art/source/goblin.py` from the repository root to regenerate the original Idle, Scurry, Swipe, Flinch and Fall tracks in `art/motion/Goblin.tres`. Godot plays the baked library directly. The halfway point of Swipe is the damage frame. The rig faces local +Z and is scaled by 1.65 for a standing height of about 1.29 m.

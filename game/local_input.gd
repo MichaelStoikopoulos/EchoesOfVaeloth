@@ -72,6 +72,15 @@ func stick(axis_x: JoyAxis, axis_y: JoyAxis, deadzone: float, curve := 1.0) -> V
 	var raw := Vector2(Input.get_joy_axis(device,axis_x),Input.get_joy_axis(device,axis_y))
 	return response(raw, deadzone, curve)
 
+func tilt_input() -> float:
+	var y := Input.get_joy_axis(device,JOY_AXIS_RIGHT_Y)
+	var pitch := response(Vector2(0,y),camera_deadzone,1.35).y
+	if pitch:
+		pointer = false
+	if keyboard:
+		pitch += int(Input.is_physical_key_pressed(KEY_DOWN))-int(Input.is_physical_key_pressed(KEY_UP))
+	return clampf(pitch,-1,1)
+
 func camera_input() -> float:
 	# Apply the dead zone to X alone so vertical drift cannot cause a turn.
 	var x := Input.get_joy_axis(device,JOY_AXIS_RIGHT_X)

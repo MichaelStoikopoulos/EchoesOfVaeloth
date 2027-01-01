@@ -37,6 +37,10 @@ func run() -> void:
 	for i in 12:
 		hero.tick(DT,IDLE,[])
 	var start: Vector3 = hero.position
+	var shield_center := (props.joint("LeftForeArm")*props.shield.transform).origin
+	check(driver.combat.shield.z.x > .95 and shield_center.y < .8
+		and shield_center.x > .25 and shield_center.z < .25,
+		"unraised shield faces outward beside the left hip")
 	var block := IDLE.duplicate()
 	block.block = true
 	for i in 10:

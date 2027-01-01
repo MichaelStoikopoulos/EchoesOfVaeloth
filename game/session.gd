@@ -1,5 +1,6 @@
 extends Node3D
 
+const Goblin = preload("../art/goblin.gd")
 const LocalInput = preload("local_input.gd")
 const Fighter = preload("fighter.gd")
 const Rules = preload("combat_rules.gd")
@@ -8,12 +9,15 @@ const PARTY_LIMIT := 3
 const Shot = preload("shot.gd")
 const HEROES = ["Durgan", "Kael", "Elyndra", "Nyssara"]
 const LOCAL_SLOT := 1
+const BASE_PITCH := -53.0
 
 @export var rules: Rules = Rules.new()
 @export var damage_numbers := true
 @export var hit_pause := .045
 @export_range(30,240) var yaw_degrees_per_second := 125.0
 var focus := Vector3.ZERO
+@export_range(0,8) var tilt_limit := 5.0
+@export_range(1,45) var tilt_speed := 18.0
 @export var camera_follow := 6.0
 @export_range(6.0,14.0) var view_height := 7.8
 @export_range(3.0, 10.0) var close_size := 5.5
@@ -45,6 +49,14 @@ var default_size: float
 @export var dagger_reach := 1.35
 @export var dagger_interval := .31
 @export var dagger_windup := .10
+@export_group("Goblin")
+@export var goblin_health := 88
+@export var goblin_speed := 2.45
+@export var goblin_damage := 8
+@export var goblin_reach := 1.32
+@export var goblin_interval := 1.22
+@export var goblin_windup := .38
+@export var goblin_detection := 3.2
 @export_group("Sentinel")
 @export_range(1, 3) var enemy_count := 3
 @export var detection_radius := 6.5
@@ -67,9 +79,18 @@ func _ready() -> void:
 	add_child(shots)
 	add_player(LOCAL_SLOT, $LocalInput, Vector3.ZERO, HEROES[selection])
 	party[LOCAL_SLOT].hero.model.enable_silhouette()
+	var goblin := Fighter.new()
+	goblin.setup(true,goblin_health,goblin_speed,goblin_damage,goblin_reach,
+		goblin_interval,goblin_windup,rules,"Goblin")
+	goblin.position = Vector3(-3.2,0,-1.7)
+	goblin.rotation.y = atan2(goblin.position.x,goblin.position.z)
+	goblin.impact.connect(on_impact.bind(goblin))
+	goblin.sound.connect($Feedback.play)
+	add_child(goblin)
+	enemies.append(goblin)
 	default_size = view_height
 	camera.size = view_height
-	camera.rotation_degrees = Vector3(-53,57,0)
+	camera.rotation_degrees = Vector3(BASE_PITCH,57,0)
 	focus = party_center()
 	camera.position = framing()
 	$HUD.refresh(party, LOCAL_SLOT, enemies, camera)
@@ -106,7 +127,10 @@ func party_center() -> Vector3:
 		center += player.hero.position
 	return center/party.size()
 
-func rotate_camera(input: float, dt: float) -> void:
+func rotate_camera(input: float, dt: float, tilt := 0.0) -> void:
+	if tilt and camera.projection == Camera3D.PROJECTION_PERSPECTIVE:
+		camera.rotation_degrees.x = clampf(camera.rotation_degrees.x+tilt*tilt_speed*dt,
+			BASE_PITCH-tilt_limit,BASE_PITCH+tilt_limit)
 	camera.rotation.y = wrapf(camera.rotation.y-deg_to_rad(yaw_degrees_per_second)*input*dt,-PI,PI)
 	camera.position = framing()
 
@@ -143,7 +167,8 @@ func pursuit(enemy: Fighter, living: Array) -> Dictionary:
 		if offset.length() < nearest:
 			nearest = offset.length()
 			direction = Vector2(offset.x, offset.z).normalized()
-	if nearest <= detection_radius or enemy.hp < enemy.maximum:
+	var detection := goblin_detection if enemy.model is Goblin else detection_radius
+	if nearest <= detection or enemy.hp < enemy.maximum:
 		enemy.alert = true
 	var advance := enemy.alert and nearest > enemy.reach * .76
 	return {
@@ -173,7 +198,7 @@ func simulate(dt: float) -> void:
 	if pause_left > 0:
 		pause_left -= dt
 		return
-	rotate_camera($LocalInput.camera_input(),dt)
+	rotate_camera($LocalInput.camera_input(),dt,$LocalInput.tilt_input())
 	var living := []
 	for player in party.values():
 		var hero: Fighter = player.hero

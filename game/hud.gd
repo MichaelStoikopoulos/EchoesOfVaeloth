@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+const Goblin = preload("../art/goblin.gd")
 const PORTRAITS = {
 	"Durgan": preload("../art/portraits/DurganV2.png"),
 	"Kael": preload("../art/portraits/Human.png"),
@@ -192,13 +193,17 @@ func refresh(party: Dictionary, local_slot: int, enemies: Array, camera: Camera3
 			cleared = false
 			foe.max_value = enemy.maximum
 			foe.value = enemy.hp
-			foe.position = camera.unproject_position(enemy.position + Vector3.UP*2.15) - Vector2(40,0)
+			var height := 1.4 if enemy.model is Goblin else 2.15
+			var anchor: Vector3 = enemy.position + Vector3.UP*height
+			foe.visible = camera.is_position_in_frustum(anchor)
+			if foe.visible:
+				foe.position = camera.unproject_position(anchor) - Vector2(40,0)
 	guide.visible = hero.ranged and (hero.fire_mode or hero.pending) and hero.hp > 0 and hero.evade_left <= 0
 	if guide.visible:
 		guide.update_line(hero, camera)
 	result.text = ""
 	if not hero.hp:
-		result.text = "FALLEN\nR  /  Start to retry" if current_room == Dungeon.Room.CELLAR else "FALLEN\nR  /  Start to return to the Sluice"
+		result.text = "FALLEN\nR  /  Start to retry" if current_room in [-1,Dungeon.Room.CELLAR] else "FALLEN\nR  /  Start to return to the Sluice"
 	elif complete:
 		result.text = "SANCTUARY REACHED\nGreyhaven complete  ·  R / Start for a new run"
 	elif cleared and current_room == Dungeon.Room.CELLAR:

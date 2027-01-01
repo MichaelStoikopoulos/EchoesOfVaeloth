@@ -24,10 +24,10 @@ SWINGS = {
     'Sword': [(23,65,11),(16,70,12),(2,78,10),(-14,88,7),(-21,95,5),(-12,88,6),(3,77,8),(18,68,10)],
     'Knife': [(27,79,16),(13,86,17),(-16,97,14),(-46,109,10),(-60,113,6),(-50,100,4),(-18,86,9),(14,79,14)],
     'Hammer': [(30,74,7),(21,77,7),(8,86,5),(-8,97,3),(-17,99,1),(-10,90,4),(6,81,8),(23,75,8)],
-    'Shield': [(33,67,0),(27,71,0),(16,77,0),(4,84,0),(-5,88,0),(2,86,0),(14,79,0),(26,71,0)]
+    'Shield': [(7,55,0),(3,56,0),(-8,57,0),(-20,58,0),(-26,59,0),(-21,58,0),(-9,57,0),(2,56,0)]
 }
 REST = dict(Free=(4,46,3), Bow=(12,62,2), Staff=(7,78,3), Grace=(1,35,6),
-            Sword=(7,57,9), Knife=(13,64,16), Hammer=(11,81,6), Shield=(19,74,1))
+            Sword=(7,57,9), Knife=(13,64,16), Hammer=(11,81,6), Shield=(-12,54,1))
 # Two-handed control keys: grip midpoint in metres, pitch, yaw, edge inclination.
 READY = {'Axe':(-.032,.752,.333,6,0,61),'Greatsword':(-.025,1.215,.32,35,0,35)}
 # Each combo has distinct anticipation, contact and follow-through poses.
@@ -79,11 +79,11 @@ def locomotion(weapon, i, amount):
     for j,key in enumerate(pair):
         s = 2*j-1
         angles = mix(REST[key],SWINGS[key][(i+j*4)%8],amount)
-        spread = {'Bow':24,'Grace':14,'Staff':27,'Knife':23,'Hammer':21,'Shield':20}.get(key,15)
-        yaw = s*8 if key=='Knife' else -s*6 if key=='Free' else 0
+        spread = {'Bow':24,'Grace':14,'Staff':27,'Knife':23,'Hammer':21,'Shield':32}.get(key,15)
+        yaw = 15 if key=='Shield' else s*8 if key=='Knife' else -s*6 if key=='Free' else 0
         pos,palm = fk(s,angles,spread,yaw,s*9 if key=='Knife' else 0)
         if key=='Shield':
-            palm=rot(0,39+7*amount)
+            palm=rot(4,86-5*amount,-8)
         out.append((pos,palm))
     return out
 
@@ -109,7 +109,7 @@ def attack(weapon, combo, stage):
         if not twin and j:
             out[j]=fk(s,(-17,82,0),30,15)
             if weapon=='Hammer':
-                out[j]=(out[j][0],rot(0,63))
+                out[j]=(fk(s,(-16,62,0),35,6)[0],rot(4,81,-8))
             continue
         wind = STRIKES[weapon][combo]
         sign = -s if twin else (-1 if combo==1 else 1)
@@ -269,6 +269,9 @@ def build(hero,weapon):
     tuck=[(V((v.x*.77,v.y+.053,v.z*.74)),r) for v,r in tuck]
     action(weapon+'Tuck',[(0,controls(weapon,tuck,idle_pitch+17,0,drop-.042))])
     low=[(v-Y*.12,rot(18)@r) for v,r in locomotion(weapon,0,0)]
+    if weapon=='Hammer':
+        # The relaxed arm is already low. Keep the fist within elbow reach.
+        low[1]=locomotion(weapon,0,0)[1]
     action(weapon+'Swap',[(0,rest()),(12,controls(weapon,low,idle_pitch+4,0,drop)),(28,rest())])
     action(weapon+'Idle',[(0,rest())])
     for suffix,amount in [('Walk',.56),('Run',1)]:

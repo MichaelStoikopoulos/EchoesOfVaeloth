@@ -15,7 +15,7 @@ Both images are staged in Godot. Co-op and AI companions are future work.
 
 ## Combat feedback
 
-The sewer is empty for layout testing. For all playtests involving enemies, open `tests/fixtures/encounter.tscn` and press F6.
+One goblin waits in the entrance chamber. Approach to trigger its scurry and watch for the windup before its claw swipe. Press R or Start to replay the encounter. For the archived sentinel playtests, open `tests/fixtures/encounter.tscn` and press F6.
 
 Hold attack in empty space to repeat the left slash. Against a sentinel, consecutive hits alternate left, right, left, right. Turn away for one swing and the next attack starts left again. Tap block just before contact for a sharper clash and a stronger controller pulse. Try blocking immediately after swinging with both Durgan sets. Compare arrow splinters with the staff’s blue ring.
 
@@ -30,6 +30,7 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | Move | WASD | Left stick |
 | Face | Aim at the torso for ranged shots or the floor for melee | Left stick |
 | Rotate camera left or right | Left / right arrows | Right stick left / right |
+| Tilt within 48°–58° | Up / down arrows | Right stick up / down |
 | Choose hero and restart | 1 / 2 / 3 / 4 | Y / Triangle cycles |
 | Swap weapon | Q | LT / L2 |
 | Attack / fire | Left click | X / Square |
@@ -42,12 +43,12 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 
 ## Greyhaven playtest
 
-The [Blender sewer kit](art/sewer/README.md) uses the supplied room for every wall, archway and floor. All chambers and passages exist together from startup. Walk through an open arch to continue. There are no interaction prompts, encounters, props or puzzle gates in the playable sewer.
+The [Blender sewer kit](art/sewer/README.md) uses the supplied room for every wall, archway and floor. All chambers and passages exist together from startup. Walk through an open arch to continue. Beyond the first goblin, the chambers remain empty for layout testing.
 
 1. Toggle **Tab / Back**. The map stays north up as you rotate the camera. The cyan dot follows your hero. The 15 numbered rooms connect through unnumbered junctions.
 2. Walk north from 1 through 2 to 4, then turn west. Try both routes to 5, including the loop through 6. Follow 7 north and turn east towards 8.
 3. Explore the loop by 9. Return to 8 and head north through 10 to 11. Check the three branches towards 13, 14 and 15.
-4. Rotate the camera under an arch. The perspective view keeps a 53° downward angle as you turn. Walls stay at full height. Turn the camera to see around them. A faint silhouette tracks your hero behind masonry. Check backtracking with each weapon equipped.
+4. Rotate the camera under an arch. The perspective view starts at 53° downward and allows 5° of tilt either way. Walls stay at full height. Turn the camera to see around them. A faint silhouette tracks your hero behind masonry. Check backtracking with each weapon equipped.
 
 ## Windows • Watch and Play
 
@@ -101,7 +102,7 @@ For the original rigid character, enable **Classic Durgan** on Greyhaven in the 
 Durgan V2 and the three other heroes use Blender actions baked into `art/motion/`. Godot plays the checked-in clips without a Blender installation. The fighter still controls movement, collision and hit timing. See [model sources and animation notes](docs/ART-DIRECTION.md#playable-heroes).
 
 1. Equip the hammer and shield and close to within two metres. Tap to swing once or hold to alternate on contact for 24 damage each. The third swing repeats the first slash.
-2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. Blocking with either weapon set plants your feet immediately. Turn with the left stick or mouse while holding guard. Your back stays vulnerable. A committed swing must reach contact before you can block.
+2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. Durgan carries the shield low on his left side until he guards. Blocking with either weapon set plants your feet immediately. Turn with the left stick or mouse while holding guard. Your back stays vulnerable. A committed swing must reach contact before you can block.
 3. Raise your shield in the final 0.18 seconds before impact to stagger the attacker. Look for the blue PERFECT message. Holding early gives a normal BLOCK.
 4. Watch the amber meter. Gain 3 Rage per block, 2 when hurt and 10 per kill. Rage decays after ten seconds without combat contact. Spending Rage and learning spells come later.
 5. Defeat all three sentinels and use the shrine to continue. For timing practice, select Greyhaven in `tests/fixtures/encounter.tscn`, change Enemy Count to 1 and run again.
@@ -133,6 +134,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 34 sewer checks, 10 smoke checks, 18 combat checks, 16 feedback checks, 9 classic model checks, 33 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 14 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check roof coverage, controller drift and trigger response.
+With default tuning expect 43 sewer checks, 10 smoke checks, 18 combat checks, 16 feedback checks, 9 classic model checks, 34 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 14 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check roof coverage, controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)
