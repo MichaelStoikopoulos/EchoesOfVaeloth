@@ -11,7 +11,7 @@ var time := 0.0
 func build(route: D) -> void:
 	rng.seed = 919 + route.room
 	add_to_group("vaults")
-	# One UV-mapped shell, four layouts. Reuse the embedded stone maps
+	# Reuse the embedded stone maps
 	# without carrying a second texture atlas in the Blender export.
 	var source := preload("preview/environment/sewers/Sewer_Room_01.glb").instantiate()
 	var stone := (source.find_children("*","MeshInstance3D",true,false)[0] as MeshInstance3D).get_active_material(0).duplicate() as StandardMaterial3D
@@ -21,17 +21,12 @@ func build(route: D) -> void:
 	var kit := preload("sewer/Greyhaven.glb").instantiate()
 	for piece in kit.get_children():
 		piece.owner = null
-	var layout: String = {D.Room.CELLAR:"Cellar", D.Room.GALLERY:"Gallery",
-		D.Room.STORE:"Store", D.Room.AQUEDUCT:"Aqueduct"}[route.room]
 	var turns := 1 if route.room == D.Room.STORE else (2 if route.room == D.Room.GALLERY else 0)
 	var floor_mesh := kit.get_node("Floor") as MeshInstance3D
 	kit.remove_child(floor_mesh)
 	floor_mesh.material_override = stone
 	floor_mesh.rotation.y = turns*PI/2
 	add_child(floor_mesh)
-	var detail := kit.get_node(layout)
-	kit.remove_child(detail)
-	add_child(detail)
 	# Keep the cut edges low and solid when the near walls are hidden.
 	surface(Vector3(0,-1.34,0),58,58,true)
 	part(Vector3(0,-.8,0),Vector3(17.65,1.22,17.65),DARK)

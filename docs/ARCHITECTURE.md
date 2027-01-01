@@ -4,9 +4,9 @@
 
 ## Greyhaven route
 
-`game/dungeon.gd` holds the room, branch discoveries and gate sequence for one run. The session accepts an interaction only in reach after combat. It reuses the cellar shell, replaces encounters and projectiles, and rebuilds room props through `art/greyhaven.gd`. The hero stays in the scene during travel. The Sluice is a safe checkpoint.
+`game/sewer_layout.gd` defines the graph used by both `game/sewer_map.gd` and `art/sewers.gd`. Rooms, connecting passages and their colliders are built together at startup. Camera cutaways switch the visible mesh while keeping the collision boundary intact. Walking through an arch never changes scenes.
 
-On a post-shrine death, retry passes the route and weapon selection through SceneTree metadata once. Scene reload creates a fresh fighter and clears transient combat state. There is no disk save. A live restart or hero change starts a fresh route.
+`tests/fixtures/encounter.tscn` hosts the previous encounter route, checkpoint logic and `game/dungeon.gd` puzzles for regression tests. It inherits the playable session’s hero simulation and camera controls.
 
 ## Physics tick
 
@@ -29,6 +29,6 @@ Kael and Elyndra raise their weapons in fire mode. The bowstring tracks the draw
 
 ## Presentation and tests
 
-`art/cellar.gd` creates the room and static colliders. `art/figure.gd` provides the sentinel model and shared hit, fall and trail effects. The classic Durgan subclass in `art/durgan.gd` poses the GLB hierarchy using local movement and normalized attack progress. At progress 1 the hammer reaches the target direction. A two-segment leg solve places each boot, and the arms carry the shield and hammer independently of the collider. `art/impact.gd` creates transient labels and sparks. The HUD displays portraits rendered from the four playable meshes. `art/dungeon_kit.gd` batches repeated geometry and supplies the cutaway perimeter and lighting for `art/hall.gd` and `art/sluice.gd`. The old shell remains available for the F8 Sluice comparison. Concept art and documentation screenshots have separate Godot import exclusions.
+In the test fixture, `art/cellar.gd` creates the room and static colliders. `art/figure.gd` provides the sentinel model and shared hit, fall and trail effects. The classic Durgan subclass in `art/durgan.gd` poses the GLB hierarchy using local movement and normalized attack progress. At progress 1 the hammer reaches the target direction. A two-segment leg solve places each boot, and the arms carry the shield and hammer independently of the collider. `art/impact.gd` creates transient labels and sparks. The HUD displays portraits rendered from the four playable meshes. `art/dungeon_kit.gd` batches repeated geometry and supplies the cutaway perimeter and lighting for `art/hall.gd` and `art/sluice.gd`. The F8 comparison is confined to the fixture. Concept art and documentation screenshots have separate Godot import exclusions.
 
 Run the [README checks](../README.md) after changes. Smoke tests cover integration and party panel order. Combat tests check individual timing rules, then drive a fresh encounter through the same command interface used by local input.

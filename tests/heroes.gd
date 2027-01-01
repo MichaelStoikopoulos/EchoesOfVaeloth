@@ -43,7 +43,7 @@ func select_hero(keycode: Key) -> void:
 	await scene_changed
 
 func run() -> void:
-	change_scene_to_file("res://main.tscn")
+	change_scene_to_file("res://tests/fixtures/encounter.tscn")
 	await scene_changed
 	for keycode in [KEY_2, KEY_3]:
 		await select_hero(keycode)

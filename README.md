@@ -1,8 +1,6 @@
 # Echoes of Vaeloth · v0.9.0
 
-Explore five connected areas of Greyhaven as one of four solo heroes. The game opens with Durgan. **Choosing a hero starts a fresh run.** Restart keeps your selection until you quit.
-
-![The Cooper’s Cellar in Forward+](docs/screenshots/v0.9-cellar.png)
+Explore Greyhaven’s sewers as one of four solo heroes. F5 opens in room 1 with Durgan. **Choosing a hero starts a fresh run.** Restart keeps your selection until you quit.
 
 | Key | Hero | Starting set | Alternate set | Defence |
 | --- | --- | --- | --- | --- |
@@ -16,6 +14,8 @@ Explore five connected areas of Greyhaven as one of four solo heroes. The game o
 Both images are staged in Godot. Co-op and AI companions are future work.
 
 ## Combat feedback
+
+The sewer is empty for layout testing. For all playtests involving enemies, open `tests/fixtures/encounter.tscn` and press F6.
 
 Try a three-hit combo against a sentinel. Light hits tilt it away from contact. The third hit adds debris, a deeper impact, stagger on surviving targets and a short camera shake. Tap block just before contact for a sharper clash and a stronger controller pulse. Try blocking immediately after swinging with both Durgan sets. Compare arrow splinters with the staff’s blue ring.
 
@@ -37,27 +37,17 @@ Import the root `project.godot` in Godot 4.8 Standard and press **F5**. Alternat
 | Spell (reserved) | — | RT / R2 |
 | Block / roll / blink / Shadow Step | Space | LB / L1 |
 | Toggle close view | Z | Right stick click |
-| Interact at a marker | E | A / Cross |
-| Retry after death or start a fresh run while alive | R | Start |
-
-## Sluice visual benchmark
-
-The Sluice uses separate stone color, ambient occlusion and normal maps, with six arched gates and cascades that respond to puzzle progress. Forward+ adds ambient occlusion and volumetric fog. The four combat rooms use vaulted arcades, lanterns and worn flagstones. Press Z for a closer view of the character models. The masonry maps come from the [MIT-licensed Godot demos](art/masonry/README.md). Include the [license notice](art/masonry/LICENSE.md) in redistributed builds.
-
-Press **F7** in the running game to start a **fresh preview** with both clues unlocked. This replaces the current run. Alternatively launch directly with `godot --path . -- --sluice`. Normal F5 play still begins in the Cellar and uses the detailed Sluice.
-
-**F8** in the Sluice compares the updated room and the original blockout at the same position. Watch FPS and draw calls for several seconds at each setting, then repeat with **Z** for a closer view. Keep the resolution and camera fixed between samples. **R** starts a fresh Cellar run.
+| Toggle sewer map | Tab | Back / View |
+| Restart | R | Start |
 
 ## Greyhaven playtest
 
-The [Blender sewer kit](art/sewer/README.md) supplies four room variations around the central Sluice. Footstep Level defaults to 35% of the previous gain and affects only footsteps.
+The [Blender sewer kit](art/sewer/README.md) uses the supplied room for every wall, archway and floor. All chambers and passages exist together from startup. Walk through an open arch to continue. There are no interaction prompts, encounters, props or puzzle gates in the playable sewer.
 
-1. Defeat the Cellar sentinels. Approach the glowing shrine and press **E / A** to activate the Sluice checkpoint.
-2. Follow the gold markers to the Pump Gallery and Smugglers’ Store in either order. Clear each encounter, then interact with its marker to collect the mural clue or brass crank and return. The Sluice restores health on arrival.
-3. Approach each symbol around the wheel and interact in the order suggested by the mural. A mistake refills the channels and resets only the sequence.
-4. Take the Aqueduct exit, clear the final encounter and interact at the Sanctuary gate to end the prototype.
-
-After death, **R / Start** restores full health at the last checkpoint. The equipped weapon, collected objectives and solved gates carry over. The unfinished encounter resets. Before the shrine you restart in the Cellar. Checkpoints last only for this run. Restarting while alive, changing hero or quitting clears progress.
+1. Toggle **Tab / Back**. The map stays north up as you rotate the camera. The cyan dot follows your hero. The 15 numbered rooms connect through unnumbered junctions.
+2. Walk north from 1 through 2 to 4, then turn west. Try both routes to 5, including the loop through 6. Follow 7 north and turn east towards 8.
+3. Explore the loop by 9. Return to 8 and head north through 10 to 11. Check the three branches towards 13, 14 and 15.
+4. Rotate the camera under an arch. Nearby walls should drop to their stone bases and rise after you pass. Check backtracking with each weapon equipped.
 
 ## Windows • Watch and Play
 
@@ -114,7 +104,7 @@ Durgan V2 and the three other heroes use Blender actions baked into `art/motion/
 2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. Blocking with either weapon set plants your feet immediately. Turn with the left stick or mouse while holding guard. Your back stays vulnerable. A committed swing must reach contact before you can block.
 3. Raise your shield in the final 0.18 seconds before impact to stagger the attacker. Look for the blue PERFECT message. Holding early gives a normal BLOCK.
 4. Watch the amber meter. Gain 3 Rage per block or heavy hit, 2 when hurt and 10 per kill. Rage decays after ten seconds without combat contact. Spending Rage and learning spells come later.
-5. Defeat all three sentinels and use the shrine to continue. For timing practice, select Greyhaven in `main.tscn`, change Enemy Count to 1 and run again.
+5. Defeat all three sentinels and use the shrine to continue. For timing practice, select Greyhaven in `tests/fixtures/encounter.tscn`, change Enemy Count to 1 and run again.
 
 ## Tuning and checks
 
@@ -125,6 +115,7 @@ Run from the checkout with Godot on PATH.
 ```sh
 godot --headless --import
 godot --headless --quit-after 10
+godot --headless --fixed-fps 60 --script tests/sewers.gd
 godot --headless --fixed-fps 60 --script tests/smoke.gd
 godot --headless --fixed-fps 60 --script tests/combat.gd
 godot --headless --fixed-fps 60 --script tests/feedback.gd
@@ -142,6 +133,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 10 smoke checks, 16 combat checks, 16 feedback checks, 9 classic model checks, 33 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 14 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
+With default tuning expect 31 sewer checks, 10 smoke checks, 16 combat checks, 16 feedback checks, 9 classic model checks, 33 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 14 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check that near walls cut away and check controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

@@ -4,29 +4,20 @@ The project owner supplied [Sewer_Room_01.glb](../preview/environment/sewers/Sew
 
 ## Play
 
-Press F5 to enter the Cellar. Follow the [Greyhaven route](../../README.md#greyhaven-playtest) using E or controller A after each fight. The existing Sluice puzzle connects four variations of the room. Travel loads one encounter at a time.
-
-| Area | Blender insert | In-game landmarks |
-| --- | --- | --- |
-| Cooper’s Cellar | Iron inspection grate | Red banners, casks, shrine |
-| Pump Gallery | Paired bronze-bound conduits | Turning pumps, flowing channels, mural |
-| Smugglers’ Store | Two plank loading decks | Stacked crates, west crank |
-| Aqueduct | Bronze sun inlay | Drained channels, crystals, Sanctuary gate |
+Press F5 to [explore Greyhaven](../../README.md#greyhaven-playtest). Edit the room centers, radii and axis-aligned links in `game/sewer_layout.gd`. The map and world use the same coordinates. Keep room footprints apart and leave space for each passage.
 
 ## Edit
 
-Open [Greyhaven.blend](../source/Greyhaven.blend) in Blender 4.3.2. The Outliner contains the common Floor and four independent wall panels. Only the Cellar insert is visible initially. Hide it and show Gallery, Store or Aqueduct to work on another variation. Keep the object names and origin. The material uses the second UV layer of the supplied model. The exporter makes that layer the primary UV for Godot and omits the duplicate stone textures.
+Open [Greyhaven.blend](../source/Greyhaven.blend) in Blender 4.3.2. Floor and the four wall panels form the original shell. North supplies the walkable arch. Passage and Paving are cropped wall and tile sections for the connecting halls. Each wall has a matching Base object for camera cutaways. These extra parts are hidden in the Blender viewport. Preserve object names, origins and UV layers. The exporter makes the second UV layer primary for Godot and omits the duplicate textures.
 
-The runtime turns the shell to position the arch, attaches the original stone material, lights and decorations, and hides camera-facing panels. The inserts are shallow visual details. The common 16 m square collision boundary, encounter positions and interactable props remain in Godot. Adjust collision and encounter placement there if the footprint changes.
+`art/sewers.gd` reuses the supplied stone material and builds invisible physics shapes separately. Update those shapes and the Base pieces if you change the panel dimensions.
 
 After saving changes in Blender, export from the repository root with the following commands.
 
 ```sh
 blender -b art/source/Greyhaven.blend --python-exit-code 1 --python art/source/sewer.py -- --export
 godot --headless --import
-godot --headless --fixed-fps 60 --script tests/art.gd
-godot --headless --fixed-fps 60 --script tests/orbit.gd
-godot --headless --fixed-fps 60 --script tests/dungeon.gd
+godot --headless --fixed-fps 60 --script tests/sewers.gd
 ```
 
 Commit the editable file and the matching GLB. Godot needs only the checked-in assets for play.
