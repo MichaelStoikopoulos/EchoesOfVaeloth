@@ -17,7 +17,6 @@ func build() -> void:
 
 func animate(dt: float, motion: Vector3, swing: float, hurt: bool, _guard: bool, stunned: bool, _clip: int) -> void:
 	set_flash(hurt)
-	warning.visible = swing >= 0 and swing < 1 and not stunned
 	if swing >= 0 and not stunned:
 		recoil_left = 0
 		# The baked claw reaches its target halfway through the clip.

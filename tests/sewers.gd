@@ -120,6 +120,10 @@ func run() -> void:
 	var rig = model.body.get_node("Armature/Skeleton3D")
 	check(rig.get_bone_count()==65 and model.player.current_animation=="Idle" and not mob.alert,
 		"goblin waits outside aggro range")
+	mob.position = Vector3.FORWARD.rotated(Vector3.UP,deg_to_rad(35))
+	mob.rotation.y = PI
+	mob.strike([hero])
+	check(hero.hp == hero.maximum,"sidestep beyond thirty degrees avoids the claw")
 	mob.position = Vector3.FORWARD*2.4
 	var ran := false
 	var warned := false
@@ -127,10 +131,10 @@ func run() -> void:
 		await physics_frame
 		room.simulate(1./60)
 		ran = ran or model.player.current_animation=="Scurry"
-		warned = warned or (model.warning.visible and model.player.current_animation=="Swipe")
+		warned = warned or (mob.pending and model.player.current_animation=="Swipe")
 		if hero.hp < hero.maximum:
 			break
-	check(ran and warned and hero.hp == hero.maximum-room.goblin_damage,"scurry and telegraphed claw hit")
+	check(ran and warned and hero.hp == hero.maximum-room.goblin_damage,"scurry and visible swipe windup before contact")
 	var claw: Vector3 = rig.get_bone_global_pose(rig.find_bone("mixamorig_RightHandMiddle4")).origin*model.body.scale
 	check(claw.z > .65 and absf(claw.x) < .15 and absf(claw.y-1.0) < .16,
 		"swipe reaches forward at guard height on the damage frame")
@@ -141,8 +145,8 @@ func run() -> void:
 	mob.tick(1./60,idle,[hero])
 	check(model.player.current_animation=="Flinch","goblin recoils on impact")
 	mob.take_hit(mob.hp)
-	check(model.player.current_animation=="Fall" and not model.warning.visible and mob.collision_layer==0,
-		"fall clears collision and telegraph")
+	check(model.player.current_animation=="Fall" and mob.collision_layer==0,
+		"fall clears collision")
 	for i in 105:
 		await process_frame
 	check(not mob.visible,"defeated goblin leaves the floor")

@@ -72,7 +72,41 @@ func run() -> void:
 		if index==3:
 			check(gear.second_blade.visible and not gear.shield.visible,"two short swords equipped")
 			test_rogue(room,hero)
+		test_targets(room,hero,id)
 	quit(1 if failures else 0)
+
+func test_targets(room: Node, hero: Node, id: String) -> void:
+	hero.position = Vector3.ZERO
+	hero.rotation.y = 0
+	var targets: Array = room.enemies
+	for alternate in [false,true]:
+		if hero.secondary != alternate:
+			hero.swap_weapon()
+		if hero.ranged:
+			continue
+		var cleave: bool = alternate and id in ["Durgan","Kael"]
+		for enemy in targets:
+			enemy.hp = 200
+		targets[0].position = Vector3.FORWARD.rotated(Vector3.UP,deg_to_rad(38))*1.0
+		targets[1].position = Vector3.FORWARD*1.25
+		targets[2].position = Vector3.FORWARD.rotated(Vector3.UP,deg_to_rad(-55))*1.1
+		hero.strike(targets)
+		var expected: int = 200-hero.power
+		var set_name := id+(" alternate" if alternate else " primary")
+		check(targets[0].hp == (expected if cleave else 200) and targets[1].hp == expected
+			and targets[2].hp == (expected if cleave else 200),set_name+" aimed hit and target count")
+		for enemy in targets:
+			enemy.hp = 200
+		targets[0].position = Vector3.FORWARD*(hero.reach+.05)
+		targets[1].position = Vector3.FORWARD.rotated(Vector3.UP,deg_to_rad(61 if cleave else 46))
+		targets[2].position = Vector3.BACK
+		hero.strike(targets)
+		check(targets.all(func(e): return e.hp == 200),set_name+" rejects distant, wide and rear targets")
+		if not cleave:
+			targets[0].position = Vector3.FORWARD*1.3
+			targets[1].position = Vector3.FORWARD
+			hero.strike(targets)
+			check(targets[0].hp == 200 and targets[1].hp == expected,set_name+" nearest on equal aim")
 
 func test_rogue(room: Node, hero: Node) -> void:
 	var target = room.enemies[0]

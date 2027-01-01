@@ -34,7 +34,7 @@ func run() -> void:
 	enemy.position.z = -1.3
 	var intent = room.pursuit(enemy, [hero])
 	enemy.tick(DT, intent, [hero])
-	check(enemy.pending and enemy.model.warning.visible and hero.hp == 100, "windup telegraphs before damage")
+	check(enemy.pending and enemy.model.arm.rotation.y != 0 and hero.hp == 100, "windup telegraphs before damage")
 	for i in 20:
 		enemy.tick(DT, intent, [hero])
 	hero.tick(DT, GUARD, [])

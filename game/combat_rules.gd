@@ -6,6 +6,9 @@ extends Resource
 @export var turn_speed := 20.0
 @export_range(0, 1) var swing_speed_factor := 0.35
 @export_group("Melee")
+@export_range(1,180) var one_hand_arc := 90.0
+@export_range(1,180) var two_hand_arc := 120.0
+@export_range(1,180) var enemy_arc := 60.0
 @export var combo_timeout := 1.05
 @export var tap_buffer := 0.18
 @export var knockback := 5.5

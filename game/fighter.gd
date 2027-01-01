@@ -47,6 +47,7 @@ var maximum: int
 var speed: float
 var power: int
 var reach: float
+var two_handed := false
 var period: float
 var windup: float
 var recovery := 0.0
@@ -97,8 +98,6 @@ func setup(foe: bool, health: int, pace: float, damage: int, distance: float, in
 		model = Ironhand.create()
 	add_child(model)
 	model.build()
-	if foe:
-		model.telegraph(reach)
 
 func can_swap() -> bool:
 	return not hostile and not pending and evade_left <= 0
@@ -107,6 +106,7 @@ func swap_weapon() -> void:
 	fire_mode = false
 	swap_queued = false
 	secondary = not secondary
+	two_handed = false
 	ranged = uses_energy and not secondary
 	# Keep the remaining cooldown in seconds, independent of the new cadence.
 	swing_clip = 0
@@ -129,11 +129,13 @@ func swap_weapon() -> void:
 		period = rules.sword_interval
 		windup = rules.sword_windup
 	elif uses_energy:
+		two_handed = true
 		power = rules.greatsword_damage
 		reach = rules.greatsword_reach
 		period = rules.greatsword_interval
 		windup = rules.greatsword_windup
 	else:
+		two_handed = true
 		power = rules.maul_damage
 		reach = rules.maul_reach
 		period = rules.maul_interval
@@ -273,12 +275,34 @@ func tick(dt: float, command: Dictionary, targets: Array) -> void:
 		sound.emit(&"step_left" if left_landed else &"step_right", global_position, 1.0)
 
 func strike(targets: Array) -> void:
+	var arc := rules.two_hand_arc if two_handed else rules.one_hand_arc
+	if hostile:
+		arc = rules.enemy_arc
+	var threshold := cos(deg_to_rad(arc * .5))
 	var landed := false
+	var primary_target: CharacterBody3D
+	var best_aim := -INF
+	var best_distance := INF
 	for target in targets:
 		var offset: Vector3 = target.position - position
-		if target.hp > 0 and offset.length() <= reach and -basis.z.dot(offset.normalized()) >= .5:
+		var distance := offset.length()
+		if target.hp <= 0 or distance > reach or is_zero_approx(distance):
+			continue
+		var alignment := -basis.z.dot(offset / distance)
+		if alignment < threshold and not is_equal_approx(alignment, threshold):
+			continue
+		if two_handed:
 			if target.receive_strike(self):
 				landed = true
+			continue
+		# Commit to one target, even if it blocks or evades the blow.
+		var tied := is_equal_approx(alignment, best_aim)
+		if (tied and distance < best_distance) or (not tied and alignment > best_aim):
+			primary_target = target
+			best_aim = alignment
+			best_distance = distance
+	if primary_target:
+		landed = primary_target.receive_strike(self)
 	if landed and not hostile and stagger <= 0:
 		chain_time = rules.combo_timeout
 

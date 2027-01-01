@@ -64,6 +64,23 @@ The watcher pauses on a different branch, local commits, tracked changes or untr
 
 Compare all four heroes moving forward at full speed, then use a light stick tilt to walk. Durgan plants his boots wide and shifts his weight under the hammer and shield. Kael pumps his free arm and carries the bow outside his knee. Elyndra keeps her head high and staff steady. Nyssara takes quick, low steps with her blades near her hips. Rotate the camera to check the silhouette and try strafing and backing up with both weapon sets.
 
+## Attack coverage
+
+At contact, the game checks the distance between character centers and the full angle centered on the attacker’s facing. One-handed strikes pick the enemy closest to the aim direction, then the nearer enemy on a tie. A blocked or evaded swing cannot transfer to another target. Two-handed melee swings hit every eligible enemy once.
+
+| Weapon | Reach | Full angle | Targets |
+| --- | ---: | ---: | --- |
+| Durgan’s hammer | 1.94 m | 90° | One |
+| Durgan’s battle axe | 2.25 m | 120° | Multiple |
+| Kael’s greatsword | 2.20 m | 120° | Multiple |
+| Elyndra’s sword | 1.75 m | 90° | One |
+| Nyssara’s daggers | 1.35 m | 90° | One |
+| Nyssara’s short swords | 1.62 m | 90° | One |
+| Goblin claw | 1.32 m | 60° | One |
+| Bow and staff | 14 m | Straight shot | First collision |
+
+Tune the angles in Greyhaven → Rules → Melee. The shield’s guard arc is independent.
+
 ## Weapon playtest
 
 Press **Q or LT / L2** to swap without restarting. Watch the upper-left HUD for the equipped weapon. Swapping resets the next swing to the left and preserves health, resources and remaining cooldown. During a committed attack or evade, the swap waits for contact, release or the end of the evade. Press swap again to cancel a queued change.
@@ -76,7 +93,7 @@ Try holding attack while walking with each melee weapon. Basic melee swings are 
 
 ## Nyssara
 
-Press **4** or cycle with Triangle / Y. Nyssara alternates hands on successful hits. Each swing deals damage once per target. The daggers attack faster and the short swords have more reach.
+Press **4** or cycle with Triangle / Y. Nyssara alternates hands on successful hits. Each swing hits one target, even with both blades equipped. The daggers attack faster and the short swords have more reach.
 
 Space or L1 / LB performs a directional Shadow Step. Move or aim toward a clear landing. Test crossing an enemy and stopping at a wall. The upper-left meter shows the 1.6 second cooldown. Automatic targeting behind an enemy and combo-point abilities are future work.
 
@@ -102,7 +119,7 @@ For the original rigid character, enable **Classic Durgan** on Greyhaven in the 
 Durgan V2 and the three other heroes use Blender actions baked into `art/motion/`. Godot plays the checked-in clips without a Blender installation. The fighter still controls movement, collision and hit timing. See [model sources and animation notes](docs/ART-DIRECTION.md#playable-heroes).
 
 1. Equip the hammer and shield and close to within two metres. Tap to swing once or hold to alternate on contact for 24 damage each. The third swing repeats the first slash.
-2. Watch the red arc brighten. Step sideways out of the arc, or face the attacker and hold block. Durgan carries the shield low on his left side until he guards. Blocking with either weapon set plants your feet immediately. Turn with the left stick or mouse while holding guard. Your back stays vulnerable. A committed swing must reach contact before you can block.
+2. Watch the goblin draw its claw back. Step sideways out of its path, or face the attacker and hold block. Durgan carries the shield low on his left side until he guards. Blocking with either weapon set plants your feet immediately. Turn with the left stick or mouse while holding guard. Your back stays vulnerable. A committed swing must reach contact before you can block.
 3. Raise your shield in the final 0.18 seconds before impact to stagger the attacker. Look for the blue PERFECT message. Holding early gives a normal BLOCK.
 4. Watch the amber meter. Gain 3 Rage per block, 2 when hurt and 10 per kill. Rage decays after ten seconds without combat contact. Spending Rage and learning spells come later.
 5. Defeat all three sentinels and use the shrine to continue. For timing practice, select Greyhaven in `tests/fixtures/encounter.tscn`, change Enemy Count to 1 and run again.
@@ -134,6 +151,6 @@ godot --headless --fixed-fps 60 --script tests/sluice.gd
 godot --headless --fixed-fps 60 --script tests/art.gd
 ```
 
-With default tuning expect 43 sewer checks, 10 smoke checks, 18 combat checks, 16 feedback checks, 9 classic model checks, 34 skinned model checks, 33 camera and control checks, 20 hero checks, 37 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 14 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check roof coverage, controller drift and trigger response.
+With default tuning expect 44 sewer checks, 10 smoke checks, 18 combat checks, 16 feedback checks, 9 classic model checks, 34 skinned model checks, 33 camera and control checks, 20 hero checks, 53 roster checks, 27 stride checks, 16 wrist checks, 21 ranged checks, 38 weapon checks, 22 dungeon checks, 14 benchmark checks and 14 art checks. Inspect output for engine errors. Manually try both input schemes, strafe while facing an enemy, stop against each wall, rotate the camera left and right and check roof coverage, controller drift and trigger response.
 
 [Game design](docs/Echoes-of-Vaeloth-GDD.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) · [Art direction](docs/ART-DIRECTION.md) · [Architecture](docs/ARCHITECTURE.md)

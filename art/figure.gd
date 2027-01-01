@@ -8,7 +8,6 @@ var recoil_left := 0.0
 var recoil_duration := 0.0
 var phase := 0.0
 var trail: MeshInstance3D
-var warning: MeshInstance3D
 var resting_overlay: ShaderMaterial
 var flash := StandardMaterial3D.new()
 var parts: Array[MeshInstance3D] = []
@@ -58,12 +57,6 @@ func prepare_flash() -> void:
 	for piece in find_children("*", "MeshInstance3D", true, false):
 		parts.append(piece)
 
-func telegraph(radius: float) -> void:
-	warning = MeshInstance3D.new()
-	get_parent().add_child(warning)
-	arc(warning, .22, radius, -PI/3, PI/3, Color("ff492b65"))
-	warning.position.y = .045
-
 func arc(node: MeshInstance3D, inner: float, outer: float, start: float, end: float, tint: Color) -> void:
 	var mesh := ImmediateMesh.new()
 	var material := StandardMaterial3D.new()
@@ -83,8 +76,6 @@ func arc(node: MeshInstance3D, inner: float, outer: float, start: float, end: fl
 func cancel_swing() -> void:
 	if trail:
 		trail.hide()
-	if warning:
-		warning.hide()
 
 # Lean the rendered sentinel around its boots without turning its attack cone.
 func recoil(direction: Vector3, heavy: bool) -> void:
@@ -110,10 +101,6 @@ func animate(dt: float, motion: Vector3, swing: float, hurt: bool, _guard: bool,
 	arm.position = Vector3.UP*1.07 + shoulder - arm.basis*shoulder
 	trail.visible = swing >= .82 and swing <= 1.43
 	trail.rotation.y = -.24 if hand > 0 else -.28
-	if warning:
-		warning.visible = swing >= 0 and swing < 1
-		var mat: StandardMaterial3D = warning.mesh.surface_get_material(0)
-		mat.albedo_color.a = .23 + .51 * clampf(swing, 0, 1)
 	rotation.y = arm.rotation.y * .21
 	recoil_left = maxf(0, recoil_left - dt)
 	var kick := smoothstep(0, recoil_duration, recoil_left) if recoil_left > 0 else 0.0
